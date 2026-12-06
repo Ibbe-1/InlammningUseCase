@@ -272,7 +272,7 @@ const TECHS = ['Tina Okoye','Jon Alvarsson','Mehmet Kaya'];
 const ADV = [
 {
   id:'SR-2612-0184', serial:'D13MH-8841072', model:'D13 MH (405 kW)',
-  customer:'Styrsöbolaget', asset:'M/S Valö', hours:11420,
+  customer:'Skärgårdstrafiken Väst', asset:'M/S Högholmen', hours:11420,
   dealer:MY_DEALER, region:'Göteborg', analyst:MY_ANALYST,
   signal:'Kylvätsketemperatur – stigande trend', dtc:'SPN 110 FMI 15',
   prio:'Akut', status:'Nytt', created:'2026-12-05 08:12',
@@ -484,7 +484,7 @@ V['new'] = function(){
   const d = state.draft;
   const found = d.serial === 'D13MH-8841072';
   const hint = found
-    ? '✓ D13 MH (405 kW) · Styrsöbolaget / M/S Valö · 11 420 h'
+    ? '✓ D13 MH (405 kW) · Skärgårdstrafiken Väst / M/S Högholmen · 11 420 h'
     : d.serial ? '⚠ Serienumret finns inte i motorregistret.'
                : 'Prova <span class="mono">D13MH-8841072</span> i prototypen.';
   return '<div class="head"><div>' +

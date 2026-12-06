@@ -26,7 +26,7 @@ prototypen visar samma råd ur allas vyer.
 
 Det här är Sams mejl, hela vägen:
 
-1. Som **Rikard** – öppna det akuta rådet `SR-2612-0184` (D13 MH, M/S Valö).
+1. Som **Rikard** – öppna det akuta rådet `SR-2612-0184` (D13 MH, M/S Högholmen).
    Notera att det står **"Ingen tekniker"** i orange i inkorgen – det är
    precis det som saknas i nuläget. Se mätserien för `SPN 110`, 14 dygns
    stigande kylvätsketemperatur mot larmgränsen 96 °C. **Kvittera mottaget**.
