@@ -1,6 +1,6 @@
 # Board – GitHub Project
 
-🔗 **GitHub Project:** _[läggs in när projektet är skapat – se nedan]_
+🔗 **GitHub Project:** https://github.com/users/Ibbe-1/projects/3
 
 📸 Skärmbild av boardet: `board/board.png`
 

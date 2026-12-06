@@ -14,7 +14,7 @@ Ibrahim (ensamt arbete) · inlämning 6 december 2026
 | | |
 |---|---|
 | 🖱️ **Klickbar prototyp** | https://claude.ai/code/artifact/ab6b0a9a-be39-4f1a-ae05-eb38905a2616 |
-| 📋 **GitHub Project** | _[läggs in – se [board/README.md](board/README.md)]_ |
+| 📋 **GitHub Project** | https://github.com/users/Ibbe-1/projects/3 |
 | 🤖 **AI-logg** | [docs/ai-logg.md](docs/ai-logg.md) |
 
 ## Caset i korthet
