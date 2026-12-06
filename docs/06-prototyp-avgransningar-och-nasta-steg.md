@@ -2,7 +2,7 @@
 
 ## Klickbar prototyp
 
-🔗 **https://claude.ai/code/artifact/ab6b0a9a-be39-4f1a-ae05-eb38905a2616**
+🔗 **https://claude.ai/artifact/NAiGrhoijZrSuVuXxtVNfP**
 
 Källkod: [`prototype/index.html`](../prototype/index.html) – en fristående
 HTML-fil utan beroenden. Prototypen är ett skiss­gränssnitt, inte systemet.
