@@ -1,5 +1,9 @@
 # 02 – Problemet och nuläget
 
+> ℹ️ Fiktivt case inspirerat av ett riktigt företag och byggt på offentlig
+> information. Volvo Penta har inte beställt något, och "Sam" nedan är en
+> påhittad person. Mejlet är kurslitteratur, inte ett riktigt kundmejl.
+
 ## Mejlet från kunden
 
 > "Hej!
