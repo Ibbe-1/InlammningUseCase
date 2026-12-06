@@ -1,0 +1,16 @@
+## .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+project.assets.json
+project.nuget.cache
+
+## Visual Studio
+.vs/
+
+## OS
+Thumbs.db
+.DS_Store
