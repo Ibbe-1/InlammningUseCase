@@ -142,6 +142,8 @@ button{font:inherit}
 .st.new{border-color:var(--accent);color:var(--accent);font-weight:500}
 .late{color:var(--critical);font-weight:500}
 .dot{color:var(--ink-3)}
+.who{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.who.none{color:var(--warn);font-weight:500}
 
 .detail{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
 @media (max-width:860px){.detail{grid-template-columns:1fr}}
@@ -208,6 +210,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:"IB
 .bar i.low{background:var(--critical)}
 
 .note{font-size:12.5px;color:var(--ink-3);padding:11px 16px;border-top:1px solid var(--line);background:var(--surface-2);margin:0}
+.quote{
+  padding:11px 16px;border-top:1px solid var(--line);background:var(--accent-soft);
+  color:var(--accent-ink);font-size:12.5px;margin:0;
+}
 .empty{padding:34px 16px;text-align:center;color:var(--ink-3)}
 .toast{
   position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
@@ -228,7 +234,7 @@ svg text{font-family:"IBM Plex Mono",monospace;font-size:10px;fill:var(--ink-3)}
   <aside class="rail">
     <div class="brand">
       <h1>Serviceråd</h1>
-      <p>Uppkopplad motor → åtgärd → utfall</p>
+      <p>Råd → tekniker → utfall</p>
     </div>
 
     <div class="rail-group">
@@ -247,10 +253,10 @@ const NOW = new Date('2026-12-06T09:30:00');
 const STAMP = '2026-12-06 09:34';
 
 const ROLES = {
-  analyst: {name:'Anna Lindqvist', title:'Dataanalytiker, Göteborg', init:'AL'},
-  planner: {name:'Rikard Berg',    title:'Serviceplanerare, Marin Service Väst', init:'RB'},
-  tech:    {name:'Tina Okoye',     title:'Tekniker, Marin Service Väst', init:'TO'},
-  manager: {name:'Markus Ek',      title:'Eftermarknad, region Nord', init:'ME'}
+  analyst: {name:'Sam',           title:'Analytiker drifttid, Göteborg', init:'S'},
+  planner: {name:'Rikard Berg',   title:'Serviceplanerare, Marin Service Väst', init:'RB'},
+  tech:    {name:'Tina Okoye',    title:'Tekniker, Marin Service Väst', init:'TO'},
+  manager: {name:'Markus Ek',     title:'Eftermarknad, region Nord', init:'ME'}
 };
 
 const PRIO = {
@@ -260,7 +266,8 @@ const PRIO = {
 };
 
 const MY_DEALER = 'Marin Service Väst AB';
-const MY_ANALYST = 'Anna Lindqvist';
+const MY_ANALYST = 'Sam';
+const TECHS = ['Tina Okoye','Jon Alvarsson','Mehmet Kaya'];
 
 const ADV = [
 {
@@ -272,7 +279,7 @@ const ADV = [
   observation:'Dygnsmedel för kylvätsketemperatur har stigit 7 °C på fjorton dygn vid oförändrad last (62–68 % av märkeffekt). Systermotorn i samma fartyg ligger stabilt på 84 °C. Mönstret stämmer med begynnande igensättning på sjövattensidan av värmeväxlaren.',
   action:'Kontrollera sjövattenfilter och impeller. Tryckprova och rengör laddluftkylarens sjövattensida. Rapportera uppmätt flöde före och efter rengöring.',
   series:[84,84,85,85,86,86,87,88,89,89,90,91,91,91], unit:'°C', threshold:96, limitLabel:'Larmgräns 96 °C',
-  events:[['Signal upptäckt i analysplattformen','2026-12-05 07:48'],['Serviceråd publicerat av Anna Lindqvist','2026-12-05 08:12']]
+  events:[['Signal upptäckt i analysplattformen','2026-12-05 07:48'],['Serviceråd publicerat av Sam','2026-12-05 08:12']]
 },
 {
   id:'SR-2612-0181', serial:'TAD1643-5590318', model:'TAD1643GE (570 kW)',
@@ -283,18 +290,19 @@ const ADV = [
   observation:'Oljetryck vid 1500 rpm har fallit från 4,4 till 3,6 bar över nio provkörningar. Fallet uppträder först efter tolv minuters drift, vilket pekar mot oljepump eller tryckregulator snarare än mot sensorfel.',
   action:'Kontrollera oljekvalitet och nivå. Mät oljetryck mot mekanisk mätare för att utesluta givarfel. Vid bekräftat fall: kontrollera avlastningsventilen i oljepumpen.',
   series:[4.4,4.4,4.3,4.3,4.2,4.1,4.0,3.9,3.9,3.8,3.7,3.7,3.6,3.6], unit:'bar', threshold:3.2, limitLabel:'Nedre gräns 3,2 bar',
-  events:[['Serviceråd publicerat av Anna Lindqvist','2026-12-02 14:03'],['Mottaget av Rikard Berg','2026-12-02 16:40']]
+  events:[['Serviceråd publicerat av Sam','2026-12-02 14:03'],['Mottaget av Kajsa Nordin','2026-12-02 16:40']]
 },
 {
   id:'SR-2612-0179', serial:'D8MH-7723904', model:'D8 MH (405 kW)',
   customer:'Lotsbåt Syd AB', asset:'Lotsbåt 742', hours:7310,
   dealer:MY_DEALER, region:'Göteborg', analyst:'Jonas Wikander',
   signal:'Laddlufttemperatur – avvikelse mot flotta', dtc:'SPN 105 FMI 16',
-  prio:'Hög', status:'Inbokat', created:'2026-11-28 09:55', booked:'2026-12-09',
+  prio:'Hög', status:'Inbokat', created:'2026-11-28 09:55',
+  booked:'2026-12-09', technician:'Tina Okoye',
   observation:'Laddlufttemperatur ligger 11 °C över flottmedianen för samma motortyp vid jämförbar last. Ingen felkod har ännu loggats, men marginalen till derating krymper.',
   action:'Okulärbesiktiga laddluftkylaren för yttre nedsmutsning. Kontrollera turboladdarens wastegate-funktion. Logga laddtryck under provkörning.',
   series:[46,47,47,48,49,49,50,51,52,52,53,54,54,55], unit:'°C', threshold:60, limitLabel:'Deratinggräns 60 °C',
-  events:[['Serviceråd publicerat av Jonas Wikander','2026-11-28 09:55'],['Mottaget av Rikard Berg','2026-11-28 13:12'],['Inbokat till 2026-12-09','2026-11-29 08:30']]
+  events:[['Serviceråd publicerat av Jonas Wikander','2026-11-28 09:55'],['Mottaget av Rikard Berg','2026-11-28 13:12'],['Inbokat 2026-12-09, fördelat till Tina Okoye','2026-11-29 08:30']]
 },
 {
   id:'SR-2611-0168', serial:'D4-300-4418827', model:'D4-300 DPI',
@@ -302,13 +310,14 @@ const ADV = [
   dealer:'Båtcenter Stockholm AB', region:'Stockholm', analyst:MY_ANALYST,
   signal:'Bränslematningstryck – svängningar', dtc:'SPN 94 FMI 17',
   prio:'Planerad', status:'Åtgärdat', created:'2026-11-14 11:20',
+  booked:'2026-11-21', technician:'Petter Hall',
   observation:'Bränslematningstrycket svänger ±0,4 bar vid låg last. Mönstret stämmer med begynnande igensättning av bränslefilter.',
   action:'Byt bränslefilter och förfilter vid vinterservice. Kontrollera vattenavskiljaren.',
   series:[3.1,3.0,3.2,2.9,3.1,2.8,3.2,2.8,3.1,2.7,3.2,2.7,3.1,2.8], unit:'bar', threshold:2.5, limitLabel:'Nedre gräns 2,5 bar',
   outcome:{confirmed:'Ja', parts:'20998367 Bränslefilter, 21492771 Förfilter', labour:'1,5',
     note:'Filtret var kraftigt igensatt och vattenavskiljaren innehöll ca 40 ml vatten. Tryckbilden stabil efter byte. Kunden informerad om kondens i tanken vid vinterförvaring.',
-    by:'Tina Okoye', at:'2026-11-21 15:05'},
-  events:[['Serviceråd publicerat av Anna Lindqvist','2026-11-14 11:20'],['Mottaget av Båtcenter Stockholm','2026-11-14 16:02'],['Inbokat till 2026-11-21','2026-11-17 10:15'],['Utfall registrerat av Tina Okoye – fel bekräftat','2026-11-21 15:05']]
+    by:'Petter Hall', at:'2026-11-21 15:05'},
+  events:[['Serviceråd publicerat av Sam','2026-11-14 11:20'],['Mottaget av Båtcenter Stockholm','2026-11-14 16:02'],['Inbokat 2026-11-21, fördelat till Petter Hall','2026-11-17 10:15'],['Utfall registrerat av Petter Hall – fel bekräftat','2026-11-21 15:05']]
 },
 {
   id:'SR-2611-0155', serial:'D16MH-9910442', model:'D16 MH (551 kW)',
@@ -361,7 +370,7 @@ function chart(a){
   const W=560, H=172, L=42, R=96, Tp=14, B=26;
   const iw=W-L-R, ih=H-Tp-B;
   const vals=a.series.concat([a.threshold]);
-  let lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+  const lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
   const pad=(hi-lo)*0.16 || 1;
   const yLo=lo-pad, yHi=hi+pad;
   const x=i=>L+iw*i/(a.series.length-1);
@@ -370,10 +379,9 @@ function chart(a){
   const area=line+' L'+x(a.series.length-1).toFixed(1)+' '+(Tp+ih)+' L'+L+' '+(Tp+ih)+' Z';
   const last=a.series[a.series.length-1];
   const round = v => Math.round(v*10)/10;
-  const gridVals=[round(lo), round(hi)];
   return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Mätserie '+esc(a.signal)+
     ': '+sv(a.series[0])+' till '+sv(last)+' '+esc(a.unit)+' över fjorton dygn, gräns '+sv(a.threshold)+' '+esc(a.unit)+'">' +
-    gridVals.map(v =>
+    [round(lo), round(hi)].map(v =>
       '<line x1="'+L+'" x2="'+(L+iw)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="var(--line)" fill="none"/>' +
       '<text x="'+(L-7)+'" y="'+(y(v)+3.5).toFixed(1)+'" text-anchor="end">'+sv(v)+'</text>').join('') +
     '<line x1="'+L+'" x2="'+(L+iw)+'" y1="'+y(a.threshold).toFixed(1)+'" y2="'+y(a.threshold).toFixed(1)+
@@ -388,6 +396,12 @@ function chart(a){
   '</svg>';
 }
 
+function whoHtml(a){
+  if(a.technician) return '<span class="who">'+esc(a.technician)+'</span>';
+  if(isOpen(a)) return '<span class="who none">Ingen tekniker</span>';
+  return '';
+}
+
 function rowHtml(a){
   return '<button class="row p-'+PRIO[a.prio].cls+'" data-adv="'+a.id+'">' +
     '<span class="stripe"></span>' +
@@ -400,7 +414,7 @@ function rowHtml(a){
         '<span>'+esc(a.customer)+' / '+esc(a.asset)+'</span>' +
       '</span>' +
     '</span>' +
-    '<span class="right">'+dueText(a) +
+    '<span class="right">'+whoHtml(a)+dueText(a) +
       '<span class="st '+(a.status==='Nytt'?'new':a.status==='Åtgärdat'?'done':'')+'">'+esc(a.status)+'</span>' +
       '<span class="pill '+PRIO[a.prio].cls+'">'+esc(a.prio)+'</span>' +
     '</span></button>';
@@ -414,17 +428,38 @@ V.inbox = function(){
   const open = mine.filter(isOpen).sort((x,y)=>
     (order.indexOf(x.prio)-order.indexOf(y.prio)) || (deadline(x)-deadline(y)));
   const closed = mine.filter(a=>!isOpen(a));
+  const unassigned = open.filter(a=>!a.technician).length;
   return '<div class="head"><div>' +
       '<span class="eyebrow">Marin Service Väst AB · Göteborg</span>' +
       '<h2>Inkorg</h2>' +
-      '<p>Serviceråd för de motorer verkstaden ansvarar för. Akuta först, därefter närmast svarsdeadline.</p>' +
+      '<p>Serviceråd för de motorer verkstaden ansvarar för. Akuta först, därefter närmast svarsdeadline. Ett råd är inte omhändertaget förrän det har en tekniker.</p>' +
     '</div></div>' +
     '<div class="panel" style="margin-bottom:18px">' +
-      '<header><h3>Öppna råd</h3><span class="eyebrow">'+open.length+' st · '+mine.filter(isLate).length+' försenade</span></header>' +
+      '<header><h3>Öppna råd</h3><span class="eyebrow">'+open.length+' st · '+unassigned+' utan tekniker · '+mine.filter(isLate).length+' försenade</span></header>' +
       '<div class="rows">'+(open.map(rowHtml).join('') || '<p class="empty">Inga öppna råd.</p>')+'</div>' +
     '</div>' +
     '<div class="panel"><header><h3>Avslutade</h3></header>' +
       '<div class="rows">'+(closed.map(rowHtml).join('') || '<p class="empty">Inget avslutat ännu.</p>')+'</div></div>';
+};
+
+V.jobs = function(){
+  const me = ROLES.tech.name;
+  const mine = ADV.filter(a => a.technician===me);
+  const open = mine.filter(isOpen);
+  const done = mine.filter(a=>!isOpen(a));
+  return '<div class="head"><div>' +
+      '<span class="eyebrow">Tina Okoye · Marin Service Väst AB</span>' +
+      '<h2>Mina uppdrag</h2>' +
+      '<p>Råd som fördelats till mig. Jag ser bara mina egna uppdrag, inte verkstadens hela inkorg.</p>' +
+    '</div></div>' +
+    '<div class="panel" style="margin-bottom:18px">' +
+      '<header><h3>Att göra</h3><span class="eyebrow">'+open.length+' st</span></header>' +
+      '<div class="rows">'+(open.map(rowHtml).join('') ||
+        '<p class="empty">Inga uppdrag just nu. Rikard fördelar råden i inkorgen.</p>')+'</div>' +
+      '<p class="quote">Begränsningen är US-13: teknikerrollen är smalare än planerarrollen.</p>' +
+    '</div>' +
+    '<div class="panel"><header><h3>Avslutade</h3></header>' +
+      '<div class="rows">'+(done.map(rowHtml).join('') || '<p class="empty">Inget avslutat ännu.</p>')+'</div></div>';
 };
 
 V.mine = function(){
@@ -432,13 +467,14 @@ V.mine = function(){
   const awaiting = mine.filter(a=>!a.outcome && a.status!=='Avvisat');
   const answered = mine.filter(a=>a.outcome || a.status==='Avvisat');
   return '<div class="head"><div>' +
-      '<span class="eyebrow">Anna Lindqvist · Dataanalytiker</span>' +
+      '<span class="eyebrow">Sam · analytiker drifttid</span>' +
       '<h2>Mina serviceråd</h2>' +
-      '<p>Råd jag publicerat, och vad nätverket gjorde med dem. Ett råd räknas som besvarat först när verkstaden registrerat ett utfall.</p>' +
+      '<p>Råd jag publicerat, och vad nätverket gjorde med dem. Ett råd räknas som besvarat först när teknikern registrerat ett utfall.</p>' +
     '</div><button class="btn" data-go="new">Nytt serviceråd</button></div>' +
     '<div class="panel" style="margin-bottom:18px">' +
-      '<header><h3>Väntar på utfall</h3><span class="eyebrow">'+awaiting.length+' st</span></header>' +
+      '<header><h3>Väntar på svar</h3><span class="eyebrow">'+awaiting.length+' st</span></header>' +
       '<div class="rows">'+(awaiting.map(rowHtml).join('') || '<p class="empty">Inga råd väntar.</p>')+'</div>' +
+      '<p class="quote">”Sedan hör vi ofta ingenting. Gjorde de det? Hittade de något?” – den här listan är svaret.</p>' +
     '</div>' +
     '<div class="panel"><header><h3>Besvarade</h3></header>' +
       '<div class="rows">'+(answered.map(rowHtml).join('') || '<p class="empty">Inga besvarade råd ännu.</p>')+'</div></div>';
@@ -452,7 +488,7 @@ V['new'] = function(){
     : d.serial ? '⚠ Serienumret finns inte i motorregistret.'
                : 'Prova <span class="mono">D13MH-8841072</span> i prototypen.';
   return '<div class="head"><div>' +
-      '<span class="eyebrow">Utkast · steg 1 av 2</span>' +
+      '<span class="eyebrow">Utkast</span>' +
       '<h2>Nytt serviceråd</h2>' +
       '<p>Rådet knyts till ett motorserienummer. Modell, kund och drifttimmar hämtas ur motorregistret, och ansvarig verkstad härleds därifrån.</p>' +
     '</div></div>' +
@@ -462,7 +498,7 @@ V['new'] = function(){
         '<span class="hint">'+hint+'</span></div>' +
       '<div class="field"><label for="f-dealer">Ansvarig verkstad</label>' +
         '<input id="f-dealer" value="'+(found?'Marin Service Väst AB (Göteborg)':'')+'" placeholder="Härleds ur serienummer" readonly>' +
-        '<span class="hint">Kan åsidosättas manuellt, med loggad orsak.</span></div>' +
+        '<span class="hint">Verkstaden härleds. Teknikern utses av verkstaden, inte av mig.</span></div>' +
       '<div class="field wide"><label>Prioritet</label><div class="radios">' +
         Object.keys(PRIO).map(p=>'<label><input type="radio" name="prio" value="'+p+'"'+(d.prio===p?' checked':'')+'> '+p+
           ' <span class="hint">· '+PRIO[p].note+'</span></label>').join('') +
@@ -470,8 +506,8 @@ V['new'] = function(){
       '<div class="field wide"><label for="f-obs">Iakttagelse</label>' +
         '<textarea id="f-obs" placeholder="Vad datan visar, och vad det jämförs mot.">'+esc(d.obs||'')+'</textarea></div>' +
       '<div class="field wide"><label for="f-act">Rekommenderad åtgärd</label>' +
-        '<textarea id="f-act" placeholder="Vad verkstaden ska göra, konkret nog att utföras utan återkoppling.">'+esc(d.act||'')+'</textarea>' +
-        '<span class="hint">Obligatorisk, minst 20 tecken.</span></div>' +
+        '<textarea id="f-act" placeholder="Vad teknikern ska göra, konkret nog att utföras utan återkoppling.">'+esc(d.act||'')+'</textarea>' +
+        '<span class="hint">Obligatorisk, minst 20 tecken. ”Kontrollera kylvätskan på motor X” räcker inte.</span></div>' +
       '<div class="field wide"><label>Bifogat underlag</label>' +
         (found
           ? '<span class="hint">Mätserie <span class="mono">SPN 110</span>, fjorton dygns dygnsmedel, följer med rådet.</span>' + chart(ADV[0])
@@ -487,16 +523,19 @@ V['new'] = function(){
 
 V.detail = function(){
   const a = ADV.filter(x=>x.id===state.view.id)[0];
-  const dealerSide = state.role==='planner' || state.role==='tech';
+  const role = state.role;
   let acts = '';
-  if(dealerSide){
+  if(role==='planner'){
     if(a.status==='Nytt') acts = '<button class="btn" data-act="Mottaget">Kvittera mottaget</button>' +
       '<button class="btn quiet" data-act="Avvisat">Avvisa</button>';
-    else if(a.status==='Mottaget') acts = '<button class="btn" data-act="Inbokat">Boka in besök</button>' +
+    else if(a.status==='Mottaget') acts = '<button class="btn" data-go="assign">Boka in och fördela</button>' +
       '<button class="btn quiet" data-act="Avvisat">Avvisa</button>';
-    else if(a.status==='Inbokat') acts = '<button class="btn" data-go="outcome">Registrera utfall</button>';
+    else if(a.status==='Inbokat') acts = '<button class="btn ghost" data-go="assign">Ändra tilldelning</button>';
+  } else if(role==='tech'){
+    if(a.status==='Inbokat' && a.technician===ROLES.tech.name)
+      acts = '<button class="btn" data-go="outcome">Registrera utfall</button>';
   }
-  const back = dealerSide ? 'inbox' : state.role==='manager' ? 'followup' : 'mine';
+  const back = role==='planner' ? 'inbox' : role==='tech' ? 'jobs' : role==='manager' ? 'followup' : 'mine';
   return '<div class="head"><div>' +
       '<span class="eyebrow"><span class="mono">'+esc(a.id)+'</span> · publicerat '+esc(a.created)+' av '+esc(a.analyst)+'</span>' +
       '<h2>'+esc(a.signal)+'</h2>' +
@@ -524,8 +563,11 @@ V.detail = function(){
         '<dt>Status</dt><dd><span class="st '+(a.status==='Åtgärdat'?'done':a.status==='Nytt'?'new':'')+'">'+esc(a.status)+'</span></dd>' +
         '<dt>Prioritet</dt><dd><span class="pill '+PRIO[a.prio].cls+'">'+esc(a.prio)+'</span> <span class="hint">'+PRIO[a.prio].note+'</span></dd>' +
         '<dt>Deadline</dt><dd class="mono">'+fmtDate(deadline(a))+(isOpen(a)?' · '+(hoursLeft(a)<0?'försenad':hoursLeft(a)+' h kvar'):'')+'</dd>' +
-        (a.booked?'<dt>Inbokat</dt><dd class="mono">'+esc(a.booked)+'</dd>':'') +
         '<dt>Verkstad</dt><dd>'+esc(a.dealer)+'</dd>' +
+        '<dt>Tekniker</dt><dd>'+(a.technician
+            ? esc(a.technician)
+            : '<span class="who none">Ingen tilldelad</span>')+'</dd>' +
+        '<dt>Besök</dt><dd class="mono">'+(a.booked?esc(a.booked):'—')+'</dd>' +
         '<dt>Region</dt><dd>'+esc(a.region)+'</dd>' +
         '<dt>Drifttimmar</dt><dd class="mono">'+a.hours.toLocaleString('sv-SE')+' h</dd>' +
       '</dl></div></div>' +
@@ -535,12 +577,38 @@ V.detail = function(){
     '</div></div>';
 };
 
+V.assign = function(){
+  const a = ADV.filter(x=>x.id===state.view.id)[0];
+  return '<div class="head"><div>' +
+      '<span class="eyebrow"><span class="mono">'+esc(a.id)+'</span> · '+esc(a.model)+' · '+esc(a.customer)+'</span>' +
+      '<h2>Boka in och fördela</h2>' +
+      '<p>Kunden bad om att råden <em>fördelas till en tekniker</em>. Därför kräver statusen <em>Inbokat</em> både ett datum och en namngiven tekniker – en verkstad är inte en mottagare, en person är.</p>' +
+    '</div><button class="btn quiet" data-go="back-detail">← Tillbaka</button></div>' +
+    '<div class="panel"><div class="form">' +
+      '<div class="field"><label for="a-date">Datum för besök</label>' +
+        '<input type="date" id="a-date" value="'+(a.booked||'2026-12-12')+'" min="2026-12-06"></div>' +
+      '<div class="field"><label for="a-tech">Tekniker</label>' +
+        '<select id="a-tech">' +
+          '<option value="">Välj tekniker…</option>' +
+          TECHS.map(t=>'<option value="'+esc(t)+'"'+(a.technician===t?' selected':'')+'>'+esc(t)+'</option>').join('') +
+        '</select>' +
+        '<span class="hint">Verkstadens egna tekniker. Teknikern ser uppdraget under ”Mina uppdrag”.</span></div>' +
+      '<div class="field wide"><label>Rekommenderad åtgärd som teknikern får</label>' +
+        '<p style="margin:0;color:var(--ink-2)">'+esc(a.action)+'</p></div>' +
+    '</div>' +
+    '<div class="actions">' +
+      '<button class="btn" data-save-assign>Boka in och fördela</button>' +
+      '<button class="btn quiet" data-go="back-detail">Avbryt</button>' +
+    '</div>' +
+    '<p class="note">US-15. Utan tekniker går rådet inte till Inbokat – det är en regel i statusmaskinen, inte en påminnelse i gränssnittet.</p></div>';
+};
+
 V.outcome = function(){
   const a = ADV.filter(x=>x.id===state.view.id)[0];
   return '<div class="head"><div>' +
-      '<span class="eyebrow"><span class="mono">'+esc(a.id)+'</span> · '+esc(a.model)+'</span>' +
+      '<span class="eyebrow"><span class="mono">'+esc(a.id)+'</span> · '+esc(a.model)+' · besök '+esc(a.booked||'—')+'</span>' +
       '<h2>Registrera utfall</h2>' +
-      '<p>Det här är återkopplingen analysen lär av. Rådet kan inte sättas <em>Åtgärdat</em> utan ett registrerat utfall.</p>' +
+      '<p>Det här är svaret på Sams fråga <em>”Hittade de något?”</em>. Rådet kan inte sättas <em>Åtgärdat</em> utan ett registrerat utfall.</p>' +
     '</div><button class="btn quiet" data-go="back-detail">← Tillbaka</button></div>' +
     '<div class="panel"><div class="form">' +
       '<div class="field wide"><label>Fel bekräftat</label><div class="radios">' +
@@ -550,14 +618,14 @@ V.outcome = function(){
         '<input class="mono" id="o-parts" placeholder="20998367, 21492771"></div>' +
       '<div class="field"><label for="o-hours">Arbetade timmar</label>' +
         '<input class="mono" id="o-hours" placeholder="1,5" inputmode="decimal"></div>' +
-      '<div class="field wide"><label for="o-note">Teknikerns kommentar</label>' +
+      '<div class="field wide"><label for="o-note">Vad jag hittade</label>' +
         '<textarea id="o-note" placeholder="Vad du hittade, vad du gjorde, och vad kunden fick veta."></textarea></div>' +
     '</div>' +
     '<div class="actions">' +
       '<button class="btn" data-save-outcome>Spara utfall och avsluta rådet</button>' +
       '<button class="btn quiet" data-go="back-detail">Avbryt</button>' +
     '</div>' +
-    '<p class="note">US-08. Utfallet går tillbaka till analytikern och räknas in i träffsäkerheten per signaltyp.</p></div>';
+    '<p class="note">US-08. Utfallet går tillbaka till Sam och räknas in i träffsäkerheten per signaltyp.</p></div>';
 };
 
 V.accuracy = function(){
@@ -566,13 +634,13 @@ V.accuracy = function(){
   return '<div class="head"><div>' +
       '<span class="eyebrow">Rullande tolv månader · exempeldata</span>' +
       '<h2>Träffsäkerhet per signaltyp</h2>' +
-      '<p>Andel råd där verkstaden bekräftade felet, av de råd som fått ett registrerat utfall. Det är underlaget som gör att en svag signal kan förbättras eller stängas av.</p>' +
+      '<p>Andel råd där teknikern bekräftade felet, av de råd som fått ett registrerat utfall. Det är underlaget som gör att en svag signal kan förbättras eller stängas av.</p>' +
     '</div></div>' +
     '<div class="panel" style="margin-bottom:18px"><div class="kpis">' +
       '<div class="kpi"><div class="v">'+Math.round(conf/tot*100)+'&thinsp;%</div><div class="l">Träffsäkerhet totalt</div><div class="d mono">'+conf+' av '+tot+' utfall</div></div>' +
       '<div class="kpi"><div class="v">'+tot+'</div><div class="l">Råd med registrerat utfall</div><div class="d">av 147 publicerade</div></div>' +
       '<div class="kpi alarm"><div class="v">'+ADV.filter(isOpen).length+'</div><div class="l">Öppna råd i urvalet</div><div class="d">'+ADV.filter(isLate).length+' över deadline</div></div>' +
-    '</div></div>' +
+    '</div><p class="quote">”Utan svar kan vi inte bli bättre på att förutse fel.” – den här tabellen är det svaret, aggregerat.</p></div>' +
     '<div class="panel"><header><h3>Per signaltyp</h3></header><div class="scroll"><table>' +
       '<thead><tr><th>Signaltyp</th><th>J1939</th><th class="num">Utfall</th><th class="num">Bekräftade</th><th>Träffsäkerhet</th></tr></thead><tbody>' +
       ACCURACY.map(function(r){
@@ -609,13 +677,13 @@ V.followup = function(){
         '<td class="num">'+(d.late?'<span class="late">'+d.late+'</span>':'0')+'</td>' +
         '<td class="num">'+d.median+' h</td></tr>').join('') +
       '</tbody></table></div>' +
-      '<p class="note">Båtcenter Stockholm ligger på 19,4 h median mot målet 8 h (US-12).</p></div>';
+      '<p class="note">Vår utökning, inte något Sam bett om – därför Should och inte Must (US-12).</p></div>';
 };
 
 const NAV = {
   analyst: [['mine','Mina serviceråd'],['new','Nytt serviceråd'],['accuracy','Träffsäkerhet']],
   planner: [['inbox','Inkorg'],['followup','Uppföljning']],
-  tech:    [['inbox','Inkorg']],
+  tech:    [['jobs','Mina uppdrag']],
   manager: [['followup','Uppföljning'],['accuracy','Träffsäkerhet']]
 };
 
@@ -627,7 +695,7 @@ function toast(msg){
   el.setAttribute('role','status');
   el.textContent = msg;
   document.body.appendChild(el);
-  setTimeout(function(){ el.remove(); }, 4000);
+  setTimeout(function(){ el.remove(); }, 4200);
 }
 
 function render(){
@@ -639,19 +707,23 @@ function render(){
   }).join('');
 
   const items = NAV[state.role];
-  const free = ['detail','outcome'];
+  const free = ['detail','outcome','assign'];
   if(!state.view || (free.indexOf(state.view.name)<0 && !items.some(i=>i[0]===state.view.name)))
     state.view = {name: items[0][0]};
 
-  const dealerSide = state.role==='planner' || state.role==='tech';
-  const count = dealerSide
-    ? ADV.filter(a=>a.dealer===MY_DEALER && isOpen(a)).length
-    : ADV.filter(a=>a.analyst===MY_ANALYST && !a.outcome && a.status!=='Avvisat').length;
-  const anyLate = dealerSide && ADV.some(a=>a.dealer===MY_DEALER && isLate(a));
+  let count = 0, hot = false;
+  if(state.role==='planner'){
+    count = ADV.filter(a=>a.dealer===MY_DEALER && isOpen(a)).length;
+    hot = ADV.some(a=>a.dealer===MY_DEALER && isLate(a));
+  } else if(state.role==='tech'){
+    count = ADV.filter(a=>a.technician===ROLES.tech.name && isOpen(a)).length;
+  } else if(state.role==='analyst'){
+    count = ADV.filter(a=>a.analyst===MY_ANALYST && !a.outcome && a.status!=='Avvisat').length;
+  }
 
   document.getElementById('nav').innerHTML = items.map(function(i){
-    const badge = (i[0]==='inbox'||i[0]==='mine')
-      ? '<span class="count'+(anyLate && i[0]==='inbox' ? ' hot':'')+'">'+count+'</span>' : '';
+    const badge = (['inbox','mine','jobs'].indexOf(i[0])>=0)
+      ? '<span class="count'+(hot && i[0]==='inbox' ? ' hot':'')+'">'+count+'</span>' : '';
     return '<button data-go="'+i[0]+'" aria-current="'+(state.view.name===i[0]?'page':'false')+'">' +
       '<span>'+i[1]+'</span>'+badge+'</button>';
   }).join('');
@@ -668,7 +740,7 @@ document.addEventListener('click', function(e){
   const go = e.target.closest('[data-go]');
   if(go){
     const t = go.dataset.go;
-    if(t==='outcome') state.view = {name:'outcome', id:state.view.id};
+    if(t==='outcome' || t==='assign') state.view = {name:t, id:state.view.id};
     else if(t==='back-detail') state.view = {name:'detail', id:state.view.id};
     else state.view = {name:t};
     state.draft = {};
@@ -681,24 +753,34 @@ document.addEventListener('click', function(e){
   const act = e.target.closest('[data-act]');
   if(act){
     const a = ADV.filter(x=>x.id===state.view.id)[0];
-    const next = act.dataset.act;
-    if(next==='Avvisat'){
+    if(act.dataset.act==='Avvisat'){
       const why = prompt('Orsak till avvisning (obligatorisk):');
       if(!why || !why.trim()) return toast('Avvisning kräver en orsak. Rådet är oförändrat.');
       a.rejection = why.trim();
       a.status = 'Avvisat';
       a.events.push(['Avvisat av '+ROLES[state.role].name+' – orsak angiven', STAMP]);
-      state.flash = a.id + ' avvisat. Analytikern får orsaken.';
-    } else if(next==='Inbokat'){
-      a.booked = '2026-12-12';
-      a.status = 'Inbokat';
-      a.events.push(['Inbokat till 2026-12-12', STAMP]);
-      state.flash = a.id + ' inbokat 12 december.';
+      state.flash = a.id + ' avvisat. Sam får orsaken.';
     } else {
       a.status = 'Mottaget';
       a.events.push(['Mottaget av '+ROLES[state.role].name, STAMP]);
-      state.flash = a.id + ' kvitterat. Svarsklockan stoppad.';
+      state.flash = a.id + ' kvitterat. Nästa steg: fördela till en tekniker.';
     }
+    return render();
+  }
+
+  if(e.target.closest('[data-save-assign]')){
+    const a = ADV.filter(x=>x.id===state.view.id)[0];
+    const date = document.getElementById('a-date').value;
+    const tech = document.getElementById('a-tech').value;
+    if(!date) return toast('Välj datum för besöket – Inbokat kräver både datum och tekniker.');
+    if(!tech) return toast('Välj tekniker. Ett råd utan namngiven tekniker kan inte bokas in.');
+    const changed = a.status==='Inbokat';
+    a.booked = date;
+    a.technician = tech;
+    a.status = 'Inbokat';
+    a.events.push([(changed?'Tilldelning ändrad: ':'Inbokat '+date+', fördelat till ')+tech, STAMP]);
+    state.flash = a.id + ' fördelat till ' + tech + ', besök ' + date + '.';
+    state.view = {name:'detail', id:a.id};
     return render();
   }
 

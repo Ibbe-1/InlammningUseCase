@@ -11,6 +11,24 @@ sök på 🔶 i `docs/`.
 
 ---
 
+## Vad mejlet redan besvarade
+
+Sams mejl kom innan frågorna var ställda och täcker delar av dem. Det som står
+i mejlet räknas som svar och behöver inte frågas igen.
+
+| Fråga | Vad mejlet gav |
+|---|---|
+| **1** – hur skickas råd i dag? | Delvis: råd *skickas* till återförsäljaren redan i dag, t.ex. *"kontrollera kylvätskan på motor X"*. Hur de skickas framgår inte – frågan kvarstår. |
+| **4** – vad måste stå i rådet? | Delvis: rådet är i dag en enda rad. Att det är för tunt är underförstått, men vi vet inte vad som fattas för teknikern. |
+| **6** – vad vill ni veta om utfallet? | Delvis: *"vad som faktiskt hittades"* och *"Var rådet rätt?"*. Om artikelnummer och timmar också behövs är fortfarande öppet. |
+| **10** – vad ska mätas? | Delvis: *"bli bättre på att förutse fel"* ger målet. Hur det ska mätas efter sex månader är fortfarande vår fråga. |
+
+Mejlet gav också ett krav vi **inte** hade fångat: att rådet ska *fördelas till
+en tekniker*. Det blev [US-15](04-krav-och-user-stories.md) och ändrade
+statusmaskinen i [05](05-losningsforslag-och-arkitektur.md).
+
+---
+
 ## Frågorna
 
 **1. Hur skickas ett serviceråd ut i dag, steg för steg, från att analytikern

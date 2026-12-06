@@ -3,81 +3,97 @@
 ## Mejlet från kunden
 
 > "Hej!
-> Våra analytiker ser i motordata när […]"
+>
+> Våra analytiker ser i motordata när något är på väg att gå fel och skickar
+> ett serviceråd till återförsäljaren: 'kontrollera kylvätskan på motor X'.
+> Sedan hör vi ofta ingenting. Gjorde de det? Hittade de något? Var rådet rätt?
+>
+> Utan svar kan vi inte bli bättre på att förutse fel. Vi vill ha ett ställe
+> där råden skickas till rätt återförsäljare, där de fördelas till en tekniker
+> och där vi får tillbaka vad som faktiskt hittades.
+>
+> /Sam, analytiker drifttid"
 
-⚠️ **Not om källmaterialet:** mejlet som delades ut i uppgiftstexten är kapat
-mitt i meningen. Det här dokumentet bygger därför på det som går att läsa ut
-säkert: casets titel – **"Serviceråd till återförsäljare, och vad som hände
-sedan"** – plus Volvo Pentas egen offentliga beskrivning av uppkopplade
-motorer och sitt återförsäljarnät. Antagandena nedan är märkta med 🔶 och
-ska stämmas av mot kundens svar i tråden.
+Sam ställer tre frågor, och de är hela uppgiften:
 
-## Vad caset handlar om
+| Sams fråga | Vad som saknas |
+|---|---|
+| **"Gjorde de det?"** | Ingen kvittens, ingen spårbarhet |
+| **"Hittade de något?"** | Inget registrerat utfall |
+| **"Var rådet rätt?"** | Ingen återkoppling till analysen |
 
-Titeln har två halvor, och båda är ett problem:
+Och tre uttalade krav:
 
-1. **"Serviceråd till återförsäljare"** – insikten finns hos analytikern,
-   men åtgärden måste utföras av en återförsäljare. Rådet måste ta sig dit.
-2. **"och vad som hände sedan"** – i dag vet ingen vad som hände efteråt.
-   Den halvan är den som gör det här till ett system och inte ett mejlutskick.
+1. Råden ska **skickas till rätt återförsäljare**.
+2. Råden ska **fördelas till en tekniker**.
+3. Volvo Penta ska **få tillbaka vad som faktiskt hittades**.
 
 ## Nuläget (as-is)
+
+Serviceråd skickas i dag. Det är inte där det går fel – det går fel efteråt.
 
 ```
   Motor ──telemetri──▶ Analytiker ser en avvikelse
                               │
                               ▼
-                    "Hur når jag rätt verkstad?"
-                              │
-              ┌───────────────┼───────────────┐
-              ▼               ▼               ▼
-            Mejl           Telefon         Excel-lista
-              │               │               │
-              └───────────────┼───────────────┘
-                              ▼
-                     Återförsäljare (ibland)
+              "kontrollera kylvätskan på motor X"
                               │
                               ▼
-                     ???  ingen återkoppling
+                       Återförsäljaren
+                              │
+                    ┌─────────┴─────────┐
+                    ▼                   ▼
+            fördelas till          fördelas inte
+            en tekniker?           – rådet stannar
+                    │
+                    ▼
+            ╔═══════════════════════════════╗
+            ║  "Sedan hör vi ofta           ║
+            ║   ingenting."                 ║
+            ╚═══════════════════════════════╝
+                              │
+                              ▼
+                  Analysen kan inte bli bättre
 ```
 
-🔶 Antagande: utflödet sker i dag manuellt via mejl, telefon och
-kalkylblad, utan ett gemensamt system.
+🔶 Antagande: utflödet sker i dag via mejl och telefon utan ett gemensamt
+system. Mejlet säger att råd *skickas*, men inte hur – kvar som fråga 1 i
+[03](03-kundfragor-och-svar.md).
 
 ## Problem, konkret
 
-| # | Problem | Konsekvens |
+| # | Problem | Källa |
 |---|---|---|
-| P1 | Rådet skickas manuellt och ostrukturerat | Tar tid, skalar inte när antalet uppkopplade motorer växer |
-| P2 | Det är oklart **vilken** verkstad som äger motorn | Rådet landar hos fel part, eller hos ingen |
-| P3 | Rådet saknar prioritet och tydlig åtgärd | Verkstaden vet inte om det är "i veckan" eller "nästa service" |
-| P4 | Ingen bekräftelse på att rådet är mottaget | Analytikern vet inte om tystnad betyder "fixat" eller "aldrig läst" |
-| P5 | **Ingen registrering av utfall** | Ingen vet om felet fanns, vad som gjordes, eller om stilleståndet undveks |
-| P6 | Ingen återkoppling till analysen | Analytikern kan inte mäta om signalerna är träffsäkra, och kan inte förbättra dem |
-| P7 | Ingen överblick | Går inte att svara på "hur många öppna råd ligger ute?" eller "vilka regioner svarar inte?" |
+| P1 | Inget gemensamt ställe för råden – kanalen är ad hoc | *"Vi vill ha ett ställe"* |
+| P2 | Rådet hamnar inte säkert hos rätt återförsäljare | *"skickas till rätt återförsäljare"* |
+| P3 | Rådet fördelas inte till en namngiven tekniker, utan stannar hos verkstaden | *"där de fördelas till en tekniker"* |
+| P4 | Ingen kvittens på att rådet tagits om hand | *"Gjorde de det?"* |
+| P5 | Inget registrerat utfall av arbetet | *"Hittade de något?"* |
+| P6 | Ingen återkoppling som analysen kan lära av | *"Var rådet rätt?"* · *"kan vi inte bli bättre"* |
+| P7 | Ingen överblick över öppna eller försenade råd | 🔶 vår slutsats, inte Sams krav |
 
-P5 och P6 är kärnan. Utan dem är varje serviceråd ett skott i mörkret, och
-hela idén om prediktivt underhåll förblir en pilot som aldrig kan bevisas.
+P7 är en utökning vi föreslår, inte något Sam bett om. Den är prioriterad
+**Should** i [04](04-krav-och-user-stories.md), inte Must, just därför.
 
 ## Problemformulering
 
-> Volvo Pentas analytiker upptäcker tidiga feltecken i motordata, men saknar
-> ett strukturerat sätt att få ut rådet till rätt återförsäljare, följa att
-> det tas om hand, och fånga upp vad som faktiskt hände – vilket gör att
-> stillestånd inträffar i onödan och att analysens träffsäkerhet aldrig kan
-> mätas eller förbättras.
+> Volvo Pentas analytiker upptäcker tidiga feltecken i motordata och skickar
+> serviceråd till återförsäljarna, men saknar ett gemensamt ställe där rådet
+> fördelas till en namngiven tekniker och där utfallet registreras – vilket
+> gör att de inte vet om rådet följdes, om felet fanns, eller om rådet var
+> rätt, och därmed inte kan bli bättre på att förutse fel.
 
 ## Mål med lösningen
 
-| Mål | Mäts som |
-|---|---|
-| Rådet når rätt verkstad snabbt | Tid från skapat råd till bekräftad mottagning |
-| Rådet leder till åtgärd | Andel råd med registrerat utfall |
-| Analysen blir bättre över tid | Träffsäkerhet (andel bekräftade fel) per signaltyp |
-| Färre oplanerade stillestånd | Andel fel åtgärdade före haveri |
+| Mål | Sams fråga | Mäts som |
+|---|---|---|
+| Rådet når rätt verkstad och rätt tekniker | – | Andel råd med tilldelad tekniker inom svarstiden |
+| Vi vet att rådet togs om hand | *Gjorde de det?* | Andel kvitterade råd · median svarstid |
+| Vi vet vad som hittades | *Hittade de något?* | Andel råd med registrerat utfall |
+| Analysen blir bättre över tid | *Var rådet rätt?* | Träffsäkerhet per signaltyp |
 
 ## Avgränsning
 
-Lösningen **skapar inte** prediktionsmodellerna. Analytikerna och deras
-verktyg finns redan. Lösningen är ledet *efter* analysen: distribution,
-uppföljning och återkoppling.
+Lösningen **skapar inte** prediktionsmodellerna. Sam och hans analytiker, och
+deras verktyg, finns redan. Lösningen är ledet *efter* analysen: distribution,
+fördelning, uppföljning och återkoppling.

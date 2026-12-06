@@ -13,3 +13,4 @@ US-11,Träffsäkerhet per signaltyp och motormodell,E5,Should,5,4
 US-12,Uppföljning av öppna försenade och svarstid per verkstad,E6,Should,5,4
 US-13,Rollbaserad behörighet per återförsäljare,E7,Must,5,3
 US-14,Oföränderlig händelselogg per serviceråd,E7,Must,3,3
+US-15,Fördela rådet till en namngiven tekniker vid inbokning,E3,Must,3,2

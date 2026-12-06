@@ -42,8 +42,9 @@ en stigande trend, en avvikelse mot systermotorer, en felkod som återkommer.
 
 | Roll | Vad de bryr sig om |
 |---|---|
-| **Analytiker hos Volvo Penta** | Att det de ser i datan faktiskt leder till en åtgärd – och att få veta om de hade rätt |
+| **Sam, analytiker drifttid** | Att rådet följs, att felet bekräftas, och att få veta om rådet var rätt – annars kan analysen inte bli bättre |
 | **Återförsäljare / verkstad** | Tydligt besked om vad som ska göras, på vilken motor, hur bråttom det är, och att det går att planera in |
+| **Teknikern på verkstaden** | Att få ett tydligt uppdrag med underlaget, och att kunna rapportera vad som faktiskt hittades |
 | **Slutkund (båtägare, redare, maskinentreprenör)** | Att maskinen går. Helst inget stillestånd alls, och inga överraskningar |
 | **Volvo Penta regionkontor / eftermarknad** | Att nätverket svarar, att varumärkeslöftet om drifttid håller |
 | **Produktutveckling / kvalitet** | Återkoppling från verkstadsgolvet: var fel uppstår på riktigt |
