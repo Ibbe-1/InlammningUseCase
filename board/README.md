@@ -48,3 +48,31 @@ Skriptet kräver `gh` inloggad med `project`-scope:
 ```bash
 gh auth refresh -s project
 ```
+
+## Skapa projektet utan att ge gh nya behörigheter
+
+`gh project` kräver `project`-scope, men du behöver inte lägga den på din
+vanliga inloggning. `gh` läser miljövariabeln `GH_TOKEN` och använder den i
+stället för nyckelringen, bara för den körningen.
+
+1. Skapa en **fine-grained token** på
+   `github.com/settings/personal-access-tokens/new`
+   – *Resource owner:* ditt eget konto
+   – *Expiration:* 7 dagar
+   – *Permissions → Account permissions → Projects:* **Read and write**
+   – inget annat behöver kryssas i
+2. Kör:
+
+   ```bash
+   GH_TOKEN=github_pat_xxx bash board/create-project.sh
+   ```
+
+3. **Radera tokenen** på samma sida när skriptet är klart.
+
+Skriptet skapar projektet, fälten `Epic`, `Prioritet`, `Sprint` och `Storlek`,
+och lägger in alla kort ur [`backlog.csv`](backlog.csv) med fältvärden satta.
+
+Det enda det inte kan göra är att döpa om standardfältet `Status` – GitHubs
+API tillåter inte det. Döp om alternativen i webbgränssnittet till Backlog /
+Sprint / Pågående / Granskning / Klart, eller lämna standardvärdena; kolumnerna
+är dokumenterade här ovan oavsett.
