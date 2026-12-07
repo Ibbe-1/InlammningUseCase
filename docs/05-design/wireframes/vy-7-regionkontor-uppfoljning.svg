@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" width="980" height="660" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Wireframe: Uppföljning per återförsäljare, regionkontorets vy">
+  <rect width="980" height="660" fill="#ffffff" stroke="#adb5bd" stroke-width="1.5"/>
+
+  <rect x="1" y="1" width="195" height="658" fill="#f1f3f5"/>
+  <line x1="196" y1="0" x2="196" y2="660" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="20" y="36" font-size="14" font-weight="700" fill="#212529">SERVICERÅD</text>
+  <rect x="16" y="56" width="164" height="68" rx="4" fill="#ffffff" stroke="#868e96" stroke-dasharray="4 3"/>
+  <text x="26" y="76" font-size="10" fill="#868e96">ROLL</text>
+  <text x="26" y="94" font-size="12" font-weight="600" fill="#212529">Markus · Regionkontor</text>
+  <text x="26" y="112" font-size="10" fill="#495057">Region Norden</text>
+  <rect x="16" y="144" width="164" height="28" rx="4" fill="#dee2e6" stroke="#495057"/>
+  <text x="28" y="163" font-weight="600" fill="#212529">Uppföljning</text>
+  <rect x="16" y="178" width="164" height="28" rx="4" fill="#ffffff" stroke="#ced4da"/>
+  <text x="28" y="197" fill="#495057">Utfall och träffsäkerhet</text>
+  <rect x="16" y="212" width="164" height="28" rx="4" fill="#ffffff" stroke="#ced4da"/>
+  <text x="28" y="231" fill="#495057">Återsända råd</text>
+  <rect x="150" y="218" width="24" height="16" rx="8" fill="#e8590c"/>
+  <text x="162" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="200" cy="226" r="10" fill="#212529"/><text x="200" y="230" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4</text>
+
+  <line x1="196" y1="56" x2="980" y2="56" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="216" y="35" font-size="16" font-weight="700" fill="#212529">Uppföljning</text>
+  <text x="346" y="35" font-size="11" fill="#868e96">Svarar nätverket?</text>
+
+  <rect x="216" y="72" width="120" height="26" rx="13" fill="#212529"/>
+  <text x="276" y="89" text-anchor="middle" fill="#ffffff" font-weight="600">Återförsäljare</text>
+  <rect x="344" y="72" width="100" height="26" rx="13" fill="#e9ecef" stroke="#ced4da"/>
+  <text x="394" y="89" text-anchor="middle" fill="#495057">Region</text>
+  <rect x="460" y="72" width="120" height="26" rx="13" fill="#e9ecef" stroke="#ced4da"/>
+  <text x="520" y="89" text-anchor="middle" fill="#495057">Senaste 90 dgr</text>
+  <rect x="840" y="72" width="120" height="26" rx="4" fill="#ffffff" stroke="#495057"/>
+  <text x="900" y="89" text-anchor="middle" fill="#212529">Exportera CSV</text>
+  <circle cx="824" cy="85" r="10" fill="#212529"/><text x="824" y="89" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text>
+
+  <rect x="216" y="116" width="178" height="64" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="230" y="136" font-size="10" fill="#868e96">ÖPPNA RÅD</text>
+  <text x="230" y="164" font-size="24" font-weight="700" fill="#212529">63</text>
+  <rect x="404" y="116" width="178" height="64" rx="4" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="418" y="136" font-size="10" fill="#c92a2a">FÖRSENADE</text>
+  <text x="418" y="164" font-size="24" font-weight="700" fill="#c92a2a">11</text>
+  <text x="462" y="164" font-size="11" fill="#495057">17 %</text>
+  <rect x="592" y="116" width="178" height="64" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="606" y="136" font-size="10" fill="#868e96">MEDIAN SVARSTID</text>
+  <text x="606" y="164" font-size="24" font-weight="700" fill="#212529">9 h</text>
+  <rect x="782" y="116" width="178" height="64" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="796" y="136" font-size="10" fill="#868e96">RÅD MED UTFALL</text>
+  <text x="796" y="164" font-size="24" font-weight="700" fill="#212529">87 %</text>
+  <circle cx="946" cy="150" r="10" fill="#212529"/><text x="946" y="154" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text>
+
+  <text x="216" y="214" font-size="11" font-weight="700" fill="#868e96">PER ÅTERFÖRSÄLJARE</text>
+  <circle cx="368" cy="209" r="10" fill="#212529"/><text x="368" y="213" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text>
+
+  <line x1="216" y1="228" x2="960" y2="228" stroke="#ced4da"/>
+  <text x="222" y="244" font-size="10" fill="#868e96">ÅTERFÖRSÄLJARE</text>
+  <text x="430" y="244" font-size="10" fill="#868e96">ÖPPNA</text>
+  <text x="506" y="244" font-size="10" fill="#868e96">FÖRSENADE</text>
+  <text x="608" y="244" font-size="10" fill="#868e96">UTAN TEKNIKER</text>
+  <text x="740" y="244" font-size="10" fill="#868e96">MED UTFALL</text>
+  <text x="866" y="244" font-size="10" fill="#868e96">SVARSTID</text>
+  <line x1="216" y1="252" x2="960" y2="252" stroke="#ced4da"/>
+
+  <text x="222" y="276" fill="#212529">Marin Service Väst AB</text>
+  <text x="222" y="290" font-size="10" fill="#868e96">Göteborg · 212 motorer</text>
+  <text x="430" y="276" fill="#212529">7</text>
+  <text x="506" y="276" fill="#212529">2</text>
+  <text x="608" y="276" font-weight="600" fill="#e8590c">3</text>
+  <text x="740" y="276" fill="#2f9e44">94 %</text>
+  <text x="866" y="276" fill="#212529">6 h</text>
+  <line x1="216" y1="300" x2="960" y2="300" stroke="#e9ecef"/>
+
+  <text x="222" y="324" fill="#212529">Dieselteknik Öst AB</text>
+  <text x="222" y="338" font-size="10" fill="#868e96">Norrköping · 168 motorer</text>
+  <text x="430" y="324" fill="#212529">9</text>
+  <text x="506" y="324" fill="#212529">1</text>
+  <text x="608" y="324" fill="#212529">1</text>
+  <text x="740" y="324" fill="#2f9e44">91 %</text>
+  <text x="866" y="324" fill="#212529">8 h</text>
+  <line x1="216" y1="348" x2="960" y2="348" stroke="#e9ecef"/>
+
+  <rect x="216" y="350" width="744" height="48" fill="#fff5f5"/>
+  <text x="222" y="374" font-weight="700" fill="#212529">Nordmotor Service AS</text>
+  <text x="222" y="388" font-size="10" fill="#868e96">Bergen · 141 motorer</text>
+  <text x="430" y="374" fill="#212529">18</text>
+  <text x="506" y="374" font-weight="700" fill="#c92a2a">7</text>
+  <text x="608" y="374" font-weight="700" fill="#c92a2a">9</text>
+  <text x="740" y="374" font-weight="700" fill="#c92a2a">52 %</text>
+  <text x="866" y="374" font-weight="700" fill="#c92a2a">41 h</text>
+  <circle cx="938" cy="369" r="10" fill="#c92a2a"/><text x="938" y="373" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text>
+  <line x1="216" y1="398" x2="960" y2="398" stroke="#e9ecef"/>
+
+  <text x="222" y="422" fill="#212529">Industridrift Syd AB</text>
+  <text x="222" y="436" font-size="10" fill="#868e96">Malmö · 96 motorer</text>
+  <text x="430" y="422" fill="#212529">4</text>
+  <text x="506" y="422" fill="#212529">0</text>
+  <text x="608" y="422" fill="#212529">0</text>
+  <text x="740" y="422" fill="#2f9e44">100 %</text>
+  <text x="866" y="422" fill="#212529">4 h</text>
+  <line x1="216" y1="446" x2="960" y2="446" stroke="#e9ecef"/>
+  <text x="222" y="470" fill="#868e96">... 6 fler verkstäder i regionen</text>
+
+  <rect x="216" y="498" width="364" height="96" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="230" y="520" font-size="11" font-weight="700" fill="#495057">VAD VYN ÄR TILL FÖR</text>
+  <text x="230" y="542" font-size="11" fill="#212529">Nordmotor har 9 kvitterade råd utan tekniker</text>
+  <text x="230" y="558" font-size="11" fill="#212529">och 52 % med utfall. Kvittensen finns, men</text>
+  <text x="230" y="574" font-size="11" fill="#212529">fördelningen och svaret gör det inte - exakt</text>
+  <text x="230" y="586" font-size="10" fill="#868e96">det glapp Sams mejl handlar om, nu mätbart.</text>
+
+  <rect x="596" y="498" width="364" height="96" rx="4" fill="#fff5f5" stroke="#c92a2a" stroke-dasharray="4 3"/>
+  <text x="610" y="520" font-size="11" font-weight="700" fill="#c92a2a">BARA REGIONKONTORET SER DEN HÄR VYN</text>
+  <text x="610" y="542" font-size="11" fill="#212529">En återförsäljare ser sina egna nyckeltal i</text>
+  <text x="610" y="558" font-size="11" fill="#212529">vy 3, aldrig nedbrytningen per verkstad.</text>
+  <text x="610" y="574" font-size="11" fill="#212529">CSV-exporten följer vyns urval (MB-6).</text>
+  <text x="610" y="586" font-size="10" fill="#868e96">Nyckeltal är kunddata i förtätad form.</text>
+
+  <rect x="216" y="612" width="744" height="34" rx="4" fill="#fff9db" stroke="#e8590c" stroke-dasharray="4 3"/>
+  <text x="232" y="626" font-size="11" fill="#212529">US-12 är vår utökning, inte Sams krav - därför Should och inte Must. Vad som faktiskt ska mätas</text>
+  <text x="232" y="640" font-size="11" fill="#212529">efter sex månader är kundfråga 10, och svaret kan byta ut nyckeltalen här uppe.</text>
+</svg>

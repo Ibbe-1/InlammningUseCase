@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 620" width="1020" height="620" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Skiss: navigation och flöde mellan vyerna per roll">
+  <rect width="1020" height="620" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1971c2"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#868e96"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="32" font-size="15" font-weight="700" fill="#212529">Navigation och flöde – en vy per steg i Sams slinga</text>
+  <text x="24" y="52" font-size="11" fill="#495057">Heldragen blå pil = rådet går vidare till nästa roll. Streckad blå = rådet går tillbaka. Grå = navigation inom samma roll.</text>
+
+  <!-- rollkolumner -->
+  <rect x="24" y="76" width="232" height="460" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="140" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">ANALYTIKER · Sam</text>
+  <text x="140" y="116" text-anchor="middle" font-size="10" fill="#868e96">Volvo Penta</text>
+
+  <rect x="280" y="76" width="232" height="460" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="396" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">VERKSTADSCHEF · Rikard</text>
+  <text x="396" y="116" text-anchor="middle" font-size="10" fill="#868e96">återförsäljaren</text>
+
+  <rect x="536" y="76" width="232" height="460" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="652" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">TEKNIKER · Tina</text>
+  <text x="652" y="116" text-anchor="middle" font-size="10" fill="#868e96">vid motorn, mobil</text>
+
+  <rect x="792" y="76" width="204" height="460" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="894" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#212529">REGIONKONTOR</text>
+  <text x="894" y="116" text-anchor="middle" font-size="10" fill="#868e96">Markus</text>
+
+  <!-- vy 2 -->
+  <rect x="44" y="140" width="192" height="64" rx="4" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+  <text x="56" y="160" font-size="10" font-weight="700" fill="#868e96">VY 2</text>
+  <text x="56" y="178" font-size="12" font-weight="600" fill="#212529">Nytt serviceråd</text>
+  <text x="56" y="194" font-size="10" fill="#495057">UC-1 · skapa, publicera</text>
+
+  <!-- vy 1 -->
+  <rect x="44" y="240" width="192" height="64" rx="4" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+  <text x="56" y="260" font-size="10" font-weight="700" fill="#868e96">VY 1</text>
+  <text x="56" y="278" font-size="12" font-weight="600" fill="#212529">Mina serviceråd</text>
+  <text x="56" y="294" font-size="10" fill="#495057">UC-7 · väntar / besvarade</text>
+
+  <!-- vy 6 -->
+  <rect x="44" y="340" width="192" height="64" rx="4" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+  <text x="56" y="360" font-size="10" font-weight="700" fill="#868e96">VY 6</text>
+  <text x="56" y="378" font-size="12" font-weight="600" fill="#212529">Träffsäkerhet</text>
+  <text x="56" y="394" font-size="10" fill="#495057">UC-6 · var rådet rätt?</text>
+
+  <!-- vy 3 -->
+  <rect x="300" y="140" width="192" height="64" rx="4" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+  <text x="312" y="160" font-size="10" font-weight="700" fill="#868e96">VY 3</text>
+  <text x="312" y="178" font-size="12" font-weight="600" fill="#212529">Inkorg</text>
+  <text x="312" y="194" font-size="10" fill="#495057">UC-2 · kvittera mottaget</text>
+
+  <!-- vy 4 -->
+  <rect x="300" y="240" width="192" height="76" rx="4" fill="#fff9db" stroke="#e8590c" stroke-width="2"/>
+  <text x="312" y="260" font-size="10" font-weight="700" fill="#e8590c">VY 4</text>
+  <text x="312" y="278" font-size="12" font-weight="700" fill="#212529">Boka in och fördela</text>
+  <text x="312" y="294" font-size="10" fill="#495057">UC-3 · datum + tekniker</text>
+  <text x="312" y="308" font-size="10" font-weight="600" fill="#e8590c">det nuläget saknar</text>
+
+  <!-- retur -->
+  <rect x="300" y="352" width="192" height="52" rx="4" fill="#ffffff" stroke="#868e96" stroke-dasharray="4 3"/>
+  <text x="312" y="372" font-size="11" font-weight="600" fill="#495057">Återsänd till analytikern</text>
+  <text x="312" y="388" font-size="10" fill="#868e96">UC-5 · tillbaka till UC-1</text>
+
+  <!-- vy 5 -->
+  <rect x="556" y="240" width="192" height="76" rx="4" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+  <text x="568" y="260" font-size="10" font-weight="700" fill="#868e96">VY 5a</text>
+  <text x="568" y="278" font-size="12" font-weight="600" fill="#212529">Mina uppdrag</text>
+  <text x="568" y="294" font-size="10" fill="#495057">bara egna tilldelade råd</text>
+  <text x="568" y="308" font-size="10" fill="#868e96">UC-4</text>
+
+  <rect x="556" y="340" width="192" height="64" rx="4" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+  <text x="568" y="360" font-size="10" font-weight="700" fill="#868e96">VY 5b</text>
+  <text x="568" y="378" font-size="12" font-weight="600" fill="#212529">Registrera utfall</text>
+  <text x="568" y="394" font-size="10" fill="#495057">enda vägen till Åtgärdat</text>
+
+  <!-- vy 7 -->
+  <rect x="812" y="240" width="164" height="64" rx="4" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+  <text x="824" y="260" font-size="10" font-weight="700" fill="#868e96">VY 7</text>
+  <text x="824" y="278" font-size="12" font-weight="600" fill="#212529">Uppföljning</text>
+  <text x="824" y="294" font-size="10" fill="#495057">UC-6 · per verkstad</text>
+
+  <rect x="812" y="340" width="164" height="52" rx="4" fill="#ffffff" stroke="#868e96" stroke-dasharray="4 3"/>
+  <text x="824" y="360" font-size="11" font-weight="600" fill="#495057">Återsända råd</text>
+  <text x="824" y="376" font-size="10" fill="#868e96">kan också routas om här</text>
+
+  <!-- navigation inom roll -->
+  <g stroke="#868e96" stroke-width="1.4" marker-end="url(#b)" fill="none">
+    <path d="M 140 204 L 140 236"/>
+    <path d="M 140 304 L 140 336"/>
+    <path d="M 396 204 L 396 236"/>
+    <path d="M 396 316 L 396 348"/>
+    <path d="M 652 316 L 652 336"/>
+    <path d="M 894 304 L 894 336"/>
+  </g>
+
+  <!-- rådet vidare -->
+  <g stroke="#1971c2" stroke-width="2.2" marker-end="url(#a)" fill="none">
+    <path d="M 236 172 L 296 172"/>
+    <path d="M 492 278 L 552 278"/>
+    <path d="M 652 404 C 652 470 300 470 236 400 L 160 340" />
+    <path d="M 300 378 C 268 378 252 330 240 300" stroke-dasharray="7 4"/>
+  </g>
+  <text x="248" y="164" font-size="10" font-weight="600" fill="#1971c2">routing</text>
+  <text x="498" y="270" font-size="10" font-weight="600" fill="#1971c2">tilldelning</text>
+  <text x="400" y="486" font-size="10" font-weight="600" fill="#1971c2">utfallet tillbaka till analysen – slingan sluts</text>
+  <text x="246" y="330" font-size="10" font-weight="600" fill="#1971c2">retur</text>
+
+  <!-- rollväxlaren -->
+  <rect x="24" y="556" width="972" height="48" rx="4" fill="#ffffff" stroke="#868e96" stroke-dasharray="5 3"/>
+  <text x="40" y="576" font-size="11" font-weight="700" fill="#212529">ROLLVÄXLAREN (bara i prototypen)</text>
+  <text x="40" y="594" font-size="11" fill="#495057">I systemet avgör inloggningen vilken kolumn du ser. I prototypen går det att byta roll, så att hela slingan kan demonstreras av en person – det är ett demonstrationsverktyg, inte en funktion.</text>
+</svg>

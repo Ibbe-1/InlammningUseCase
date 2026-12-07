@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" width="980" height="660" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Wireframe: Återförsäljarens inkorg">
+  <rect width="980" height="660" fill="#ffffff" stroke="#adb5bd" stroke-width="1.5"/>
+
+  <rect x="1" y="1" width="195" height="658" fill="#f1f3f5"/>
+  <line x1="196" y1="0" x2="196" y2="660" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="20" y="36" font-size="14" font-weight="700" fill="#212529">SERVICERÅD</text>
+  <rect x="16" y="56" width="164" height="68" rx="4" fill="#ffffff" stroke="#868e96" stroke-dasharray="4 3"/>
+  <text x="26" y="76" font-size="10" fill="#868e96">ROLL</text>
+  <text x="26" y="94" font-size="12" font-weight="600" fill="#212529">Rikard · Verkstadschef</text>
+  <text x="26" y="112" font-size="10" fill="#495057">Marin Service Väst AB</text>
+  <rect x="16" y="144" width="164" height="28" rx="4" fill="#dee2e6" stroke="#495057"/>
+  <text x="28" y="163" font-weight="600" fill="#212529">Inkorg</text>
+  <rect x="150" y="150" width="24" height="16" rx="8" fill="#c92a2a"/>
+  <text x="162" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">7</text>
+  <rect x="16" y="178" width="164" height="28" rx="4" fill="#ffffff" stroke="#ced4da"/>
+  <text x="28" y="197" fill="#495057">Uppföljning</text>
+  <rect x="16" y="212" width="164" height="28" rx="4" fill="#ffffff" stroke="#ced4da"/>
+  <text x="28" y="231" fill="#495057">Våra tekniker</text>
+
+  <line x1="196" y1="56" x2="980" y2="56" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="216" y="35" font-size="16" font-weight="700" fill="#212529">Inkorg</text>
+  <text x="330" y="35" font-size="11" fill="#868e96">Bara råd för motorer vår verkstad ansvarar för</text>
+  <circle cx="312" cy="30" r="10" fill="#212529"/><text x="312" y="34" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text>
+
+  <rect x="216" y="72" width="172" height="52" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="228" y="92" font-size="10" fill="#868e96">ÖPPNA</text>
+  <text x="228" y="114" font-size="20" font-weight="700" fill="#212529">7</text>
+  <rect x="400" y="72" width="172" height="52" rx="4" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="412" y="92" font-size="10" fill="#c92a2a">FÖRSENADE</text>
+  <text x="412" y="114" font-size="20" font-weight="700" fill="#c92a2a">2</text>
+  <rect x="584" y="72" width="172" height="52" rx="4" fill="#fff9db" stroke="#e8590c"/>
+  <text x="596" y="92" font-size="10" fill="#e8590c">UTAN TEKNIKER</text>
+  <text x="596" y="114" font-size="20" font-weight="700" fill="#e8590c">3</text>
+  <circle cx="740" cy="100" r="10" fill="#212529"/><text x="740" y="104" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text>
+  <rect x="768" y="72" width="192" height="52" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="780" y="92" font-size="10" fill="#868e96">MEDIAN SVARSTID</text>
+  <text x="780" y="114" font-size="20" font-weight="700" fill="#212529">6 h</text>
+
+  <rect x="216" y="140" width="130" height="26" rx="13" fill="#212529"/>
+  <text x="281" y="157" text-anchor="middle" fill="#ffffff" font-weight="600">Prio, sen deadline</text>
+  <rect x="354" y="140" width="96" height="26" rx="13" fill="#e9ecef" stroke="#ced4da"/>
+  <text x="402" y="157" text-anchor="middle" fill="#495057">Status</text>
+  <rect x="458" y="140" width="96" height="26" rx="13" fill="#e9ecef" stroke="#ced4da"/>
+  <text x="506" y="157" text-anchor="middle" fill="#495057">Kund</text>
+  <circle cx="200" cy="153" r="10" fill="#212529"/><text x="200" y="157" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text>
+
+  <line x1="216" y1="186" x2="960" y2="186" stroke="#ced4da"/>
+  <text x="222" y="202" font-size="10" fill="#868e96">PRIO</text>
+  <text x="286" y="202" font-size="10" fill="#868e96">RÅD / MOTOR / KUND</text>
+  <text x="620" y="202" font-size="10" fill="#868e96">STATUS</text>
+  <text x="716" y="202" font-size="10" fill="#868e96">TEKNIKER</text>
+  <text x="868" y="202" font-size="10" fill="#868e96">FÖRFALLER</text>
+  <line x1="216" y1="210" x2="960" y2="210" stroke="#ced4da"/>
+
+  <rect x="216" y="212" width="744" height="68" fill="#fff5f5"/>
+  <rect x="216" y="212" width="4" height="68" fill="#c92a2a"/>
+  <rect x="230" y="232" width="46" height="18" rx="9" fill="#f8d7da" stroke="#c92a2a"/>
+  <text x="253" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="#c92a2a">Hög</text>
+  <text x="286" y="234" font-family="Consolas, monospace" font-weight="600" fill="#212529">SR-2612-0184</text>
+  <text x="286" y="252" fill="#212529">D13 MH · Skärgårdstrafiken Väst / M/S Högholmen</text>
+  <text x="286" y="268" font-size="11" fill="#495057">SPN 110 - kylvätsketemp stiger 14 dygn mot larmgränsen 96 grader C</text>
+  <rect x="614" y="232" width="64" height="18" rx="9" fill="#f1f3f5" stroke="#868e96"/>
+  <text x="646" y="245" text-anchor="middle" font-size="10" fill="#495057">Nytt</text>
+  <text x="716" y="245" font-size="11" font-weight="700" fill="#e8590c">Ingen tekniker</text>
+  <text x="868" y="245" font-weight="600" fill="#c92a2a">om 4 h</text>
+  <rect x="716" y="256" width="110" height="22" rx="4" fill="#212529"/>
+  <text x="771" y="271" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="600">Kvittera mottaget</text>
+  <rect x="834" y="256" width="60" height="22" rx="4" fill="#ffffff" stroke="#868e96"/>
+  <text x="864" y="271" text-anchor="middle" font-size="10" fill="#495057">Återsänd</text>
+  <circle cx="906" cy="267" r="10" fill="#212529"/><text x="906" y="271" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4</text>
+  <line x1="216" y1="280" x2="960" y2="280" stroke="#e9ecef"/>
+
+  <rect x="230" y="300" width="46" height="18" rx="9" fill="#f8d7da" stroke="#c92a2a"/>
+  <text x="253" y="313" text-anchor="middle" font-size="10" font-weight="700" fill="#c92a2a">Hög</text>
+  <text x="286" y="302" font-family="Consolas, monospace" font-weight="600" fill="#212529">SR-2612-0180</text>
+  <text x="286" y="320" fill="#212529">TAD1643GE · Nordkraft Entreprenad</text>
+  <rect x="614" y="300" width="64" height="18" rx="9" fill="#e7f5ff" stroke="#1971c2"/>
+  <text x="646" y="313" text-anchor="middle" font-size="10" fill="#1971c2">Mottaget</text>
+  <text x="716" y="313" font-size="11" font-weight="700" fill="#e8590c">Ingen tekniker</text>
+  <text x="868" y="313" fill="#c92a2a">försenat</text>
+  <rect x="716" y="324" width="124" height="22" rx="4" fill="#212529"/>
+  <text x="778" y="339" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="600">Boka in och fördela</text>
+  <circle cx="860" cy="335" r="10" fill="#212529"/><text x="860" y="339" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text>
+  <line x1="216" y1="356" x2="960" y2="356" stroke="#e9ecef"/>
+
+  <rect x="230" y="376" width="46" height="18" rx="9" fill="#fff3bf" stroke="#e8590c"/>
+  <text x="253" y="389" text-anchor="middle" font-size="10" font-weight="700" fill="#e8590c">Medel</text>
+  <text x="286" y="378" font-family="Consolas, monospace" font-weight="600" fill="#212529">SR-2612-0177</text>
+  <text x="286" y="396" fill="#212529">D13 MH · Skärgårdstrafiken Väst / M/S Tärnholm</text>
+  <rect x="614" y="376" width="64" height="18" rx="9" fill="#e6fcf5" stroke="#0ca678"/>
+  <text x="646" y="389" text-anchor="middle" font-size="10" fill="#0ca678">Inbokat</text>
+  <text x="716" y="389" font-size="11" fill="#212529">Tina Okoye</text>
+  <text x="716" y="404" font-size="10" fill="#868e96">besök 2026-12-12</text>
+  <text x="868" y="389" fill="#495057">4 dygn</text>
+  <line x1="216" y1="414" x2="960" y2="414" stroke="#e9ecef"/>
+
+  <rect x="230" y="434" width="46" height="18" rx="9" fill="#e9ecef" stroke="#868e96"/>
+  <text x="253" y="447" text-anchor="middle" font-size="10" font-weight="700" fill="#495057">Låg</text>
+  <text x="286" y="436" font-family="Consolas, monospace" font-weight="600" fill="#212529">SR-2611-0169</text>
+  <text x="286" y="454" fill="#212529">D4-300 DPI · privatkund</text>
+  <rect x="614" y="434" width="64" height="18" rx="9" fill="#f1f3f5" stroke="#868e96"/>
+  <text x="646" y="447" text-anchor="middle" font-size="10" fill="#495057">Nytt</text>
+  <text x="716" y="447" font-size="11" font-weight="700" fill="#e8590c">Ingen tekniker</text>
+  <text x="868" y="447" fill="#495057">nästa service</text>
+  <line x1="216" y1="472" x2="960" y2="472" stroke="#e9ecef"/>
+  <text x="222" y="494" fill="#868e96">... 4 fler</text>
+
+  <rect x="216" y="520" width="744" height="56" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="232" y="542" font-size="11" font-weight="700" fill="#495057">SORTERINGSREGEL (AK-05.2)</text>
+  <text x="232" y="562" font-size="11" fill="#212529">Hög först, därefter närmast svarsdeadline. Försenade råd markeras rött och räknas i nyckeltalet.</text>
+
+  <rect x="216" y="592" width="744" height="48" rx="4" fill="#fff9db" stroke="#e8590c" stroke-dasharray="4 3"/>
+  <text x="232" y="612" font-size="11" fill="#212529">Märkningen "Ingen tekniker" är vyns viktigaste element: den gör nulägets tysta glapp synligt</text>
+  <text x="232" y="629" font-size="11" fill="#212529">redan i listan, innan någon öppnar rådet. Ett kvitterat råd utan namn är inte omhändertaget.</text>
+</svg>

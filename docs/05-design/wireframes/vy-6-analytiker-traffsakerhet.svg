@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" width="980" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Wireframe: Utfall och träffsäkerhet per typ av råd">
+  <rect width="980" height="700" fill="#ffffff" stroke="#adb5bd" stroke-width="1.5"/>
+
+  <rect x="1" y="1" width="195" height="698" fill="#f1f3f5"/>
+  <line x1="196" y1="0" x2="196" y2="700" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="20" y="36" font-size="14" font-weight="700" fill="#212529">SERVICERÅD</text>
+  <rect x="16" y="56" width="164" height="54" rx="4" fill="#ffffff" stroke="#868e96" stroke-dasharray="4 3"/>
+  <text x="26" y="76" font-size="10" fill="#868e96">ROLL</text>
+  <text x="26" y="94" font-size="12" font-weight="600" fill="#212529">Sam · Analytiker</text>
+  <rect x="16" y="130" width="164" height="28" rx="4" fill="#ffffff" stroke="#ced4da"/>
+  <text x="28" y="149" fill="#495057">Mina serviceråd</text>
+  <rect x="16" y="164" width="164" height="28" rx="4" fill="#ffffff" stroke="#ced4da"/>
+  <text x="28" y="183" fill="#495057">Nytt serviceråd</text>
+  <rect x="16" y="198" width="164" height="28" rx="4" fill="#dee2e6" stroke="#495057"/>
+  <text x="28" y="217" font-weight="600" font-size="11" fill="#212529">Utfall och träffsäkerhet</text>
+
+  <line x1="196" y1="56" x2="980" y2="56" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="216" y="35" font-size="16" font-weight="700" fill="#212529">Utfall och träffsäkerhet</text>
+  <text x="430" y="35" font-size="11" fill="#868e96">Kundens två nyckeltal, svar 10</text>
+
+  <rect x="216" y="72" width="140" height="26" rx="13" fill="#212529"/>
+  <text x="286" y="89" text-anchor="middle" fill="#ffffff" font-weight="600">Per typ av råd</text>
+  <rect x="364" y="72" width="130" height="26" rx="13" fill="#e9ecef" stroke="#ced4da"/>
+  <text x="429" y="89" text-anchor="middle" fill="#495057">Per signaltyp</text>
+  <rect x="502" y="72" width="140" height="26" rx="13" fill="#e9ecef" stroke="#ced4da"/>
+  <text x="572" y="89" text-anchor="middle" fill="#495057">Per motormodell</text>
+  <rect x="840" y="72" width="120" height="26" rx="4" fill="#ffffff" stroke="#495057"/>
+  <text x="900" y="89" text-anchor="middle" fill="#212529">Exportera CSV</text>
+
+  <rect x="216" y="116" width="238" height="74" rx="4" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="230" y="136" font-size="10" font-weight="700" fill="#1971c2">1. RÅD SOM FÅR ETT UTFALL</text>
+  <text x="230" y="166" font-size="26" font-weight="700" fill="#212529">79 %</text>
+  <text x="310" y="166" font-size="11" fill="#495057">168 av 212</text>
+  <text x="230" y="182" font-size="10" fill="#495057">nuläge utan system ca 33 % · mål "nästan alla"</text>
+  <circle cx="470" cy="153" r="11" fill="#1971c2"/><text x="470" y="157" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1</text>
+
+  <rect x="496" y="116" width="216" height="74" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="510" y="136" font-size="10" font-weight="700" fill="#868e96">2. TRÄFFSÄKERHET</text>
+  <text x="510" y="166" font-size="26" font-weight="700" fill="#212529">66 %</text>
+  <text x="590" y="166" font-size="11" fill="#495057">83 av 126 bedömda</text>
+  <text x="510" y="182" font-size="10" fill="#495057">andel bekräftade fel</text>
+  <circle cx="728" cy="153" r="11" fill="#212529"/><text x="728" y="157" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">2</text>
+
+  <rect x="754" y="116" width="206" height="74" rx="4" fill="#fff9db" stroke="#e8590c"/>
+  <text x="768" y="136" font-size="10" font-weight="700" fill="#e8590c">KUNDE INTE UTFÖRA</text>
+  <text x="768" y="166" font-size="26" font-weight="700" fill="#e8590c">21</text>
+  <text x="808" y="166" font-size="11" fill="#495057">av 147 utfall</text>
+  <text x="768" y="182" font-size="10" fill="#495057">utanför träffsäkerheten</text>
+  <circle cx="946" cy="153" r="11" fill="#e8590c"/><text x="946" y="157" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">3</text>
+
+  <rect x="216" y="202" width="744" height="26" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="228" y="219" font-size="11" fill="#495057">Nyckeltal 1 står först. En träffsäkerhet räknad på en tredjedel av råden mäter ingenting - och det är precis nuläget.</text>
+
+  <text x="216" y="262" font-size="11" font-weight="700" fill="#868e96">PER TYP AV RÅD - KUNDENS GRUPPERING</text>
+  <circle cx="486" cy="257" r="10" fill="#212529"/><text x="486" y="261" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4</text>
+
+  <line x1="216" y1="276" x2="960" y2="276" stroke="#ced4da"/>
+  <text x="222" y="292" font-size="10" fill="#868e96">RÅDTYP</text>
+  <text x="380" y="292" font-size="10" fill="#868e96">BEDÖMDA</text>
+  <text x="474" y="292" font-size="10" fill="#868e96">BEKRÄFTADE</text>
+  <text x="586" y="292" font-size="10" fill="#868e96">KUNDE INTE UTFÖRA</text>
+  <text x="760" y="292" font-size="10" fill="#868e96">TRÄFFSÄKERHET</text>
+  <line x1="216" y1="300" x2="960" y2="300" stroke="#ced4da"/>
+
+  <text x="222" y="324" font-weight="600" fill="#212529">Kontroll</text>
+  <text x="380" y="324" fill="#212529">66</text>
+  <text x="474" y="324" fill="#212529">41</text>
+  <text x="586" y="324" fill="#e8590c">12</text>
+  <rect x="760" y="314" width="150" height="14" rx="7" fill="#e9ecef"/>
+  <rect x="760" y="314" width="93" height="14" rx="7" fill="#2f9e44"/>
+  <text x="922" y="326" font-weight="700" fill="#2f9e44">62 %</text>
+  <line x1="216" y1="338" x2="960" y2="338" stroke="#e9ecef"/>
+
+  <text x="222" y="362" font-weight="600" fill="#212529">Byte</text>
+  <text x="380" y="362" fill="#212529">38</text>
+  <text x="474" y="362" fill="#212529">31</text>
+  <text x="586" y="362" fill="#e8590c">6</text>
+  <rect x="760" y="352" width="150" height="14" rx="7" fill="#e9ecef"/>
+  <rect x="760" y="352" width="123" height="14" rx="7" fill="#2f9e44"/>
+  <text x="922" y="364" font-weight="700" fill="#2f9e44">82 %</text>
+  <line x1="216" y1="376" x2="960" y2="376" stroke="#e9ecef"/>
+
+  <rect x="216" y="378" width="744" height="38" fill="#fff5f5"/>
+  <text x="222" y="402" font-weight="600" fill="#212529">Justering</text>
+  <text x="380" y="402" fill="#212529">22</text>
+  <text x="474" y="402" fill="#212529">11</text>
+  <text x="586" y="402" fill="#e8590c">3</text>
+  <rect x="760" y="392" width="150" height="14" rx="7" fill="#e9ecef"/>
+  <rect x="760" y="392" width="75" height="14" rx="7" fill="#c92a2a"/>
+  <text x="922" y="404" font-weight="700" fill="#c92a2a">50 %</text>
+  <circle cx="952" cy="397" r="10" fill="#c92a2a"/><text x="952" y="401" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text>
+  <line x1="216" y1="416" x2="960" y2="416" stroke="#ced4da"/>
+
+  <text x="216" y="454" font-size="11" font-weight="700" fill="#868e96">PER SIGNALTYP - VÅR UTÖKNING</text>
+  <circle cx="450" cy="449" r="10" fill="#212529"/><text x="450" y="453" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">6</text>
+
+  <line x1="216" y1="468" x2="960" y2="468" stroke="#ced4da"/>
+  <text x="222" y="490" font-family="Consolas, monospace" fill="#212529">SPN 110</text>
+  <text x="300" y="490" fill="#495057">Kylvätsketemp</text>
+  <text x="380" y="490" fill="#212529">34</text>
+  <text x="474" y="490" fill="#212529">26</text>
+  <rect x="760" y="480" width="150" height="14" rx="7" fill="#e9ecef"/>
+  <rect x="760" y="480" width="115" height="14" rx="7" fill="#2f9e44"/>
+  <text x="922" y="492" font-weight="700" fill="#2f9e44">76 %</text>
+  <line x1="216" y1="504" x2="960" y2="504" stroke="#e9ecef"/>
+
+  <text x="222" y="526" font-family="Consolas, monospace" fill="#212529">SPN 94</text>
+  <text x="300" y="526" fill="#495057">Bränsletryck</text>
+  <text x="380" y="526" fill="#212529">48</text>
+  <text x="474" y="526" fill="#212529">32</text>
+  <rect x="760" y="516" width="150" height="14" rx="7" fill="#e9ecef"/>
+  <rect x="760" y="516" width="100" height="14" rx="7" fill="#2f9e44"/>
+  <text x="922" y="528" font-weight="700" fill="#2f9e44">67 %</text>
+  <line x1="216" y1="540" x2="960" y2="540" stroke="#e9ecef"/>
+
+  <rect x="216" y="542" width="744" height="36" fill="#fff5f5"/>
+  <text x="222" y="564" font-family="Consolas, monospace" font-weight="700" fill="#212529">SPN 105</text>
+  <text x="300" y="564" fill="#495057">Laddluftstemp</text>
+  <text x="380" y="564" fill="#212529">17</text>
+  <text x="474" y="564" fill="#212529">7</text>
+  <rect x="760" y="554" width="150" height="14" rx="7" fill="#e9ecef"/>
+  <rect x="760" y="554" width="62" height="14" rx="7" fill="#c92a2a"/>
+  <text x="922" y="566" font-weight="700" fill="#c92a2a">41 %</text>
+  <line x1="216" y1="578" x2="960" y2="578" stroke="#e9ecef"/>
+
+  <rect x="216" y="580" width="744" height="36" fill="#f8f9fa"/>
+  <text x="222" y="602" font-family="Consolas, monospace" fill="#868e96">SPN 190</text>
+  <text x="300" y="602" fill="#868e96">Varvtalsavvikelse</text>
+  <text x="380" y="602" fill="#868e96">6</text>
+  <text x="474" y="602" fill="#868e96">4</text>
+  <text x="760" y="602" font-size="10" font-style="italic" fill="#868e96">statistiskt osäker - färre än 10 utfall</text>
+  <text x="922" y="602" fill="#868e96">(67 %)</text>
+  <circle cx="952" cy="597" r="10" fill="#212529"/><text x="952" y="601" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">7</text>
+  <line x1="216" y1="616" x2="960" y2="616" stroke="#e9ecef"/>
+
+  <rect x="216" y="640" width="744" height="46" rx="4" fill="#fff9db" stroke="#e8590c" stroke-dasharray="4 3"/>
+  <text x="232" y="660" font-size="11" fill="#212529">Nämnaren är Fel bekräftat + Inget fel hittat. Kunde inte utföra räknas i en egen kolumn, aldrig som ett missat fel -</text>
+  <text x="232" y="676" font-size="11" fill="#212529">det hände i verkstaden, inte i analysen. Systemet mäter; beslutet att dra tillbaka en signal är analytikerns.</text>
+</svg>
