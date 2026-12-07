@@ -41,8 +41,11 @@ gh project field-create "$NUM" --owner "@me" --name "Epic" \
   --data-type SINGLE_SELECT --single-select-options "E1,E2,E3,E4,E5,E6,E7" >/dev/null \
   && echo "  Epic" || echo "  ! Epic misslyckades"
 gh project field-create "$NUM" --owner "@me" --name "Prioritet" \
-  --data-type SINGLE_SELECT --single-select-options "Must,Should,Could" >/dev/null \
+  --data-type SINGLE_SELECT --single-select-options "Hög,Medel,Låg" >/dev/null \
   && echo "  Prioritet" || echo "  ! Prioritet misslyckades"
+gh project field-create "$NUM" --owner "@me" --name "MoSCoW" \
+  --data-type SINGLE_SELECT --single-select-options "Must,Should,Could" >/dev/null \
+  && echo "  MoSCoW" || echo "  ! MoSCoW misslyckades"
 gh project field-create "$NUM" --owner "@me" --name "Sprint" \
   --data-type SINGLE_SELECT --single-select-options "Sprint 1,Sprint 2,Sprint 3,Sprint 4" >/dev/null \
   && echo "  Sprint" || echo "  ! Sprint misslyckades"
@@ -57,18 +60,20 @@ option_id() { gh project field-list "$NUM" --owner "@me" --limit 50 \
 
 F_EPIC=$(field_id "Epic")
 F_PRIO=$(field_id "Prioritet")
+F_MOSCOW=$(field_id "MoSCoW")
 F_SPRINT=$(field_id "Sprint")
 F_SIZE=$(field_id "Storlek")
 
 # --- kort ------------------------------------------------------------------
 echo "Lägger in korten …"
-tail -n +2 "$CSV" | tr -d '\r' | while IFS=, read -r id titel epic prio storlek sprint; do
+tail -n +2 "$CSV" | tr -d '\r' | while IFS=, read -r id titel epic prio moscow storlek sprint; do
   [ -z "${id:-}" ] && continue
 
   BODY="User story: $id – se docs/04-krav-och-user-stories.md
 
 Epic: $epic
 Prioritet: $prio
+MoSCoW: $moscow
 Storlek: $storlek sp
 Sprint: $sprint
 
@@ -87,6 +92,7 @@ Acceptanskriterierna finns i docs/04 och kryssas av där."
   }
   set_sel "$F_EPIC"   "$epic"           "Epic"
   set_sel "$F_PRIO"   "$prio"           "Prioritet"
+  set_sel "$F_MOSCOW" "$moscow"         "MoSCoW"
   set_sel "$F_SPRINT" "Sprint $sprint"  "Sprint"
   if [ -n "$F_SIZE" ]; then
     gh project item-edit --id "$ITEM" --project-id "$PID" \

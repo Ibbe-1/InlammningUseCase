@@ -1,16 +1,17 @@
-Id,Titel,Epic,Prioritet,Storlek,Sprint
-US-01,Skapa serviceråd kopplat till motorserienummer,E1,Must,3,1
-US-02,Ange prioritet iakttagelse åtgärd och deadline,E1,Must,3,1
-US-03,Bifoga mätdata som underlag till rådet,E1,Should,3,2
-US-04,Automatisk routing till ansvarig återförsäljare,E2,Must,5,2
-US-05,Återförsäljarens inkorg sorterad på prioritet,E3,Must,5,2
-US-06,Kvittera mottaget och boka in besök,E3,Must,3,2
-US-07,Notis och eskalering vid akut och försenat råd,E3,Should,5,4
-US-08,Registrera utfall efter utfört arbete,E4,Must,5,3
-US-09,Bifoga foto från verkstaden till utfallet,E4,Could,2,4
-US-10,Analytikern ser utfallet på sina egna råd,E5,Must,3,3
-US-11,Träffsäkerhet per signaltyp och motormodell,E5,Should,5,4
-US-12,Uppföljning av öppna försenade och svarstid per verkstad,E6,Should,5,4
-US-13,Rollbaserad behörighet per återförsäljare,E7,Must,5,3
-US-14,Oföränderlig händelselogg per serviceråd,E7,Must,3,3
-US-15,Fördela rådet till en namngiven tekniker vid inbokning,E3,Must,3,2
+Id,Titel,Epic,Prioritet,MoSCoW,Storlek,Sprint
+US-01,Skapa serviceråd kopplat till motorserienummer,E1,Hög,Must,3,1
+US-02,Ange rådtyp prioritet förfallodatum och beskrivning,E1,Hög,Must,3,1
+US-03,Bifoga mätserie - visas bara för analytikern,E1,Låg,Could,3,4
+US-04,Automatisk routing till ansvarig återförsäljare,E2,Hög,Must,5,2
+US-05,Återförsäljarens inkorg sorterad på prioritet,E3,Hög,Must,5,2
+US-06,Kvittera mottaget och boka in besök,E3,Hög,Must,3,2
+US-07,Notis och eskalering vid hög prioritet och försenat råd,E3,Medel,Should,5,4
+US-08,Registrera utfall - tre obligatoriska uppgifter,E4,Hög,Must,5,3
+US-09,Bifoga foto från verkstaden till utfallet,E4,Låg,Could,2,4
+US-10,Analytikern ser utfallet på sina egna råd,E5,Hög,Must,3,3
+US-11,Andel råd med utfall och träffsäkerhet per typ av råd,E5,Hög,Must,5,3
+US-12,Uppföljning av öppna försenade och svarstid per verkstad,E6,Medel,Should,5,4
+US-13,Rollbaserad behörighet per återförsäljare,E7,Hög,Must,5,1
+US-14,Oföränderlig händelselogg per serviceråd,E7,Hög,Must,3,3
+US-15,Fördela rådet till en namngiven tekniker vid inbokning,E3,Hög,Must,3,2
+US-16,Återsänd felroutat råd till analytikern och routa om,E2,Hög,Must,5,2
