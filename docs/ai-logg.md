@@ -47,7 +47,7 @@ tre källorna i uppgiftstexten.
 
 **Vad jag bad om:** tio numrerade kundfrågor enligt instruktionen.
 
-**Vad AI:n gjorde:** skrev [03](03-kundfragor-och-svar.md) med tio frågor,
+**Vad AI:n gjorde:** skrev [03, sedan inarbetat i 02](02-problem-och-nulage.md#kundens-frågor-och-svar) med tio frågor,
 var och en med en rad om varför frågan ställs, plus ett avsnitt om vad som
 medvetet *inte* frågades (teknikval, modellernas matematik, budget).
 
@@ -63,7 +63,7 @@ lösningsförslag med .NET-stack.
 
 **Vad AI:n gjorde:** skrev [04](04-krav-och-user-stories.md) (fyra personas,
 sju epics, US-01–US-14, MoSCoW, sju NFR, Definition of Done) och
-[05](05-losningsforslag-och-arkitektur.md) (lagrad modulär monolit,
+[05, sedan omnumrerad till 07](07-losningsforslag-och-arkitektur.md) (lagrad modulär monolit,
 domänmodell, statusmaskin, API-endpoints, teststrategi, fyra förkastade
 alternativ).
 
@@ -145,6 +145,247 @@ backloggen att kravet kom senare, och varför.
 (uppföljningsvyer) är **våra utökningar** och inte något Sam bett om. De är
 Should, inte Must. Tidigare låg de som jämbördiga krav, vilket var att
 tillskriva kunden önskemål han inte uttryckt.
+
+---
+
+## 2026-12-07 · Komplettering efter återkoppling på Del A
+
+**Vad som hände:** Del A blev inte godkänd. Återkopplingen var att
+problemformulering, nuläge, epics, domänmodell och statusmaskin höll, men att
+flera obligatoriska delar saknades helt: use cases, acceptanskriterier i
+Givet/När/Så-form, missbruksberättelser, wireframes och en behörighetsmatris.
+Dessutom var min stack fel för Del B – den ska byggas med .NET 10 Web API och
+React, inte Blazor, Entra ID och Service Bus.
+
+**Vad jag bad om:** att komplettera enligt de sex punkterna i återkopplingen,
+och att börja med det som var entydigt i stället för att vänta på kundens
+svar.
+
+**Vad AI:n gjorde:**
+
+| Tillägg | Var |
+|---|---|
+| Use case-diagram (SVG) och UC-1–UC-7 med aktör, intressenter, för- och eftervillkor, huvudflöde, alternativa flöden och felflöden | ny [03](03-use-cases.md) |
+| Alla acceptanskriterier omskrivna till **Givet / När / Så** med egna ID (`AK-xx.n`) | [04](04-krav-och-user-stories.md) |
+| Sju **missbruksberättelser** MB-1–MB-7 med vad som ska nekas, på vilken nivå, och ett test var | [04](04-krav-och-user-stories.md#missbruksberättelser) |
+| Navigationsskiss och wireframes för sju vyer, som SVG i repot | ny [05-design](05-design/) |
+| **Behörighetsmatris** per roll, plus radfilter och fältmatris för vilken data varje roll ser | ny [06](06-behorighet-och-dataatkomst.md) |
+| Kundfrågorna flyttade in i problemdokumentet, med plats för svar och *vad svaret ändrade* | [02](02-problem-och-nulage.md) |
+| Stacken bytt till React + .NET 10 Web API, inloggning och roller i applikationen | [07](07-losningsforslag-och-arkitektur.md) |
+
+**Vad jag själv bestämde, och som AI:n inte hade kommit på:**
+
+Att dela upp behörigheten i **tre nivåer – roll, rad och fält** – och inte
+bara i en rolltabell. Det var den insikten som gjorde dokument 06 värt att
+skriva. Rollen avgör vilka *operationer* som är tillåtna, radfiltret vilka
+*rader* man får träffa, och fältmatrisen vilka *fält* som får lämna servern.
+Två serviceplanerare hos olika återförsäljare har exakt samma roll och ska
+ändå inte se samma data – återförsäljarna är fristående företag och i vissa
+fall konkurrenter. En matris med bara roller hade sett komplett ut och ändå
+missat hela problemet.
+
+Jag la också till en **fjärde nivå, domänen**, efter att ha skrivit MB-3:
+`Technician` hör till en `Dealer`, så en tilldelning över verkstadsgränsen är
+ett *ogiltigt tillstånd*, inte ett valideringsfel. Det betyder att en ny
+endpoint som glömmer rollkontrollen ändå inte kan skapa den tilldelningen.
+
+**Missbruksberättelserna är den del jag lärde mig mest av.** AI:ns första
+utkast handlade om utomstående angripare – någon som bryter sig in. Det är
+inte hotet här. Det realistiska hotet är en **inloggad användare med legitim
+åtkomst som sträcker sig för långt**, och framför allt MB-4: planeraren som
+stänger försenade råd som `Åtgärdat` utan utfall för att verkstadens svarstid
+ska se bra ut. Den berättelsen är obehaglig eftersom *systemet självt skapar
+incitamentet* – i samma sekund vi börjar mäta svarstid lönar det sig att
+fejka den. Det är därför tvånget måste ligga i statusmaskinen och inte i
+gränssnittet, och därför det inte finns någon endpoint som sätter status
+direkt. MB-7 är samma sak riktad mot kunden själv: Sam får inte kunna redigera
+de utfall som mäter hans egna signaler.
+
+**Vad jag inte lät AI:n göra:** hitta på kundens svar. Återkopplingen säger
+att svaren ligger i casetråden, och ett enda av dem var citerat –
+prioritetsskalan `Låg` / `Medel` / `Hög`. Det svaret är infört överallt:
+dokumenten, wireframes, prototypens kod och boardets fält. Övriga nio frågor
+står kvar med tom svarsrad och tom *vad svaret ändrade*-rad, och de 🔶 de
+berör är kvar som 🔶.
+
+**Ett antagande som blev synligare, inte mindre:** att prioritetsskalan är
+bekräftad betyder inte att **tidsgränserna** är det. `Hög` = 24 h,
+`Medel` = 7 dygn, `Låg` = nästa service är fortfarande min egen koppling, och
+den styr både deadline-beräkningen och vad som räknas som försenat. Jag höll
+den som 🔶 i stället för att låta ett halvt svar se ut som ett helt.
+
+**Om stackbytet:** att ta bort Entra ID tog faktiskt bort ett antagande. Jag
+hade skrivit att återförsäljarna "finns redan i koncernens partnerkatalog
+(🔶 verifiera)" och byggt teknikerlistan på det. Med konton och roller i
+applikationen äger varje `Dealer` sin egen teknikerlista, och antagandet
+behövs inte. Jag flyttade också inloggning och behörighet från sprint 3 till
+sprint 1 – att bygga sju vyer först och lägga på behörigheten efteråt är det
+säkraste sättet att få en behörighetsmodell som bara finns i gränssnittet.
+
+**Mitt omdöme:** återkopplingen hade rätt i att dokumentationen var
+ojämn. Det jag hade skrivit var det jag tyckte var intressant – domänmodellen
+och statusmaskinen – och det som saknades var det som kräver att man går
+igenom flödet systematiskt: varje felflöde, varje roll, varje vy. Att skriva
+felflödena i 03 avslöjade dessutom tre regler jag inte hade formulerat:
+`Avvisat` kräver orsak, utfallet är 1:1 och går inte att skriva över, och
+`403` väljs framför `404` med en motivering som står i dokumentet.
+
+---
+
+## 2026-12-07 · Kundens svar kom – kapade igen
+
+**Vad som hände:** kundens svar på de tio frågorna kom, med beskedet att de
+kom efter deadline men går att använda i Del B. **Och meddelandet var kapat
+mitt i svar 5** – *"Låg, Medel och H…"* – varpå svar 6–10 inte kom med alls.
+Exakt samma sak hände med originalmejlet i Del A.
+
+**Vad jag bad om:** att föra in svar 1–4 och det som faktiskt stod i svar 5,
+och lämna 6–10 tomma.
+
+**Vad AI:n gjorde:** förde in svaren i
+[02](02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade) med en
+*vad svaret ändrade*-tabell per fråga, och propagerade ändringarna genom 03,
+04, 05-design, 06, 07, 08, prototypen och boardet.
+
+**Det svar som ändrade mest var nummer 2**, och det var inte det jag väntade
+mig. *"Hamnar ett råd fel skickar chefen tillbaka det till analytikern med en
+kommentar."* Jag hade en status `Avvisat` som var **terminal** – rådet
+stängdes, och analytikern fick skapa ett nytt. Kundens variant håller rådet
+levande: det går tillbaka med en kommentar, routas om, och behåller sitt ID,
+sin mätserie och hela händelseloggen. Jag bytte ut `Avvisat` mot `Återsänt`,
+skrev om UC-5 helt, la till **US-16** för omroutningen, och byggde flödet i
+prototypen så att det går att klicka igenom.
+
+Det är en bättre modell än min, och skillnaden är inte kosmetisk: med mitt
+avslag hade analysen fått två orelaterade råd på samma iakttagelse och tappat
+kopplingen. Jag hade modellerat *avslut* där kunden ville ha *adressändring*.
+
+**Tre saker svaren avslöjade att jag hittat på:**
+
+| Vad jag skrivit | Vad kunden sa |
+|---|---|
+| NFR-1: *"inkorgen laddar inom 2 s vid **10 000** öppna råd"* | ca **200 råd per månad**, och *"prestanda är inte huvudproblemet"*. Min siffra var 50 gånger för stor och hade kunnat styra arkitekturen i onödan |
+| `Rekommenderad åtgärd` **obligatorisk**, minst 20 tecken | Fältet står inte i kundens lista över vad ett råd måste innehålla. Däremot *"en beskrivning av vad vi ser i motordatan"* |
+| Rollen hette `Återförsäljare` / "serviceplanerare" | *"chefen tilldelar en tekniker"* |
+
+Den mellersta är den obekväma. 20-teckenregeln var mitt **starkaste
+designargument** i hela uppgiften – att *"kontrollera kylvätskan på motor X"*
+är för tunt att skicka till en tekniker. Och den satt på ett fält kunden inte
+ens hade beställt. Jag flyttade regeln till `Beskrivning`, som kunden *har*
+beställt, och gjorde `Rekommenderad åtgärd` valfri och märkt som vår utökning.
+Argumentet höll; fältet gjorde det inte. Det är skillnaden mellan att försvara
+en idé och att försvara en implementation av den.
+
+**Nya fält:** `Segment` (Marint / Industri) på motorn och `Rådtyp`
+(Kontroll / Byte / Justering) på rådet, båda obligatoriska. Rådtypen fanns
+inte alls i min modell. Jag noterar att kunden säger **två** segment medan
+[01](01-om-kunden-och-verksamheten.md) beskriver tre marknader utifrån
+offentliga källor – systemets fält följer kundens indelning, och skillnaden är
+redovisad i stället för utjämnad.
+
+**Vad svar 1 gav som jag inte hade frågat efter:** en **baslinje**. *"Vi får
+svar på ungefär vart tredje råd."* Det gjorde målbilden mätbar – andel råd med
+registrerat utfall går från ca 33 % till något, och det *något* är kundfråga
+10 som fortfarande är obesvarad. En siffra från kunden är värd mer än fem
+välformulerade mål.
+
+**Vad jag inte lät AI:n göra:** fylla i svar 6–10, eller gissa resten av svar
+5. Tidsgränserna bakom `Låg` / `Medel` / `Hög` är fortfarande mitt antagande
+och är kvar som 🔶 – och det är precis den delen av svaret som föll bort i
+kapningen. Att skalan är bekräftad betyder inte att innebörden är det.
+
+**Vad svaren också gjorde:** de skapade fyra nya frågor (11–14), och den
+viktigaste av dem är en **lucka i min egen modell**: ett återsänt råd kan nu
+aldrig avslutas, bara skickas runt mellan verkstad och analytiker. Kunden
+beskrev returen men inte slutet. Jag lät luckan stå kvar som dokumenterad
+risk med en fråga i stället för att hitta på en terminal status som ingen bett
+om – det var felet jag gjorde förra gången.
+
+**Mitt omdöme:** det nyttigaste med att ställa tio frågor är inte de tio
+svaren, utan att svaren avslöjar vad man själv har smugit in. Tre av mina egna
+påhitt föll den här gången, och alla tre såg professionella ut.
+
+---
+
+## 2026-12-07 · Resten av svaren kom – och sex av dem ändrade något
+
+**Vad som hände:** svar 5–10 kom fram i sin helhet efter två kapade försök.
+Första gången bröts texten mitt i svar 5 (*"Låg, Medel och H…"*) och signaturen
+kom direkt efter, så jag trodde ett tag att frågorna 6–10 helt enkelt var
+obesvarade. Det var en inklistrad länk i kursmaterialet som svalde resten.
+
+**Vad jag bad om:** föra in svar 5–10 och propagera följderna.
+
+**Det här är den omgång där flest av mina egna antaganden föll.** Sammanställt:
+
+| Vad jag hade | Vad kunden sa |
+|---|---|
+| `Hög` = 24 h, `Medel` = 7 dygn | **3 dygn** och **14 dygn** – tre gånger längre |
+| Förfallodatum som analytikern kan skriva över | *"Förfallodatumet följer av prioriteten"* – härlett, inte redigerbart |
+| Utfall `Ja` / `Nej` / `Delvis` | **`Fel bekräftat` / `Inget fel hittat` / `Kunde inte utföra`** |
+| Ett obligatoriskt fält i utfallet, tre valfria | **Tre obligatoriska** |
+| Artikelnummer som valfritt fält | Behövs inte i v1 – fältet borta |
+| DMS-integration som riskhantering | Ingen integration i v1 |
+| Verkstaden ser den kurerade mätserien | Beskrivningen, **inte rådatan** |
+| Träffsäkerhet per signaltyp | **Per typ av råd** |
+| US-11 som Should | Kundens egen definition av framgång → **Must** |
+
+**Det jag lärde mig mest av var utfallets tre värden.** Mitt `Delvis` såg
+nyanserat ut och var i själva verket slarvigt: det blandade ihop *hur säker
+diagnosen är* med *om arbetet gick att utföra*. Kundens tredje värde,
+`Kunde inte utföra`, är ett svar på en helt annan fråga – teknikern kom inte
+åt motorn – och det värdet löste dessutom en lucka jag själv hade flaggat
+tidigare samma dag: att ett råd som inte går att genomföra aldrig kunde
+avslutas. Kunden löste min följdfråga 11 utan att veta om den.
+
+Det tvingade också fram ett beslut jag fick ta själv: `Kunde inte utföra` ska
+**inte** räknas i träffsäkerhetens nämnare, eftersom raden inte innehåller
+någon bedömning av signalen. Att räkna den som ett missat fel hade straffat
+analysen för något som hände i verkstaden. Men det är mitt beslut, inte
+kundens, så det är markerat 🔶 som följdfråga 16 och redovisas som ett eget
+tal i vyn i stället för att gömmas i ett bråk.
+
+**Och det som kostade mest var svar 8.** *"Återförsäljaren ser motorns
+uppgifter och analytikerns beskrivning, inte rådatan."* Jag hade byggt vy 4
+runt mätseriediagrammet och argumenterat för att teknikern ska *se vad
+analytikern ser*. En kurva ur motordatan är rådata. Så US-03 är ute ur MVP,
+diagrammet är borta ur verkstadens och teknikerns vyer, och beskrivningsfältet
+är nu det **enda** underlag verkstaden får.
+
+Det gjorde paradoxalt nog mitt tidigare beslut rätt: när svar 4 visade att
+`Rekommenderad åtgärd` inte var kundens krav flyttade jag 20-teckenregeln till
+`Beskrivning`. Hade jag i stället strukit regeln med fältet skulle verkstaden
+nu stå helt utan krav på underlagets kvalitet.
+
+**En borttagen motåtgärd är värre än ett felaktigt antagande.** Svar 7 säger
+ingen DMS-integration i v1. Min plan mot projektets största risk –
+*"återförsäljarna använder inte systemet"* – var just den integrationen, så
+att de slapp dubbel inmatning. Den risken står nu kvar oförminskad, och det
+enda som är kvar att möta den med är att formuläret går snabbt att fylla i.
+Det är därför vy 5 har exakt kundens tre fält och inget mer. Jag skrev om
+riskraden i [08](08-avgransningar-risker-och-nasta-steg.md#risker) så att det
+står vad som faktiskt återstår i stället för en motåtgärd som inte finns.
+
+**Vad jag inte lät AI:n göra:** tolka *"per typ av råd"* åt mig som om det var
+entydigt. Det kan betyda rådtyp (`Kontroll` / `Byte` / `Justering`, kundens
+term ur svar 4) eller signaltyp (vår gruppering). Jag byggde **båda**, med
+rådtyp förvalt eftersom det är kundens ord, och lät tvetydigheten stå som
+följdfråga 17 i stället för att välja tyst.
+
+**Det billigaste svaret var nummer 9.** *"Nej, slutkunden loggar inte in."*
+En hel roll med eget radfilter, egna vyer och egen inloggning som inte ska
+byggas – för priset av en fråga.
+
+**Mitt omdöme:** åtta av elva antaganden föll den här gången, och ingen av dem
+var orimlig. Varje enskilt 🔶 hade jag kunnat försvara. Det är poängen med att
+märka dem: tillsammans hade de gett en MVP som var större än nödvändig, hade
+fel deadlines och mätte sitt eget värde med fel mått. Det som räddade arbetet
+var inte att gissa bättre, utan att varje gissning gick att hitta och byta ut
+på ett ställe.
+
+**Det som är kvar** är fem följdfrågor (11, 13–17) som svaren själva gav
+upphov till. Fyra av dem gäller beslut jag har tagit åt kunden och markerat
+som mina.
 
 ---
 

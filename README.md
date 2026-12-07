@@ -1,7 +1,7 @@
 # Serviceråd – Volvo Penta-caset
 
 **Inlämningsuppgift 1, Del A: Förstå kunden och bygg lösningen**
-Ibrahim (ensamt arbete) · inlämning 6 december 2026
+Ibrahim (ensamt arbete) · komplettering 8 december 2026
 
 > ℹ️ Fiktivt case inspirerat av ett riktigt företag och byggt på offentlig
 > information. Volvo Penta har inte beställt något, och personen som mejlar i
@@ -34,32 +34,44 @@ Lösningen gör serviceråd till ett spårbart objekt som når rätt verkstad,
 med ett registrerat utfall – så att analysens träffsäkerhet går att mäta och
 förbättra.
 
-Två regler bär hela lösningen, och båda är inbyggda i statusmaskinen i stället
-för att vara påminnelser i gränssnittet:
+Reglerna som bär hela lösningen är inbyggda i statusmaskinen, inte
+påminnelser i gränssnittet:
 
 - **`Inbokat` kräver både datum och tilldelad tekniker.** En verkstad är inte
   en mottagare, en person är.
-- **`Åtgärdat` kräver ett registrerat utfall.** Det är svaret på *"Hittade de
-  något?"*, och frivilligt blir inte gjort.
+- **`Åtgärdat` kräver ett komplett utfall** – utfallsvärde, vad som gjordes och
+  hur lång tid det tog. Det är svaret på *"Hittade de något?"*, och frivilligt
+  blir inte gjort.
+- **`Återsänt` kräver en kommentar.** Ett tyst returnerat råd är samma problem som
+  nuläget. Och ett återsänt råd är **inte stängt** – det går tillbaka till
+  analytikern och kan routas om, med sin historik kvar.
 
 ## Dokumentation
 
 | | Dokument | Innehåll |
 |---|---|---|
 | 01 | [Om kunden och verksamheten](docs/01-om-kunden-och-verksamheten.md) | Segment, återförsäljarnätverket, intressenter, affärsdrivkraft |
-| 02 | [Problemet och nuläget](docs/02-problem-och-nulage.md) | Mejlet, nulägesflöde, problem P1–P7, problemformulering, mål |
-| 03 | [Kundfrågor och svar](docs/03-kundfragor-och-svar.md) | Tio numrerade frågor, och vad mejlet redan besvarade |
-| 04 | [Krav och user stories](docs/04-krav-och-user-stories.md) | Personas, E1–E7, US-01–US-15, spårbarhet mot mejlet, NFR, DoD |
-| 05 | [Lösningsförslag och arkitektur](docs/05-losningsforslag-och-arkitektur.md) | .NET-stack, lager, domänmodell, statusmaskin, API, tester |
-| 06 | [Prototyp, avgränsningar, nästa steg](docs/06-prototyp-avgransningar-och-nasta-steg.md) | Vad prototypen visar, risker, nästa steg |
+| 02 | [Problemet, nuläget och kundens svar](docs/02-problem-och-nulage.md) | Mejlet, nulägesflöde, problem P1–P7, problemformulering, mål med baslinje, **alla tio kundsvar** med vad varje svar ändrade, plus följdfrågorna 11–17 |
+| 03 | [Use cases](docs/03-use-cases.md) | Use case-diagram och UC-1–UC-7 med aktör, förvillkor, huvudflöde, alternativa flöden och felflöden |
+| 04 | [Krav och user stories](docs/04-krav-och-user-stories.md) | Personas, E1–E7, US-01–US-16, acceptanskriterier som Givet/När/Så, **missbruksberättelser MB-1–MB-7**, NFR, DoD |
+| 05 | [Design](docs/05-design/) | Skiss över navigationen, wireframes för sju vyer, prototyplänken |
+| 06 | [Behörighet och dataåtkomst](docs/06-behorighet-och-dataatkomst.md) | Behörighetsmatris per roll, radfilter och fältmatris för vilken data varje roll ser |
+| 07 | [Lösningsförslag och arkitektur](docs/07-losningsforslag-och-arkitektur.md) | .NET 10 Web API + React, lager, domänmodell, statusmaskin, API, teststrategi |
+| 08 | [Avgränsningar, risker och nästa steg](docs/08-avgransningar-risker-och-nasta-steg.md) | Vad som ligger utanför, risker, nästa steg |
+
+Spårbarheten går i en kedja: **kundens ord → problem (02) → use case (03) →
+user story och AK (04) → vy (05) → behörighet (06) → endpoint (07)**. Varje
+dokument länkar till nästa led.
 
 ## Repots innehåll
 
 ```
-docs/                 01–06 plus AI-loggen
-board/                Boardets kolumner, backlog.csv, skript som skapar issues
-prototype/index.html  Den klickbara prototypen, fristående HTML
-InlammningUseCase/    .NET 10-projekt, skelett för Del B
+docs/                  01–08 plus AI-loggen
+docs/05-design/        skiss och wireframes (SVG)
+docs/board/            skärmdumpar av projektets fyra vyer
+board/                 kolumner, fält, etiketter, backlog.csv, skript
+prototype/index.html   den klickbara prototypen, fristående HTML
+InlammningUseCase/     .NET 10-projekt, skelett för Del B
 ```
 
 ## Öppna prototypen lokalt
@@ -70,21 +82,57 @@ start prototype/index.html      # Windows
 
 Inget byggsteg, inga beroenden.
 
+## Del B
+
+Byggs med **.NET 10 Web API** och **React**, med inloggning och roller i
+applikationen (JWT med roll-claims). Stacken och vad som ändrades från Del A
+står i
+[docs/07](docs/07-losningsforslag-och-arkitektur.md#vad-som-ändrades-och-varför).
+Leveransplanen ligger i samma dokument; `InlammningUseCase/` är i dag bara ett
+tomt .NET 10-skelett.
+
 ## Status och kända luckor
 
-**Kundens svar på de tio frågorna är inte ifyllda.** Frågorna i
-[docs/03](docs/03-kundfragor-och-svar.md) står kvar som `_Svar: [väntar]_`.
-Sams ursprungsmejl besvarade delar av fråga 1, 4, 6 och 10 – det är redovisat
-i samma dokument.
+**Alla tio kundsvar är införda** i
+[docs/02](docs/02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade),
+var och ett med en *vad svaret ändrade*-tabell. De största följderna:
 
-Där jag dragit en slutsats i stället för att läsa den hos kunden är det märkt
-**🔶**. Sök på 🔶 i `docs/` för att hitta alla antaganden som ska stämmas av.
-De största är:
+| Svar | Vad det ändrade |
+|---|---|
+| **1** | Baslinje: svar på ca **vart tredje råd** i dag. Rollen heter **verkstadschef** |
+| **2** | `Avvisat` → **`Återsänt`** med retur till analytikern, **US-16** tillagd, `Ej tilldelat`-kön borta |
+| **3** | ca 200 råd/månad – modulär monolit bekräftad, NFR-1 omskriven |
+| **4** | Nya obligatoriska fält **segment** och **rådtyp**. `Rekommenderad åtgärd` är inte kundens krav |
+| **5** | Tidsgränserna **72 / 336 / 720 h** – vi hade gissat tre gånger för kort. Förfallodatumet är härlett, inte redigerbart |
+| **6** | Utfallet: `Fel bekräftat` / `Inget fel hittat` / **`Kunde inte utföra`**, tre obligatoriska uppgifter, **inga artikelnummer** i v1 |
+| **7** | Egen inloggning, **ingen DMS-integration** i v1 – vilket tog bort vår motåtgärd mot den största risken |
+| **8** | Verkstaden ser beskrivningen, **inte rådatan** → **US-03 ute ur MVP** |
+| **9** | Ingen slutkundsinloggning – en roll mindre att bygga |
+| **10** | **Två** nyckeltal: andel råd med utfall (mål *"nästan alla"*) och träffsäkerhet **per typ av råd**. US-11 höjd till Must |
 
-- hur serviceråd skickas i dag (fråga 1),
-- om återförsäljarna finns i koncernens partnerkatalog (docs/05),
-- vad som ska mätas efter sex månader (fråga 10).
+Sju 🔶-antaganden är borta. Räknat över alla svaren hade vi gissat fel eller för
+brett i åtta fall av elva – varje antagande var rimligt och märkt 🔶, men
+rimliga antaganden är inte svar. Hela genomgången står i
+[docs/08](docs/08-avgransningar-risker-och-nasta-steg.md#och-sedan-kom-svar-510).
 
-**US-12 och US-07 är våra utökningar**, inte något Sam bett om. Därför ligger
-de på Should och inte Must – spårbarheten mot mejlet finns i
-[docs/04](docs/04-krav-och-user-stories.md#spårbarhet-mot-kundens-mejl).
+**Skärmdumparna av projektets fyra vyer är inte tagna.** Filnamn och
+instruktioner finns i [docs/board/](docs/board/).
+
+Kvar som **🔶** är fem följdfrågor som svaren själva gav upphov till. Sök på 🔶
+i `docs/` för att hitta dem. De som ändrar mest:
+
+- **15** – räknas en kurerad mätserie som rådata eller som del av
+  beskrivningen? Blir svaret nej kommer US-03 och diagrammet tillbaka,
+- **16** – ska `Kunde inte utföra` räknas i träffsäkerhetens nämnare? Vi räknar
+  den inte, men det är vårt beslut,
+- **17** – betyder *"per typ av råd"* rådtyp eller signaltyp? Vi har byggt
+  båda, med rådtyp förvalt,
+- **11** – kan ett råd som är felaktigt i sak avslutas? Delvis löst av
+  `Kunde inte utföra`,
+- **13** – styr rådtypen något mer än rapporteringen?
+
+**US-07 och US-12 är våra utökningar**, inte något kunden bett om, och ligger
+därför på Should. **US-03 var också vår**, och den visade sig dessutom motsäga
+svar 8 – den är struken ur MVP, inte nedprioriterad. Spårbarheten mot kundens
+ord finns i
+[docs/04](docs/04-krav-och-user-stories.md#spårbarhet-mot-kundens-ord).
