@@ -66,13 +66,21 @@ dokument länkar till nästa led.
 ## Repots innehåll
 
 ```
-docs/                  01–08 plus AI-loggen
-docs/05-design/        skiss och wireframes (SVG)
-docs/board/            skärmdumpar av projektets fyra vyer
-board/                 kolumner, fält, etiketter, backlog.csv, skript
-prototype/index.html   den klickbara prototypen, fristående HTML
-InlammningUseCase/     .NET 10-projekt, skelett för Del B
+docs/                            01–08 plus AI-loggen
+docs/05-design/                  skiss och wireframes (SVG)
+docs/board/                      skärmdumpar av projektets fyra vyer
+board/                           kolumner, fält, etiketter, backlog.csv, skript
+prototype/index.html             den klickbara prototypen, fristående HTML
+
+InlammningUseCase/               Web API:t – endpoints, auth, DTO:er
+InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
+InlammningUseCase.Application/   use cases, radfilter, nyckeltal
+InlammningUseCase.Infrastructure/ EF Core, seeddata, lösenord, JWT
+InlammningUseCase.Domain.Tests/  enhetstester (50)
+InlammningUseCase.Api.Tests/     integrationstester (18)
 ```
+
+Beroendena pekar inåt: `Domain` känner inte till databasen och inte till HTTP.
 
 ## Öppna prototypen lokalt
 
@@ -87,9 +95,56 @@ Inget byggsteg, inga beroenden.
 Byggs med **.NET 10 Web API** och **React**, med inloggning och roller i
 applikationen (JWT med roll-claims). Stacken och vad som ändrades från Del A
 står i
-[docs/07](docs/07-losningsforslag-och-arkitektur.md#vad-som-ändrades-och-varför).
-Leveransplanen ligger i samma dokument; `InlammningUseCase/` är i dag bara ett
-tomt .NET 10-skelett.
+[docs/07](docs/07-losningsforslag-och-arkitektur.md#vad-som-ändrades-och-varför),
+leveransplanen i samma dokument.
+
+### Kör och testa
+
+```bash
+dotnet run --project InlammningUseCase    # API:t, skapar och seedar databasen
+dotnet test                               # 68 tester
+```
+
+Databasen är **SQLite** i sprint 1, så att `dotnet run` och `dotnet test`
+fungerar utan databasserver – provider-bytet till SQL Server eller PostgreSQL
+är en rad i `InfrastructureServices.cs`. Schemat skapas med `EnsureCreated` och
+migrations läggs till i sprint 2, när modellen slutat röra sig.
+
+Demokonton, alla med lösenordet `Demo!1234`:
+
+| Konto | Roll |
+|---|---|
+| `sam@volvopenta.example` | Analytiker |
+| `chef.goteborg@nordmarin.example` | Verkstadschef, Göteborg |
+| `tina@nordmarin.example` | Tekniker, Göteborg |
+| `region.norden@volvopenta.example` | Regionkontor, Norden |
+
+```bash
+curl -X POST http://localhost:5199/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"sam@volvopenta.example","password":"Demo!1234"}'
+```
+
+### Sprint 1 – klart
+
+- **Domänmodell och statusmaskin.** Status är alltid en följd av en handling.
+  Det finns ingen `PATCH /status` och ingen setter på `Status`.
+- **De fyra tvingande reglerna**, med enhetstest var: `Inbokat` utan tekniker
+  kastar, `Åtgärdat` utan komplett utfall kastar, `Återsänt` utan kommentar
+  kastar, och `Återsänt → Nytt` bevarar händelseloggen.
+- **Seeddata** – tre återförsäljare, fem tekniker, 1 203 motorer och råd i
+  varje status, byggda genom den riktiga statusmaskinen så att även seeddatan
+  har en korrekt händelselogg.
+- **Konton och roller** – egen inloggning, PBKDF2-hashade lösenord, JWT med
+  roll-claims plus `dealer_id` och `technician_id`. Rollkrav på varje endpoint
+  och radfilter i applikationslagret.
+- **Skapa och publicera råd** (US-01, US-02, US-04), plus kvittens,
+  fördelning, utfall, retur och omroutning, eftersom
+  missbruksberättelserna behöver en endpoint att nekas av.
+- **Ett integrationstest per missbruksberättelse** MB-1–MB-7.
+
+Kvar i sprint 1: **React-skelettet**. Resten av leveransplanen står i
+[docs/07](docs/07-losningsforslag-och-arkitektur.md#leveransplan).
 
 ## Status och kända luckor
 

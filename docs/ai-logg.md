@@ -417,3 +417,44 @@ slarvig som saknar samma krav. Därför 🔶-markeringarna och
 spårbarhetstabellen i [04](04-krav-och-user-stories.md) – varje krav ska gå
 att härleda till en rad i mejlet, och det som inte kan det är märkt som vår
 egen utökning.
+
+---
+
+## 2026-12-08 · Del B, sprint 1: domän, statusmaskin, seeddata, konton och roller
+
+**Vad jag bad om:** committa det staged Del A-arbetet, och starta Del B enligt
+leveransplanen i [07](07-losningsforslag-och-arkitektur.md#leveransplan).
+`InlammningUseCase/` var ett tomt console-skelett och skulle bli ett Web
+API-projekt. Sprint 1: domänmodell, statusmaskin, seeddata, konton och roller,
+skapa och publicera råd. De fyra tvingande reglerna skulle vara täckta av
+enhetstest, plus ett integrationstest per missbruksberättelse MB-1–MB-7.
+
+**Vad AI:n gjorde:** la Del A i nio commits efter dokumentens logiska delar,
+och byggde sedan lösningen i fyra projekt plus två testprojekt enligt
+lagerindelningen i 07 – `Domain`, `Application`, `Infrastructure` och Web
+API:t. Statusmaskinen ligger i `Advisory`, med de fyra reglerna som kastande
+regler och ingen publik setter på `Status`. 50 enhetstester och 18
+integrationstester, alla gröna.
+
+**Tre avvikelser från dokumentationen, alla medvetna:**
+
+| Avvikelse | Varför |
+|---|---|
+| **SQLite** i stället för SQL Server/PostgreSQL | `dotnet run` och `dotnet test` ska fungera utan databasserver. Integrationstesterna körs mot en riktig relationsdatabas i minnet, inte mot en in-memory-provider som inte beter sig som en databas. Provider-bytet är en rad |
+| **`EnsureCreated`** i stället för migrations | Modellen rör sig fortfarande. Migrations läggs till i sprint 2 – 07 säger "migrations i kod", så det här är en skuld, inte ett beslut |
+| **Endpoints från sprint 2 och 3 byggdes redan nu** – kvittens, fördelning, utfall, retur, omroutning, nyckeltal | MB-1–MB-7 skulle ha ett integrationstest var, och ett nekande går inte att testa utan en endpoint att nekas av. Endpointarna är tunna lager över statusmaskinen; vyerna och flödet i gränssnittet ligger kvar i sina sprintar |
+
+**En bugg värd att nämna:** första körningen av integrationstesterna föll på
+`DbUpdateConcurrencyException`. EF Core behandlar en `Guid`-nyckel som
+databasgenererad, och eftersom domänen sätter nycklarna själv tolkades varje
+**ny** händelse i händelseloggen som en befintlig rad – EF skickade `UPDATE`
+där det skulle stått `INSERT`. Åtgärden är `ValueGeneratedNever()` på alla
+Guid-nycklar. Felet syntes bara genom API:t, inte i enhetstesterna, vilket är
+precis argumentet i 07 för att behörighets- och flödestester måste gå genom
+API-ytan.
+
+**Mitt omdöme:** koden går att läsa mot dokumenten – use case-namnen,
+`AK-xx.n` i testnamnen och ett test per MB. Det jag ska kontrollera själv är
+att `Åtgärdat` verkligen inte går att nå på någon annan väg än ett utfall, och
+att radfiltret för `Regionkontor` stämmer med 06 – där har jag en region per
+konto, medan 06 skriver "användarens regioner" i plural.
