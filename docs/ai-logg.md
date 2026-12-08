@@ -25,8 +25,8 @@ Del A och bad om hjälp att bygga leveransen i den här mappen. Jag arbetar ensa
 **Vad jag bad om:** förstå kunden och problemet utifrån casetexten och de tre
 angivna källorna.
 
-**Vad AI:n gjorde:** skrev [01](01-om-kunden-och-verksamheten.md) och
-[02](02-problem-och-nulage.md). Delade upp casets titel i två problem –
+**Vad AI:n gjorde:** skrev [01](01-foretaget.md) och
+[02](02-kundfragor.md). Delade upp casets titel i två problem –
 distributionen av rådet, och avsaknaden av uppföljning – och formulerade
 P1–P7 samt problemformuleringen.
 
@@ -47,7 +47,7 @@ tre källorna i uppgiftstexten.
 
 **Vad jag bad om:** tio numrerade kundfrågor enligt instruktionen.
 
-**Vad AI:n gjorde:** skrev [03, sedan inarbetat i 02](02-problem-och-nulage.md#kundens-frågor-och-svar) med tio frågor,
+**Vad AI:n gjorde:** skrev [03, sedan inarbetat i 02](02-kundfragor.md#kundens-frågor-och-svar) med tio frågor,
 var och en med en rad om varför frågan ställs, plus ett avsnitt om vad som
 medvetet *inte* frågades (teknikval, modellernas matematik, budget).
 
@@ -61,9 +61,9 @@ rätt i Del A. **Kundens svar är inte ifyllda** – de ska in från tråden.
 **Vad jag bad om:** user stories med acceptanskriterier, och ett
 lösningsförslag med .NET-stack.
 
-**Vad AI:n gjorde:** skrev [04](04-krav-och-user-stories.md) (fyra personas,
+**Vad AI:n gjorde:** skrev [04](04-user-stories.md) (fyra personas,
 sju epics, US-01–US-14, MoSCoW, sju NFR, Definition of Done) och
-[05, sedan omnumrerad till 07](07-losningsforslag-och-arkitektur.md) (lagrad modulär monolit,
+[05, sedan 07, nu 06](06-teknisk-plan.md) (lagrad modulär monolit,
 domänmodell, statusmaskin, API-endpoints, teststrategi, fyra förkastade
 alternativ).
 
@@ -130,7 +130,7 @@ ingen person pekades ut. Det är ett eget krav i mejlet och det var inte med.
 | Mejlet infört ordagrant, problem P1–P7 omskrivna med citat som källa | docs/02 |
 | **US-15** tillagd: fördela till namngiven tekniker. `Inbokat` kräver nu både datum och tekniker | docs/04 |
 | Spårbarhetstabell: varje rad i mejlet → vilka stories som täcker den | docs/04 |
-| `Technician`-entitet, `AssignedTechnicianId`, ny statusmaskin, `POST /assign` | docs/05 |
+| `Technician`-entitet, `AssignedTechnicianId`, ny statusmaskin, `POST /assign` | docs/06 |
 | Ny vy "Mina uppdrag" för teknikern, och ett fördelningssteg i flödet | prototype |
 | Min påhittade analytiker "Anna Lindqvist" ersatt av **Sam** | alla dokument + prototyp |
 | US-15 tillagd i backloggen (E3, Must, sprint 2) | board/backlog.csv |
@@ -166,12 +166,12 @@ svar.
 | Tillägg | Var |
 |---|---|
 | Use case-diagram (SVG) och UC-1–UC-7 med aktör, intressenter, för- och eftervillkor, huvudflöde, alternativa flöden och felflöden | ny [03](03-use-cases.md) |
-| Alla acceptanskriterier omskrivna till **Givet / När / Så** med egna ID (`AK-xx.n`) | [04](04-krav-och-user-stories.md) |
-| Sju **missbruksberättelser** MB-1–MB-7 med vad som ska nekas, på vilken nivå, och ett test var | [04](04-krav-och-user-stories.md#missbruksberättelser) |
+| Alla acceptanskriterier omskrivna till **Givet / När / Så** med egna ID (`AK-xx.n`) | [04](04-user-stories.md) |
+| Sju **missbruksberättelser** MB-1–MB-7 med vad som ska nekas, på vilken nivå, och ett test var | [04](04-user-stories.md#missbruksberättelser) |
 | Navigationsskiss och wireframes för sju vyer, som SVG i repot | ny [05-design](05-design/) |
-| **Behörighetsmatris** per roll, plus radfilter och fältmatris för vilken data varje roll ser | ny [06](06-behorighet-och-dataatkomst.md) |
-| Kundfrågorna flyttade in i problemdokumentet, med plats för svar och *vad svaret ändrade* | [02](02-problem-och-nulage.md) |
-| Stacken bytt till React + .NET 10 Web API, inloggning och roller i applikationen | [07](07-losningsforslag-och-arkitektur.md) |
+| **Behörighetsmatris** per roll, plus radfilter och fältmatris för vilken data varje roll ser | ny [06](06-teknisk-plan.md) |
+| Kundfrågorna flyttade in i problemdokumentet, med plats för svar och *vad svaret ändrade* | [02](02-kundfragor.md) |
+| Stacken bytt till React + .NET 10 Web API, inloggning och roller i applikationen | [06](06-teknisk-plan.md) |
 
 **Vad jag själv bestämde, och som AI:n inte hade kommit på:**
 
@@ -243,9 +243,9 @@ Exakt samma sak hände med originalmejlet i Del A.
 och lämna 6–10 tomma.
 
 **Vad AI:n gjorde:** förde in svaren i
-[02](02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade) med en
+[02](02-kundfragor.md#kundens-svar-och-vad-varje-svar-ändrade) med en
 *vad svaret ändrade*-tabell per fråga, och propagerade ändringarna genom 03,
-04, 05-design, 06, 07, 08, prototypen och boardet.
+04, 05-design, 06, 07, prototypen och boardet.
 
 **Det svar som ändrade mest var nummer 2**, och det var inte det jag väntade
 mig. *"Hamnar ett råd fel skickar chefen tillbaka det till analytikern med en
@@ -279,7 +279,7 @@ en idé och att försvara en implementation av den.
 **Nya fält:** `Segment` (Marint / Industri) på motorn och `Rådtyp`
 (Kontroll / Byte / Justering) på rådet, båda obligatoriska. Rådtypen fanns
 inte alls i min modell. Jag noterar att kunden säger **två** segment medan
-[01](01-om-kunden-och-verksamheten.md) beskriver tre marknader utifrån
+[01](01-foretaget.md) beskriver tre marknader utifrån
 offentliga källor – systemets fält följer kundens indelning, och skillnaden är
 redovisad i stället för utjämnad.
 
@@ -363,7 +363,7 @@ ingen DMS-integration i v1. Min plan mot projektets största risk –
 att de slapp dubbel inmatning. Den risken står nu kvar oförminskad, och det
 enda som är kvar att möta den med är att formuläret går snabbt att fylla i.
 Det är därför vy 5 har exakt kundens tre fält och inget mer. Jag skrev om
-riskraden i [08](08-avgransningar-risker-och-nasta-steg.md#risker) så att det
+riskraden i [07](07-avgransningar-risker-och-nasta-steg.md#risker) så att det
 står vad som faktiskt återstår i stället för en motåtgärd som inte finns.
 
 **Vad jag inte lät AI:n göra:** tolka *"per typ av råd"* åt mig som om det var
@@ -414,7 +414,7 @@ kundens egna ord gör det.
 **Risk jag är medveten om:** AI-text låter säkrare än underlaget är. En
 välformulerad lösning som saknar ett krav är svårare att upptäcka än en
 slarvig som saknar samma krav. Därför 🔶-markeringarna och
-spårbarhetstabellen i [04](04-krav-och-user-stories.md) – varje krav ska gå
+spårbarhetstabellen i [04](04-user-stories.md) – varje krav ska gå
 att härleda till en rad i mejlet, och det som inte kan det är märkt som vår
 egen utökning.
 
@@ -423,7 +423,7 @@ egen utökning.
 ## 2026-12-08 · Del B, sprint 1: domän, statusmaskin, seeddata, konton och roller
 
 **Vad jag bad om:** committa det staged Del A-arbetet, och starta Del B enligt
-leveransplanen i [07](07-losningsforslag-och-arkitektur.md#leveransplan).
+leveransplanen i [06](06-teknisk-plan.md#leveransplan).
 `InlammningUseCase/` var ett tomt console-skelett och skulle bli ett Web
 API-projekt. Sprint 1: domänmodell, statusmaskin, seeddata, konton och roller,
 skapa och publicera råd. De fyra tvingande reglerna skulle vara täckta av
@@ -458,3 +458,64 @@ API-ytan.
 att `Åtgärdat` verkligen inte går att nå på någon annan väg än ett utfall, och
 att radfiltret för `Regionkontor` stämmer med 06 – där har jag en region per
 konto, medan 06 skriver "användarens regioner" i plural.
+
+---
+
+## 2026-12-08 · Dokumenten lagda om efter uppgiftens mall
+
+**Vad jag bad om:** att lägga om `docs/` efter de sju delarna uppgiften
+namnger, och att göra det i ett svep eftersom ändringen rör korsreferenser
+genom hela repot.
+
+**Det kapades en tredje gång.** Jag klistrade in läget, uppgiftstexten och
+Nemos återkoppling, och materialet bröts mitt i en mening igen – den här
+gången mitt i ordet *"Roadmap (pe"*, varpå resten av punkt 1 och hela början
+av punkt 2 föll bort. AI:n gjorde inte som jag halvt hade räknat med och
+gissade resten, utan citerade sömmen ordagrant och bad om just det spannet
+om. Det är samma fel som med originalmejlet och med kundsvaren, och det är nu
+tredje gången det är inklistrad text i kursmaterialet som sväljer resten.
+Lärdomen är inte AI:ns utan min: **klistra in i en fil, inte i ett
+terminalfönster.**
+
+**Vad AI:n gjorde:**
+
+| Ändring | Var |
+|---|---|
+| `01` fick personas (flyttade från 04), problemet i en mening och scope (flyttat från 02) | [01](01-foretaget.md) |
+| `02` omdöpt till `02-kundfragor` | [02](02-kundfragor.md) |
+| `04` omdöpt till `04-user-stories`, personas ut | [04](04-user-stories.md) |
+| **`06` och `07` sammanslagna** till `06-teknisk-plan`, med innehållsförteckning | [06](06-teknisk-plan.md) |
+| `08` blev `07` | [07](07-avgransningar-risker-och-nasta-steg.md) |
+| Alla korsreferenser i `docs/`, `README.md`, `board/README.md` och `docs/board/README.md`, inklusive synliga etiketter som `[07]` och `[08]` | hela repot |
+| Omläggningen redovisad som en egen tabell | [07](07-avgransningar-risker-och-nasta-steg.md#och-sedan-lades-dokumenten-om-efter-uppgiftens-egen-mall) |
+
+**Vad jag själv bestämde:** att de historiska *Var*-kolumnerna i 02 och 07
+skulle skrivas om till den nya numreringen i stället för att stå kvar som de
+var. De beskriver var en ändring landade *då*, så argumentet för att låta dem
+stå var inte dumt. Men en läsare som följer en sådan rad i dag ska hamna i
+rätt dokument, inte i det dokument som hade numret i förrgår. Där `06, 07`
+stod i samma cell kollapsade de till `06`, eftersom dokumenten nu är ett.
+
+**Däremot lät jag AI:ns renumrering av själva loggen vara begränsad till
+länkmålen.** Posterna ovan säger fortfarande *"skrev 05, sedan 07, nu 06"* –
+loggen är kronologisk och ska visa att numret har rört sig, inte låta som att
+dokumentet alltid hette det det heter i dag.
+
+**Att sammanslagningen var rätt syntes på korsreferenserna.** 06 och 07 pekade
+på varandra på nio ställen. Behörigheten var aldrig ett eget lager – radfiltret
+hör till domänmodellen och fältmatrisen till API-svaret – och uppgiften vill
+mycket riktigt ha domänmodell, arkitektur, endpoints, behörighetsmatris och de
+två mätvärdena i **ett** dokument. Min uppdelning hade sett ut som ordning och
+var en gräns som inte finns i systemet.
+
+**Mitt omdöme:** mekaniskt arbete, men inte riskfritt – 175 länkar och ankare
+går sönder tyst, de ger inget felmeddelande, de bara leder fel. AI:n skrev ett
+kontrollskript som slugifierar varje rubrik och verifierar varje länkmål och
+varje ankare, och det tog tre försök att få rätt: först kollapsade det
+blankstegsgrupper till ett bindestreck (GitHub ger ett per blanksteg), sedan
+strök en teckenklass med flerbytetecken sönder å, ä och ö eftersom `sed`
+arbetar byte för byte. **Att de två första körningarna gav "trasiga" länkar som
+i själva verket var hela är den nyttigaste påminnelsen i den här omgången:**
+ett verktyg som rapporterar fel har inte automatiskt rätt. Jag lät det inte
+"laga" de påstådda felen förrän jag hade kontrollerat rubrikerna för hand.
+Slutläget är 175 av 175 gröna.
