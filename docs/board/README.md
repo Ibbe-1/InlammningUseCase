@@ -6,14 +6,13 @@ Boardets kolumner, fält, etiketter och backlog dokumenteras i
 [`board/README.md`](../../board/README.md). Den här mappen innehåller
 **skärmdumparna** av de fyra vyerna.
 
-> ⚠️ **Status: skärmdumparna är inte tagna än.** Filnamnen nedan är de som
-> dokumentet länkar till. Lägg bilderna i den här mappen med exakt de namnen,
-> så renderas de automatiskt.
+> ✅ **Status: alla fyra skärmdumparna är tagna** och renderas nedan.
+> Boardet har sex fält (`Status`, `Priority`, `MoSCoW`, `Epic`, `Size`,
+> `Sprint`), 16 kort och etiketter per epic, prioritet och MoSCoW-nivå.
 >
 > 🔶 Jag har utgått från att "de fyra vyerna" är Board, Tabell, Per epic och
-> Sprint. Stäm av mot uppgiftstexten innan inlämning – om kursen specificerar
-> andra fyra vyer är det namnen och grupperingarna nedan som ska ändras,
-> inte fälten.
+> Sprint. Specificerar kursen andra fyra vyer är det namnen och
+> grupperingarna nedan som ska ändras, inte fälten.
 
 ---
 

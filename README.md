@@ -170,8 +170,9 @@ brett i åtta fall av elva – varje antagande var rimligt och märkt 🔶, men
 rimliga antaganden är inte svar. Hela genomgången står i
 [docs/08](docs/08-avgransningar-risker-och-nasta-steg.md#och-sedan-kom-svar-510).
 
-**Skärmdumparna av projektets fyra vyer är inte tagna.** Filnamn och
-instruktioner finns i [docs/board/](docs/board/).
+**GitHub Projectet är uppsatt:** sex fält, 16 kort, etiketter per epic,
+prioritet och MoSCoW-nivå, och fyra vyer. Skärmdumparna av vyerna finns i
+[docs/board/](docs/board/).
 
 Kvar som **🔶** är fem följdfrågor som svaren själva gav upphov till. Sök på 🔶
 i `docs/` för att hitta dem. De som ändrar mest:
