@@ -42,7 +42,7 @@ Den vy som visar att fälten finns och är ifyllda på varje kort.
 |---|---|
 | **Fil** | `02-tabell-alla-falt.png` |
 | **Layout** | Table |
-| **Kolumner** | Title · `Status` · `Priority` · `MoSCoW` · `Epic` · `Size` · `Sprint` · Labels |
+| **Kolumner** | Title · `Status` · `Priority` · `Size` · `Epic` · `MoSCoW` · `Sprint` |
 | **Sort** | `Priority` fallande, därefter `Sprint` |
 | **Att visa i skärmdumpen** | Att alla 16 kort har värden i alla fält – inga tomma celler |
 
