@@ -47,9 +47,9 @@ Den vy som visar att fälten finns och är ifyllda på varje kort.
 
 ## Vy 3 · Per epic – grupperad på Epic
 
-Spårbarheten mot [docs/04](../04-krav-och-user-stories.md#epics): varje kort
+Spårbarheten mot [docs/04](../04-user-stories.md#epics): varje kort
 hör till en epic, och varje epic löser ett numrerat problem ur
-[docs/02](../02-problem-och-nulage.md#problem-konkret).
+[docs/02](../02-kundfragor.md#problem-konkret).
 
 ![Vy grupperad på Epic](03-per-epic.png)
 
@@ -63,7 +63,7 @@ hör till en epic, och varje epic löser ett numrerat problem ur
 ## Vy 4 · Sprint – leveransplanen
 
 Samma leveransplan som i
-[docs/07](../07-losningsforslag-och-arkitektur.md#leveransplan), men som board.
+[docs/06](../06-teknisk-plan.md#leveransplan), men som board.
 
 ![Vy grupperad på Sprint](04-sprint.png)
 

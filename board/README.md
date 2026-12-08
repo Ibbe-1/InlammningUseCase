@@ -17,7 +17,7 @@ prioritetsskalan står på svenska i hela leveransen: `Låg` / `Medel` / `Hög`.
 | **Sprint** | Valt till pågående sprint | Kortet har acceptanskriterier och en storlek |
 | **In progress** | Någon arbetar på det nu | Max 3 kort samtidigt (jag arbetar ensam) |
 | **In review** | Kod klar, väntar genomgång | PR öppen, acceptanskriterier genomgångna |
-| **Done** | Uppfyller Definition of Done | Se [docs/04](../docs/04-krav-och-user-stories.md#definition-of-done) |
+| **Done** | Uppfyller Definition of Done | Se [docs/04](../docs/04-user-stories.md#definition-of-done) |
 
 WIP-gräns 3 i **In progress**. Jag arbetar ensam, och fler parallella kort
 betyder i praktiken att inget blir klart.
@@ -27,11 +27,11 @@ betyder i praktiken att inget blir klart.
 | Fält | Typ | Värden | Källa |
 |---|---|---|---|
 | `Status` | Single select | Backlog / Sprint / In progress / In review / Done | boardets arbetsflöde |
-| `Priority` | Single select | **Låg / Medel / Hög** | kundens svar på fråga 5, se [docs/02](../docs/02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade) |
-| `MoSCoW` | Single select | Must / Should / Could | vår egen MVP-avgränsning i [docs/04](../docs/04-krav-och-user-stories.md#user-stories) |
-| `Epic` | Single select | E1–E7 | [docs/04](../docs/04-krav-och-user-stories.md#epics) |
+| `Priority` | Single select | **Låg / Medel / Hög** | kundens svar på fråga 5, se [docs/02](../docs/02-kundfragor.md#kundens-svar-och-vad-varje-svar-ändrade) |
+| `MoSCoW` | Single select | Must / Should / Could | vår egen MVP-avgränsning i [docs/04](../docs/04-user-stories.md#user-stories) |
+| `Epic` | Single select | E1–E7 | [docs/04](../docs/04-user-stories.md#epics) |
 | `Size` | Number | 1, 2, 3, 5, 8 (storypoäng) | egen uppskattning |
-| `Sprint` | Single select | Sprint 1–4 | [docs/07](../docs/07-losningsforslag-och-arkitektur.md#leveransplan) |
+| `Sprint` | Single select | Sprint 1–4 | [docs/06](../docs/06-teknisk-plan.md#leveransplan) |
 
 **Prioritetsvärdena är inte översatta, och det är avsiktligt.** `Låg` / `Medel`
 / `Hög` är kundens skala ur svar 5 – samma ord sitter på ett serviceråd i
@@ -70,7 +70,7 @@ backloggen skrivits – US-15 ur kundens mejl, US-16 ur kundens svar 2. Det syns
 i backloggen att de kom senare, och varför.
 
 Varje kort heter `US-xx` och motsvarar exakt en user story i
-[docs/04](../docs/04-krav-och-user-stories.md). Acceptanskriterierna på kortet
+[docs/04](../docs/04-user-stories.md). Acceptanskriterierna på kortet
 är `AK-xx.n` därifrån, ordagrant – det finns en enda källa till sanning, och
 det är dokumentet. Varje user story pekar i sin tur på ett use case i
 [docs/03](../docs/03-use-cases.md).

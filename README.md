@@ -50,23 +50,22 @@ påminnelser i gränssnittet:
 
 | | Dokument | Innehåll |
 |---|---|---|
-| 01 | [Om kunden och verksamheten](docs/01-om-kunden-och-verksamheten.md) | Segment, återförsäljarnätverket, intressenter, affärsdrivkraft |
-| 02 | [Problemet, nuläget och kundens svar](docs/02-problem-och-nulage.md) | Mejlet, nulägesflöde, problem P1–P7, problemformulering, mål med baslinje, **alla tio kundsvar** med vad varje svar ändrade, plus följdfrågorna 11–17 |
+| 01 | [Företaget](docs/01-foretaget.md) | Segment, återförsäljarnätverket, problemet i en mening, intressenter, **personas**, affärsdrivkraft, **scope** |
+| 02 | [Kundfrågor, problem och nuläge](docs/02-kundfragor.md) | Mejlet, nulägesflöde, problem P1–P7, problemformulering, mål med baslinje, **alla tio kundsvar** med vad varje svar ändrade, plus följdfrågorna 11–17 |
 | 03 | [Use cases](docs/03-use-cases.md) | Use case-diagram och UC-1–UC-7 med aktör, förvillkor, huvudflöde, alternativa flöden och felflöden |
-| 04 | [Krav och user stories](docs/04-krav-och-user-stories.md) | Personas, E1–E7, US-01–US-16, acceptanskriterier som Givet/När/Så, **missbruksberättelser MB-1–MB-7**, NFR, DoD |
+| 04 | [User stories och acceptanskriterier](docs/04-user-stories.md) | E1–E7, US-01–US-16, acceptanskriterier som Givet/När/Så, **missbruksberättelser MB-1–MB-7**, NFR, DoD |
 | 05 | [Design](docs/05-design/) | Skiss över navigationen, wireframes för sju vyer, prototyplänken |
-| 06 | [Behörighet och dataåtkomst](docs/06-behorighet-och-dataatkomst.md) | Behörighetsmatris per roll, radfilter och fältmatris för vilken data varje roll ser |
-| 07 | [Lösningsförslag och arkitektur](docs/07-losningsforslag-och-arkitektur.md) | .NET 10 Web API + React, lager, domänmodell, statusmaskin, API, teststrategi |
-| 08 | [Avgränsningar, risker och nästa steg](docs/08-avgransningar-risker-och-nasta-steg.md) | Vad som ligger utanför, risker, nästa steg |
+| 06 | [Teknisk plan](docs/06-teknisk-plan.md) | .NET 10 Web API + React, lager, domänmodell, statusmaskin, de två måtten, API-endpoints, **behörighetsmatris, radfilter och fältmatris**, teststrategi, leveransplan |
+| 07 | [Avgränsningar, risker och nästa steg](docs/07-avgransningar-risker-och-nasta-steg.md) | Vad som ligger utanför, risker, nästa steg |
 
 Spårbarheten går i en kedja: **kundens ord → problem (02) → use case (03) →
-user story och AK (04) → vy (05) → behörighet (06) → endpoint (07)**. Varje
+user story och AK (04) → vy (05) → behörighet och endpoint (06)**. Varje
 dokument länkar till nästa led.
 
 ## Repots innehåll
 
 ```
-docs/                            01–08 plus AI-loggen
+docs/                            01–07 plus AI-loggen
 docs/05-design/                  skiss och wireframes (SVG)
 docs/board/                      skärmdumpar av projektets fyra vyer
 board/                           kolumner, fält, etiketter, backlog.csv, skript
@@ -95,7 +94,7 @@ Inget byggsteg, inga beroenden.
 Byggs med **.NET 10 Web API** och **React**, med inloggning och roller i
 applikationen (JWT med roll-claims). Stacken och vad som ändrades från Del A
 står i
-[docs/07](docs/07-losningsforslag-och-arkitektur.md#vad-som-ändrades-och-varför),
+[docs/06](docs/06-teknisk-plan.md#vad-som-ändrades-och-varför),
 leveransplanen i samma dokument.
 
 ### Kör och testa
@@ -144,12 +143,12 @@ curl -X POST http://localhost:5199/api/auth/login \
 - **Ett integrationstest per missbruksberättelse** MB-1–MB-7.
 
 Kvar i sprint 1: **React-skelettet**. Resten av leveransplanen står i
-[docs/07](docs/07-losningsforslag-och-arkitektur.md#leveransplan).
+[docs/06](docs/06-teknisk-plan.md#leveransplan).
 
 ## Status och kända luckor
 
 **Alla tio kundsvar är införda** i
-[docs/02](docs/02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade),
+[docs/02](docs/02-kundfragor.md#kundens-svar-och-vad-varje-svar-ändrade),
 var och ett med en *vad svaret ändrade*-tabell. De största följderna:
 
 | Svar | Vad det ändrade |
@@ -168,7 +167,7 @@ var och ett med en *vad svaret ändrade*-tabell. De största följderna:
 Sju 🔶-antaganden är borta. Räknat över alla svaren hade vi gissat fel eller för
 brett i åtta fall av elva – varje antagande var rimligt och märkt 🔶, men
 rimliga antaganden är inte svar. Hela genomgången står i
-[docs/08](docs/08-avgransningar-risker-och-nasta-steg.md#och-sedan-kom-svar-510).
+[docs/07](docs/07-avgransningar-risker-och-nasta-steg.md#och-sedan-kom-svar-510).
 
 **GitHub Projectet är uppsatt:** sex fält, 16 kort, etiketter per epic,
 prioritet och MoSCoW-nivå, och fyra vyer. Skärmdumparna av vyerna finns i
@@ -191,4 +190,4 @@ i `docs/` för att hitta dem. De som ändrar mest:
 därför på Should. **US-03 var också vår**, och den visade sig dessutom motsäga
 svar 8 – den är struken ur MVP, inte nedprioriterad. Spårbarheten mot kundens
 ord finns i
-[docs/04](docs/04-krav-och-user-stories.md#spårbarhet-mot-kundens-ord).
+[docs/04](docs/04-user-stories.md#spårbarhet-mot-kundens-ord).

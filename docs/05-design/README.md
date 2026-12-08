@@ -33,7 +33,7 @@ och varje led har en synlig mottagare.
 *"Ingen tekniker"*, kräver ett ifyllt utfall och vägrar återsända ett råd utan
 kommentar.
 Samma regler finns i statusmaskinen i
-[07](../07-losningsforslag-och-arkitektur.md#statusmaskin) – gränssnittet
+[06](../06-teknisk-plan.md#statusmaskin) – gränssnittet
 upprepar dem, det äger dem inte. Ett API-anrop som går runt gränssnittet nekas
 likadant.
 
@@ -42,7 +42,7 @@ Teknikern ser sina egna uppdrag, inte verkstadens inkorg. Verkstaden ser
 motorns uppgifter och analytikerns beskrivning, inte rådatan (svar 8). Det som
 inte ska
 visas är inte gråat ut – det finns inte i vyn. Fältmatrisen i
-[06](../06-behorighet-och-dataatkomst.md#fältmatris--vilken-data-varje-roll-ser-på-ett-råd).
+[06](../06-teknisk-plan.md#fältmatris--vilken-data-varje-roll-ser-på-ett-råd).
 
 **4. Mobil där arbetet sker.** Vy 5 är ritad för mobil först, eftersom
 teknikern står vid motorn (NFR-3). Chefen och analytikern arbetar vid
@@ -282,8 +282,8 @@ Sam. Det **stängs inte** – det byter adress.
 Ingen backend, ingen inloggning, ingen databas. Ändringar försvinner vid
 omladdning. Behörighetsmodellen är **visad** genom rollväxlaren, inte
 implementerad – i systemet ligger den i applikationslagret, se
-[06](../06-behorighet-och-dataatkomst.md) och
-[07](../07-losningsforslag-och-arkitektur.md).
+[06](../06-teknisk-plan.md#behörighet-och-dataåtkomst) och
+[06](../06-teknisk-plan.md#arkitektur).
 
 ### Från prototyp till Del B
 
@@ -320,6 +320,6 @@ beskrivningen visade sig vara rätt beslut först när svar 8 kom: beskrivningen
 
 Alla 🔶 om prioritetstider och om utfallets fält är **borta** – kunden har
 svarat. Det som står kvar i den här mappen är följdfrågorna 15–17 i
-[02](../02-problem-och-nulage.md#följdfrågor-som-svaren-gav-upphov-till), och
+[02](../02-kundfragor.md#följdfrågor-som-svaren-gav-upphov-till), och
 den som skulle ändra mest är **15**: räknas en kurerad mätserie som rådata?
 Blir svaret nej kommer diagrammet tillbaka i vy 4 och vy 5.
