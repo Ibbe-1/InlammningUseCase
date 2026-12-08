@@ -6,30 +6,40 @@
 
 ## Kolumner och arbetsflöde
 
+Kolumnnamnen är GitHub-mallens engelska. Fältnamnen likaså – de ligger nära
+GitHubs egna och slipper därmed vara en översättning av något som ändå visas
+på engelska i gränssnittet. **Värdena är däremot kundens egna ord**, och
+prioritetsskalan står på svenska i hela leveransen: `Låg` / `Medel` / `Hög`.
+
 | Kolumn | Betyder | Får ligga här när |
 |---|---|---|
 | **Backlog** | Identifierat, inte planerat | Kortet har titel och user story |
 | **Sprint** | Valt till pågående sprint | Kortet har acceptanskriterier och en storlek |
-| **Pågående** | Någon arbetar på det nu | Max 2 kort samtidigt (jag arbetar ensam) |
-| **Granskning** | Kod klar, väntar genomgång | PR öppen, acceptanskriterier genomgångna |
-| **Klart** | Uppfyller Definition of Done | Se [docs/04](../docs/04-krav-och-user-stories.md#definition-of-done) |
+| **In progress** | Någon arbetar på det nu | Max 3 kort samtidigt (jag arbetar ensam) |
+| **In review** | Kod klar, väntar genomgång | PR öppen, acceptanskriterier genomgångna |
+| **Done** | Uppfyller Definition of Done | Se [docs/04](../docs/04-krav-och-user-stories.md#definition-of-done) |
 
-WIP-gräns 2 i **Pågående**. Jag arbetar ensam, och fler parallella kort
+WIP-gräns 3 i **In progress**. Jag arbetar ensam, och fler parallella kort
 betyder i praktiken att inget blir klart.
 
 ## Fält på varje kort
 
 | Fält | Typ | Värden | Källa |
 |---|---|---|---|
-| `Status` | Single select | Backlog / Sprint / Pågående / Granskning / Klart | boardets arbetsflöde |
-| `Prioritet` | Single select | **Låg / Medel / Hög** | kundens svar på fråga 5, se [docs/02](../docs/02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade) |
+| `Status` | Single select | Backlog / Sprint / In progress / In review / Done | boardets arbetsflöde |
+| `Priority` | Single select | **Låg / Medel / Hög** | kundens svar på fråga 5, se [docs/02](../docs/02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade) |
 | `MoSCoW` | Single select | Must / Should / Could | vår egen MVP-avgränsning i [docs/04](../docs/04-krav-och-user-stories.md#user-stories) |
 | `Epic` | Single select | E1–E7 | [docs/04](../docs/04-krav-och-user-stories.md#epics) |
-| `Storlek` | Number | 1, 2, 3, 5, 8 (storypoäng) | egen uppskattning |
+| `Size` | Number | 1, 2, 3, 5, 8 (storypoäng) | egen uppskattning |
 | `Sprint` | Single select | Sprint 1–4 | [docs/07](../docs/07-losningsforslag-och-arkitektur.md#leveransplan) |
 
-**Varför två prioritetsfält?** `Prioritet` är kundens skala – den som också
-sitter på ett serviceråd i systemet, `Låg` / `Medel` / `Hög`. `MoSCoW` är vår
+**Prioritetsvärdena är inte översatta, och det är avsiktligt.** `Låg` / `Medel`
+/ `Hög` är kundens skala ur svar 5 – samma ord sitter på ett serviceråd i
+systemet, i prototypen och i domänkoden (`Priority.Låg`, `Priority.Medel`,
+`Priority.Hög`). Ett board som sa *Low / Medium / High* hade varit det enda
+stället i leveransen som sa något annat.
+
+**Varför två prioritetsfält?** `Priority` är kundens skala. `MoSCoW` är vår
 avgränsning av vad som är MVP. De är inte samma fråga: ett krav kan vara
 `Hög` för kunden och ändå `Should`, om det går att leverera i sprint 4 utan
 att MVP:n faller. Mappningen är `Must → Hög`, `Should → Medel`,
@@ -43,9 +53,9 @@ utanför projektvyn.
 | Etikett | Färg | Sätts på |
 |---|---|---|
 | `E1` … `E7` | blå `1F6FEB` | varje kort, en per epic |
-| `prio: Hög` | röd `D73A4A` | kort med `Prioritet = Hög` |
-| `prio: Medel` | gul `FBCA04` | kort med `Prioritet = Medel` |
-| `prio: Låg` | grön `0E8A16` | kort med `Prioritet = Låg` |
+| `prio: Hög` | röd `D73A4A` | kort med `Priority = Hög` |
+| `prio: Medel` | gul `FBCA04` | kort med `Priority = Medel` |
+| `prio: Låg` | grön `0E8A16` | kort med `Priority = Låg` |
 | `Must` / `Should` / `Could` | ljusblå `A2EEEF` | MoSCoW-nivån |
 
 ## Koppling till dokumentationen
@@ -74,6 +84,9 @@ Hela backloggen ligger i [`backlog.csv`](backlog.csv) – **16 kort**, sprint
 Id,Titel,Epic,Prioritet,MoSCoW,Storlek,Sprint
 ```
 
+CSV-rubrikerna är svenska och fältnamnen på boardet engelska. Mappningen är
+`Prioritet → Priority` och `Storlek → Size`; resten heter likadant.
+
 ---
 
 ## Så sätter du upp boardet
@@ -85,8 +98,11 @@ radera.
 
 1. Öppna projektet och lägg till fälten enligt tabellen ovan: **+** längst
    till höger i tabellhuvudet → *New field* → namn, typ och alternativ.
-2. Döp om alternativen på standardfältet `Status` till Backlog / Sprint /
-   Pågående / Granskning / Klart.
+   Mallens egna `Priority`, `Estimate` och `Size` är tomma och har fel
+   alternativ – dölj dem (**⋯** på kolumnrubriken → *Hide field*) eller byt ut
+   deras alternativ mot tabellens.
+2. Standardfältet `Status` behåller mallens alternativ: Backlog / Sprint /
+   In progress / In review / Done.
 3. Lägg in korten. Snabbaste vägen för 16 rader är att klistra in dem direkt
    i tabellvyn från [`backlog.csv`](backlog.csv).
 4. Skapa de fyra vyerna och ta skärmdumparna enligt
@@ -102,8 +118,8 @@ bash board/create-issues.sh      # ett issue per rad, med etiketter
 GH_TOKEN=github_pat_xxx bash board/create-project.sh
 ```
 
-`create-project.sh` skapar projektet, fälten `Epic`, `Prioritet`, `MoSCoW`,
-`Sprint` och `Storlek`, och lägger in alla kort ur
+`create-project.sh` skapar projektet, fälten `Epic`, `Priority`, `MoSCoW`,
+`Sprint` och `Size`, och lägger in alla kort ur
 [`backlog.csv`](backlog.csv) med fältvärden satta. Det enda det inte kan göra
 är att döpa om standardfältet `Status` – GitHubs API tillåter inte det, så
 det steget görs i webbgränssnittet oavsett.

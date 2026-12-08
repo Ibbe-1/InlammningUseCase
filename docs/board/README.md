@@ -6,14 +6,13 @@ Boardets kolumner, fält, etiketter och backlog dokumenteras i
 [`board/README.md`](../../board/README.md). Den här mappen innehåller
 **skärmdumparna** av de fyra vyerna.
 
-> ⚠️ **Status: skärmdumparna är inte tagna än.** Filnamnen nedan är de som
-> dokumentet länkar till. Lägg bilderna i den här mappen med exakt de namnen,
-> så renderas de automatiskt.
+> ✅ **Status: alla fyra skärmdumparna är tagna** och renderas nedan.
+> Boardet har sex fält (`Status`, `Priority`, `MoSCoW`, `Epic`, `Size`,
+> `Sprint`), 16 kort och etiketter per epic, prioritet och MoSCoW-nivå.
 >
 > 🔶 Jag har utgått från att "de fyra vyerna" är Board, Tabell, Per epic och
-> Sprint. Stäm av mot uppgiftstexten innan inlämning – om kursen specificerar
-> andra fyra vyer är det namnen och grupperingarna nedan som ska ändras,
-> inte fälten.
+> Sprint. Specificerar kursen andra fyra vyer är det namnen och
+> grupperingarna nedan som ska ändras, inte fälten.
 
 ---
 
@@ -28,9 +27,9 @@ Arbetsflödet. Det här är vyn som visar var varje kort står just nu.
 | **Fil** | `01-board-status.png` |
 | **Layout** | Board |
 | **Group by** | `Status` |
-| **Kolumner** | Backlog · Sprint · Pågående · Granskning · Klart |
-| **Synliga fält på kortet** | `Prioritet`, `Epic`, `Storlek` |
-| **Att visa i skärmdumpen** | WIP-gränsen 2 i **Pågående**, och att varje kort heter `US-xx` |
+| **Kolumner** | Backlog · Sprint · In progress · In review · Done |
+| **Synliga fält på kortet** | `Priority`, `Epic`, `Size` |
+| **Att visa i skärmdumpen** | WIP-gränsen 3 i **In progress**, och att varje kort heter `US-xx` |
 
 ## Vy 2 · Tabell – alla fält
 
@@ -42,8 +41,8 @@ Den vy som visar att fälten finns och är ifyllda på varje kort.
 |---|---|
 | **Fil** | `02-tabell-alla-falt.png` |
 | **Layout** | Table |
-| **Kolumner** | Title · `Status` · `Prioritet` · `MoSCoW` · `Epic` · `Storlek` · `Sprint` · Labels |
-| **Sort** | `Prioritet` fallande, därefter `Sprint` |
+| **Kolumner** | Title · `Status` · `Priority` · `Size` · `Epic` · `MoSCoW` · `Sprint` |
+| **Sort** | `Priority` fallande, därefter `Sprint` |
 | **Att visa i skärmdumpen** | Att alla 16 kort har värden i alla fält – inga tomma celler |
 
 ## Vy 3 · Per epic – grupperad på Epic
@@ -86,7 +85,7 @@ Allt görs i GitHubs webbgränssnitt. Inga nya `gh`-behörigheter, ingen token.
    varje vy: välj layout, sätt **Group by** enligt tabellerna ovan, och döp om
    fliken (klicka på flikens namn → *Rename view*) till `Board`, `Tabell`,
    `Per epic`, `Sprint`.
-3. Kontrollera att fälten `Prioritet`, `MoSCoW`, `Epic`, `Storlek` och
+3. Kontrollera att fälten `Priority`, `MoSCoW`, `Epic`, `Size` och
    `Sprint` finns och är ifyllda. Saknas något fält: **+** längst till höger
    i tabellhuvudet → *New field*. Värdena står i
    [`board/backlog.csv`](../../board/backlog.csv).
