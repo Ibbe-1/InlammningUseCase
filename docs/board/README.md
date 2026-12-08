@@ -6,13 +6,20 @@ Boardets kolumner, fält, etiketter och backlog dokumenteras i
 [`board/README.md`](../../board/README.md). Den här mappen innehåller
 **skärmdumparna** av de fyra vyerna.
 
-> ✅ **Status: alla fyra skärmdumparna är tagna** och renderas nedan.
-> Boardet har sex fält (`Status`, `Priority`, `MoSCoW`, `Epic`, `Size`,
-> `Sprint`), 16 kort och etiketter per epic, prioritet och MoSCoW-nivå.
+> ⚠️ **Status: skärmdumparna nedan är tagna före fältomläggningen** och visar
+> boardets tidigare fält (`Status` med `Sprint`, `MoSCoW`, `Priority` som
+> kundprioritet) och de fyra vyer jag själv hade valt. De ska tas om när
+> fälten och vyerna i uppgiftens lista är på plats.
 >
-> 🔶 Jag har utgått från att "de fyra vyerna" är Board, Tabell, Per epic och
-> Sprint. Specificerar kursen andra fyra vyer är det namnen och
-> grupperingarna nedan som ska ändras, inte fälten.
+> **Uppgiften specificerar vilka fyra vyer som krävs**, och det var det 🔶 som
+> stod här tidigare – nu besvarat:
+>
+> | # | Vy enligt uppgiften | Mot vad som finns i dag |
+> |---|---|---|
+> | 1 | **Board**, kolumner per `Status` | ✅ Vy 1 stämmer. `Sprint` → `Ready` i statusalternativen |
+> | 2 | **Tabell grupperad per epic**, visar `Priority`, `Size`, `Role`, `Iteration` | 🔧 Vy 2 visar alla fält men är ogrupperad, och vy 3 är grupperad per epic. De ska bli **en** vy, med `Role` och `Iteration` som nya kolumner |
+> | 3 | **Roadmap** per `Iteration` eller datum | 🔧 Ersätter vy 4 (Sprint som board) |
+> | 4 | **"Must"** – bara Must-stories, sorterade efter epic | 🔧 Finns inte än |
 
 ---
 
