@@ -169,9 +169,12 @@ brett i åtta fall av elva – varje antagande var rimligt och märkt 🔶, men
 rimliga antaganden är inte svar. Hela genomgången står i
 [docs/07](docs/07-avgransningar-risker-och-nasta-steg.md#och-sedan-kom-svar-510).
 
-**GitHub Projectet är uppsatt:** sex fält, 16 kort, etiketter per epic,
-prioritet och MoSCoW-nivå, och fyra vyer. Skärmdumparna av vyerna finns i
-[docs/board/](docs/board/).
+**GitHub Projectet är uppsatt enligt uppgiftens krav:** nio fält (`Status`,
+`Priority`, `Kundprioritet`, `Epic`, `Size`, `Typ`, `Role`, `Iteration`,
+`Sprint`), 30 kort – 7 epics, 16 stories som sub-issues och 7
+missbruksberättelser – nio etiketter, två milstolpar, påslagna
+automatiseringar och fyra vyer: Board, Tabell per epic, Roadmap och Must.
+Skärmdumparna av vyerna finns i [docs/board/](docs/board/).
 
 Kvar som **🔶** är fem följdfrågor som svaren själva gav upphov till. Sök på 🔶
 i `docs/` för att hitta dem. De som ändrar mest:
