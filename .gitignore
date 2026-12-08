@@ -14,3 +14,8 @@ project.nuget.cache
 ## OS
 Thumbs.db
 .DS_Store
+
+## SQLite-databasen som skapas och seedas vid uppstart
+*.db
+*.db-shm
+*.db-wal

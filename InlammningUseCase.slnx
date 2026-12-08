@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="InlammningUseCase/InlammningUseCase.csproj" />
+  <Folder Name="/src/">
+    <Project Path="InlammningUseCase/InlammningUseCase.csproj" />
+    <Project Path="InlammningUseCase.Application/InlammningUseCase.Application.csproj" />
+    <Project Path="InlammningUseCase.Domain/InlammningUseCase.Domain.csproj" />
+    <Project Path="InlammningUseCase.Infrastructure/InlammningUseCase.Infrastructure.csproj" />
+  </Folder>
 </Solution>
