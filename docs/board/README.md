@@ -2,23 +2,21 @@
 
 🔗 **GitHub Project:** https://github.com/users/Ibbe-1/projects/3
 
-Boardets kolumner, fält, etiketter och backlog dokumenteras i
+Boardets fält, etiketter, issues och backlog dokumenteras i
 [`board/README.md`](../../board/README.md). Den här mappen innehåller
 **skärmdumparna** av de fyra vyerna.
 
-> ✅ **Status: alla fyra skärmdumparna är tagna** och renderas nedan.
-> Boardet har sex fält (`Status`, `Priority`, `MoSCoW`, `Epic`, `Size`,
-> `Sprint`), 16 kort och etiketter per epic, prioritet och MoSCoW-nivå.
->
-> 🔶 Jag har utgått från att "de fyra vyerna" är Board, Tabell, Per epic och
-> Sprint. Specificerar kursen andra fyra vyer är det namnen och
-> grupperingarna nedan som ska ändras, inte fälten.
+> ✅ **Status: alla fyra vyerna är uppsatta enligt uppgiftens lista och
+> skärmdumpade.** Projektet har nio fält (`Status`, `Priority`,
+> `Kundprioritet`, `Epic`, `Size`, `Typ`, `Role`, `Iteration`, `Sprint`),
+> 30 kort – 7 epics, 16 stories och 7 missbruksberättelser – samt de nio
+> etiketterna och två milstolpar.
 
 ---
 
-## Vy 1 · Board – grupperad på Status
+## Vy 1 · Board – kolumner per Status
 
-Arbetsflödet. Det här är vyn som visar var varje kort står just nu.
+Arbetsflödet. Den här vyn visar var varje kort står just nu.
 
 ![Board grupperad på Status](01-board-status.png)
 
@@ -26,74 +24,65 @@ Arbetsflödet. Det här är vyn som visar var varje kort står just nu.
 |---|---|
 | **Fil** | `01-board-status.png` |
 | **Layout** | Board |
-| **Group by** | `Status` |
-| **Kolumner** | Backlog · Sprint · In progress · In review · Done |
-| **Synliga fält på kortet** | `Priority`, `Epic`, `Size` |
-| **Att visa i skärmdumpen** | WIP-gränsen 3 i **In progress**, och att varje kort heter `US-xx` |
+| **Column field** | `Status` |
+| **Kolumner** | Backlog 14 · Ready 4 · In progress 2 · In review 0 · Done 10 |
+| **Att se i bilden** | Att epic-korten visar **sub-issue-progress** (`2/3`, `66 %`) – det är kopplingen mellan epic och story, inte en siffra vi skrivit in. Och att alla sju missbruksberättelser står i `Done`: de har ett grönt integrationstest var |
 
-## Vy 2 · Tabell – alla fält
+## Vy 2 · Tabell per epic
 
-Den vy som visar att fälten finns och är ifyllda på varje kort.
+Vyn som visar att fälten finns och är ifyllda, grupperade så att varje epic
+syns med sina stories under sig.
 
-![Tabellvy med alla fält](02-tabell-alla-falt.png)
+![Tabell grupperad per epic](02-tabell-per-epic.png)
 
 | | |
 |---|---|
-| **Fil** | `02-tabell-alla-falt.png` |
+| **Fil** | `02-tabell-per-epic.png` |
 | **Layout** | Table |
-| **Kolumner** | Title · `Status` · `Priority` · `Size` · `Epic` · `MoSCoW` · `Sprint` |
-| **Sort** | `Priority` fallande, därefter `Sprint` |
-| **Att visa i skärmdumpen** | Att alla 16 kort har värden i alla fält – inga tomma celler |
-
-## Vy 3 · Per epic – grupperad på Epic
-
-Spårbarheten mot [docs/04](../04-krav-och-user-stories.md#epics): varje kort
-hör till en epic, och varje epic löser ett numrerat problem ur
-[docs/02](../02-problem-och-nulage.md#problem-konkret).
-
-![Vy grupperad på Epic](03-per-epic.png)
-
-| | |
-|---|---|
-| **Fil** | `03-per-epic.png` |
-| **Layout** | Table (eller Board) |
 | **Group by** | `Epic` |
-| **Att visa i skärmdumpen** | Alla sju grupperna E1–E7, och att E3 är störst – inkorg, kvittens och fördelning till tekniker är kärnan i kundens mejl |
+| **Synliga fält** | Title · `Status` · `Epic` · `Kundprioritet` · `Priority` · `Iteration` · `Size` · `Role` |
+| **Att se i bilden** | Att `Show hierarchy` är **av**, så att varje story är en egen rad med sina egna fältvärden i stället för att ligga hopvikt under sitt epic. Och att E3 är störst – inkorg, kvittens och fördelning till tekniker är kärnan i kundens mejl |
 
-## Vy 4 · Sprint – leveransplanen
+## Vy 3 · Roadmap per Iteration
 
-Samma leveransplan som i
-[docs/07](../07-losningsforslag-och-arkitektur.md#leveransplan), men som board.
+Leveransen på en tidslinje.
 
-![Vy grupperad på Sprint](04-sprint.png)
+![Roadmap på Iteration](03-roadmap-iteration.png)
 
 | | |
 |---|---|
-| **Fil** | `04-sprint.png` |
-| **Layout** | Board (eller Roadmap) |
+| **Fil** | `03-roadmap-iteration.png` |
+| **Layout** | Roadmap |
+| **Date fields** | `Iteration` |
 | **Group by** | `Sprint` |
-| **Att visa i skärmdumpen** | Att sprint 1 innehåller domänmodell, statusmaskin **och** behörighet (US-13) – inloggningen ligger först, inte sist |
+| **Att se i bilden** | Att sprint 1 innehåller domänmodell, statusmaskin **och** behörighet (US-13) – inloggningen ligger först, inte sist. Grupprubriken `No Sprint` är korrekt: epics och missbruksberättelser har inget `Sprint`-värde, bara de 16 storiesarna har det |
+
+## Vy 4 · Must
+
+Bara det som måste byggas för att lösa kundens huvudproblem.
+
+![Must-vyn](04-must.png)
+
+| | |
+|---|---|
+| **Fil** | `04-must.png` |
+| **Layout** | Table |
+| **Filter** | `typ:story priority:must` |
+| **Group by** | `Epic` |
+| **Att se i bilden** | **12 kort** fördelade på E1 (2) · E2 (2) · E3 (3) · E4 (1) · E5 (2) · E7 (2). E6 saknas, och det är rätt: uppföljningsvyerna är `Should` och vår egen utökning, inte något kunden bett om. Filtret är `typ:story`, så epics och missbruksberättelser räknas inte med trots att de också är `Must` |
 
 ---
 
-## Så tar du skärmdumparna
+## Så tar du om skärmdumparna
 
 Allt görs i GitHubs webbgränssnitt. Inga nya `gh`-behörigheter, ingen token.
 
 1. Öppna https://github.com/users/Ibbe-1/projects/3
-2. Skapa de fyra vyerna med **+ New view** längst upp bland flikarna. För
-   varje vy: välj layout, sätt **Group by** enligt tabellerna ovan, och döp om
-   fliken (klicka på flikens namn → *Rename view*) till `Board`, `Tabell`,
-   `Per epic`, `Sprint`.
-3. Kontrollera att fälten `Priority`, `MoSCoW`, `Epic`, `Size` och
-   `Sprint` finns och är ifyllda. Saknas något fält: **+** längst till höger
-   i tabellhuvudet → *New field*. Värdena står i
-   [`board/backlog.csv`](../../board/backlog.csv).
-4. Ta en skärmdump per vy. På Windows: **Win + Shift + S**, välj fönstret,
-   klistra in i Paint och spara som PNG.
-5. Spara dem i den här mappen med namnen `01-board-status.png`,
-   `02-tabell-alla-falt.png`, `03-per-epic.png`, `04-sprint.png`.
+2. Välj fliken, ställ in layout, `Group by`, filter och synliga fält enligt
+   tabellerna ovan.
+3. **Klicka `Save`.** Filter och gruppering är lokala i webbläsaren tills vyn
+   sparas – det är den sparade versionen andra ser.
+4. **Win + Shift + S**, välj fönstret, klistra in i Paint, spara som PNG.
+5. Spara i den här mappen med namnen `01-board-status.png`,
+   `02-tabell-per-epic.png`, `03-roadmap-iteration.png`, `04-must.png`.
 6. Committa: `git add docs/board && git commit -m "board: skärmdumpar av de fyra vyerna"`
-
-Ta bilderna i helskärm och i ljust tema – mörkt tema blir svårläst när det
-skrivs ut.

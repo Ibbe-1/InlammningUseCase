@@ -1,7 +1,7 @@
 Id,Titel,Epic,Prioritet,MoSCoW,Storlek,Sprint
 US-01,Skapa serviceråd kopplat till motorserienummer,E1,Hög,Must,3,1
 US-02,Ange rådtyp prioritet förfallodatum och beskrivning,E1,Hög,Must,3,1
-US-03,Bifoga mätserie - visas bara för analytikern,E1,Låg,Could,3,4
+US-03,Bifoga mätserie - visas bara för analytikern,E1,Låg,Won't,3,4
 US-04,Automatisk routing till ansvarig återförsäljare,E2,Hög,Must,5,2
 US-05,Återförsäljarens inkorg sorterad på prioritet,E3,Hög,Must,5,2
 US-06,Kvittera mottaget och boka in besök,E3,Hög,Must,3,2

@@ -1,11 +1,11 @@
 # 03 – Use cases
 
-Aktörerna är personas ur [04](04-krav-och-user-stories.md). Varje use case
+Aktörerna är personas ur [04](04-user-stories.md). Varje use case
 slutar med vilka user stories det realiserar, så att diagrammet, backloggen
 och koden pekar på samma sak.
 
 > **Kundens svar är införda**, se
-> [02](02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade).
+> [02](02-kundfragor.md#kundens-svar-och-vad-varje-svar-ändrade).
 > Det som påverkar use casen mest:
 >
 > - prioritetsskalan är `Låg` / `Medel` / `Hög` med svarstiderna **72 / 336 /
@@ -54,7 +54,7 @@ Samma diagram i text, för den som läser filen utan att rendera SVG:n:
 ```
 
 De två `«include»`-pilarna är statusmaskinens tvingande regler i
-[07](07-losningsforslag-och-arkitektur.md#statusmaskin): **UC-3 kan inte köras
+[06](06-teknisk-plan.md#statusmaskin): **UC-3 kan inte köras
 utan att UC-2 är klar**, och **ett råd kan inte bli `Åtgärdat` utan att UC-4
 har körts**.
 
@@ -96,7 +96,7 @@ när det skapas, och en gång per omroutning.
 4. Analytikern väljer **rådtyp** (`Kontroll` / `Byte` / `Justering`) och anger
    **signaltyp** och **beskrivning av vad datan visar** (obligatorisk, minst
    20 tecken). *Rekommenderad åtgärd* är valfri – se
-   [07](07-losningsforslag-och-arkitektur.md#obligatoriska-fält-enligt-kunden).
+   [06](06-teknisk-plan.md#obligatoriska-fält-enligt-kunden).
 5. Analytikern väljer **prioritet** (`Hög` / `Medel` / `Låg`). Systemet
    beräknar **förfallodatum** ur prioriteten: `Hög` 72 h, `Medel` 336 h,
    `Låg` 720 h. Datumet visas men går inte att ändra.
@@ -127,7 +127,7 @@ när det skapas, och en gång per omroutning.
 | F2 | Beskrivningen är tom eller kortare än 20 tecken | Publicering avbryts med *"Beskriv vad datan visar, så att teknikern kan agera utan att ringa tillbaka."* Inmatningen bevaras. |
 | F3 | Rådtyp eller prioritet är inte valda | Publicering avbryts och de fälten markeras. Båda står i kundens obligatoriska lista (svar 4), och utan prioritet går inget förfallodatum att räkna ut. |
 | F4 | Notisen kan inte skickas | Rådet är ändå publicerat och ligger i inkorgen. Den misslyckade notisen loggas och läggs i en omförsökskö – rådets status påverkas inte. |
-| F5 | Användaren saknar rollen `Analytiker` | `403 Forbidden`, inget råd skapas, nekandet loggas (se [MB-1](04-krav-och-user-stories.md#missbruksberättelser)). |
+| F5 | Användaren saknar rollen `Analytiker` | `403 Forbidden`, inget råd skapas, nekandet loggas (se [MB-1](04-user-stories.md#missbruksberättelser)). |
 
 ---
 
@@ -169,7 +169,7 @@ när det skapas, och en gång per omroutning.
 
 | # | Fel | Systemets svar |
 |---|---|---|
-| F1 | Rådet tillhör en annan återförsäljare | `403 Forbidden` oavsett om ID:t gissats rätt. Rådet syns inte ens i listan. Nekandet loggas (se [MB-2](04-krav-och-user-stories.md#missbruksberättelser)). |
+| F1 | Rådet tillhör en annan återförsäljare | `403 Forbidden` oavsett om ID:t gissats rätt. Rådet syns inte ens i listan. Nekandet loggas (se [MB-2](04-user-stories.md#missbruksberättelser)). |
 | F2 | Rådet har hunnit bli `Återsänt` eller `Åtgärdat` | *"Rådet har redan status X och kan inte kvitteras."* Ingen statusändring. |
 | F3 | Nätverket bryts mitt i kvittensen | Statusändringen är en enda transaktion – antingen är rådet `Mottaget` och loggat, eller orört. Chefen ser om kvittensen gick fram när vyn laddas igen. |
 
@@ -218,7 +218,7 @@ tekniker"*, och det som nuläget saknar helt.
 |---|---|---|
 | F1 | Datum valt, men ingen tekniker | **Sparningen avbryts**: *"Ett inbokat råd måste ha en tilldelad tekniker."* Statusen är kvar på `Mottaget`. Det här är en domänregel, inte en formulärkontroll – API:t avvisar den likadant. |
 | F2 | Tekniker valt, men inget datum | Sparningen avbryts på samma sätt: *"Ange datum för besöket."* |
-| F3 | Vald tekniker tillhör en annan verkstad | `403 Forbidden`. Teknikern går inte ens att välja i listan, och API-anropet avvisas om ID:t skickas direkt (se [MB-3](04-krav-och-user-stories.md#missbruksberättelser)). |
+| F3 | Vald tekniker tillhör en annan verkstad | `403 Forbidden`. Teknikern går inte ens att välja i listan, och API-anropet avvisas om ID:t skickas direkt (se [MB-3](04-user-stories.md#missbruksberättelser)). |
 | F4 | Vald tekniker är avregistrerad eller inaktiv | *"Teknikern är inte aktiv."* Ingen tilldelning. |
 | F5 | Rådet är inte `Mottaget` | *"Kvittera rådet innan du bokar in det."* Statusmaskinen tillåter inget hopp från `Nytt` till `Inbokat`. |
 
@@ -272,7 +272,7 @@ Alla tre uppgifterna är kundens, ur svar 6. **Artikelnummer efterfrågas inte**
 |---|---|---|
 | F1 | Teknikern försöker spara utan att välja utfall | Sparningen avbryts: *"Välj utfall."* Domänregeln ligger i `Outcome`, inte i formuläret. |
 | F2 | Utfall valt, men *vad som gjordes* eller *hur lång tid* saknas | Sparningen avbryts. Båda är obligatoriska enligt svar 6, och inget halvt utfall sparas. |
-| F3 | Någon försöker sätta `Åtgärdat` utan utfall | API:t avvisar statusövergången. `Åtgärdat` kan bara nås genom att ett komplett utfall registreras (se [MB-4](04-krav-och-user-stories.md#missbruksberättelser)). |
+| F3 | Någon försöker sätta `Åtgärdat` utan utfall | API:t avvisar statusövergången. `Åtgärdat` kan bara nås genom att ett komplett utfall registreras (se [MB-4](04-user-stories.md#missbruksberättelser)). |
 | F4 | Teknikern är inte den tilldelade | `403 Forbidden`. Rådet syns inte under *Mina uppdrag*, och direkta anrop nekas och loggas. |
 | F5 | Utfall finns redan | *"Utfallet är redan registrerat."* Utfallet är 1:1 mot rådet. En rättelse läggs till som ett nytt händelseloggsinlägg, den ursprungliga posten skrivs inte över. |
 | F6 | Mobilen tappar täckning vid sparningen | Inmatningen behålls i formuläret och teknikern kan försöka igen. Antingen är hela utfallet sparat eller inget. |
@@ -316,7 +316,7 @@ analytikern med en kommentar."*
 |---|---|---|
 | A1 | Rådet var redan inbokat och fördelat | Tilldelningen tas bort, teknikern ser rådet försvinna från *Mina uppdrag*, och både borttagningen och returen loggas. |
 | A2 | Analytikern håller inte med om returen | Analytikern kan routa om rådet till **samma** verkstad igen. Returkommentaren står kvar, så upprepade returer av samma råd syns i händelseloggen och i uppföljningen. Det är en diskussion mellan människor, inte något systemet avgör. |
-| A3 | Rådet är felaktigt i sak, inte bara feladresserat | 🔶 **Känd lucka.** Statusmaskinen har i dag ingen väg att avsluta ett råd utan att en verkstad gjort något. Följdfråga 11 i [02](02-problem-och-nulage.md#följdfrågor-som-svaren-gav-upphov-till). |
+| A3 | Rådet är felaktigt i sak, inte bara feladresserat | 🔶 **Känd lucka.** Statusmaskinen har i dag ingen väg att avsluta ett råd utan att en verkstad gjort något. Följdfråga 11 i [02](02-kundfragor.md#följdfrågor-som-svaren-gav-upphov-till). |
 
 ### Felflöden
 
@@ -325,7 +325,7 @@ analytikern med en kommentar."*
 | F1 | Kommentaren är tom | Returen går inte igenom. Statusen är oförändrad. *"Skriv varför rådet kommer tillbaka, så att analytikern vet vart det ska i stället."* |
 | F2 | Rådet är redan `Åtgärdat` | *"Ett åtgärdat råd kan inte återsändas."* Arbetet är redan utfört och utfallet registrerat. |
 | F3 | Rådet är redan `Återsänt` | *"Rådet ligger redan hos analytikern."* Ingen andra retur, ingen dubbel händelse. |
-| F4 | Teknikern försöker återsända sitt eget uppdrag | `403 Forbidden`. Att skicka tillbaka ett råd är chefens beslut, inte den enskilda teknikerns (se [MB-5](04-krav-och-user-stories.md#missbruksberättelser)). |
+| F4 | Teknikern försöker återsända sitt eget uppdrag | `403 Forbidden`. Att skicka tillbaka ett råd är chefens beslut, inte den enskilda teknikerns (se [MB-5](04-user-stories.md#missbruksberättelser)). |
 | F5 | Chefen försöker återsända ett råd hos en annan verkstad | `403 Forbidden`, radfiltret träffar inte raden (MB-2). |
 
 **Varför en retur och inte ett avslag.** Förra versionen av det här
@@ -388,7 +388,7 @@ råden mäter ingenting, och det är precis nuläget.
 | # | Fel | Systemets svar |
 |---|---|---|
 | F1 | Inga utfall finns ännu | Vyn visar *"Inga registrerade utfall i perioden"* i stället för 0 %. En tom nämnare är inte noll träffsäkerhet. |
-| F2 | En återförsäljare försöker öppna nätverksjämförelsen | `403 Forbidden`. En verkstad ser sina egna nyckeltal, inte andra verkstäders (se [MB-6](04-krav-och-user-stories.md#missbruksberättelser)). |
+| F2 | En återförsäljare försöker öppna nätverksjämförelsen | `403 Forbidden`. En verkstad ser sina egna nyckeltal, inte andra verkstäders (se [MB-6](04-user-stories.md#missbruksberättelser)). |
 | F3 | Urvalet är för stort för att exportera | Exporten begränsas och användaren ombeds snäva in perioden, i stället för att begäran får tajma ut. |
 
 ---
@@ -399,7 +399,7 @@ råden mäter ingenting, och det är precis nuläget.
 |---|---|
 | **Aktör** | Alla roller med åtkomst till rådet |
 | **Mål** | Se vem som gjorde vad och när |
-| **Förvillkor** | Användaren har åtkomst till just det rådet enligt behörighetsmatrisen i [06](06-behorighet-och-dataatkomst.md) |
+| **Förvillkor** | Användaren har åtkomst till just det rådet enligt behörighetsmatrisen i [06](06-teknisk-plan.md) |
 | **Eftervillkor** | Inget ändras. Loggen är append-only. |
 | **Realiserar** | US-14 |
 

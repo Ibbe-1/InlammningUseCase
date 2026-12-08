@@ -1,4 +1,4 @@
-# 02 – Problemet, nuläget och kundens svar
+# 02 – Kundfrågor, problem och nuläge
 
 > ℹ️ Fiktivt case inspirerat av ett riktigt företag och byggt på offentlig
 > information. Volvo Penta har inte beställt något, och "Sam" nedan är en
@@ -79,7 +79,7 @@ stället för principiellt.
 | P7 | Ingen överblick över öppna eller försenade råd | 🔶 vår slutsats, inte Sams krav |
 
 P7 är en utökning vi föreslår, inte något Sam bett om. Den är prioriterad
-**Should** i [04](04-krav-och-user-stories.md), inte Must, just därför.
+**Should** i [04](04-user-stories.md), inte Must, just därför.
 
 ## Problemformulering
 
@@ -109,11 +109,10 @@ den enda som har både en **baslinje** (ca 33 %, ur svar 1) och ett **målvärde
 🔶 *"Nästan alla"* är inte en siffra. Vi räknar med 90 % som arbetshypotes och
 visar det faktiska talet, inte en måluppfyllnad mot en siffra kunden inte satt.
 
-## Avgränsning
+## Scope
 
-Lösningen **skapar inte** prediktionsmodellerna. Sam och hans analytiker, och
-deras verktyg, finns redan. Lösningen är ledet *efter* analysen: distribution,
-fördelning, uppföljning och återkoppling.
+Scope – vad lösningen gör och vad den uttryckligen inte gör – står i
+[01](01-foretaget.md#scope), tillsammans med företaget och personas.
 
 ---
 
@@ -144,8 +143,8 @@ Sams mejl kom innan frågorna var ställda och täckte delar av dem.
 | **10** – vad ska mätas? | Delvis: *"bli bättre på att förutse fel"* ger målet. Måtten besvarade i svar 10. |
 
 Mejlet gav också ett krav vi **inte** hade fångat: att rådet ska *fördelas till
-en tekniker*. Det blev [US-15](04-krav-och-user-stories.md#us-15-m--uc-3) och
-ändrade statusmaskinen i [07](07-losningsforslag-och-arkitektur.md).
+en tekniker*. Det blev [US-15](04-user-stories.md#us-15-m--uc-3) och
+ändrade statusmaskinen i [06](06-teknisk-plan.md).
 
 ---
 
@@ -168,7 +167,7 @@ formalisera.*
 |---|---|
 | 🔶 "mejl och telefon utan gemensamt system" är **inte längre ett antagande** – det är bekräftat och 🔶-märkningen är borta | nulägesflödet ovan |
 | **Baslinje: svar på ca 33 % av råden.** Infört i problemformuleringen, i P5 och som nuläge i målbilden | 02 |
-| Rollen som fördelar heter **chefen** hos återförsäljaren, inte "serviceplanerare". Rollnamnet `Återförsäljare` bytt till **`Verkstadschef`** i hela dokumentationen | 03, 04, 05-design, 06, 07, prototypen |
+| Rollen som fördelar heter **chefen** hos återförsäljaren, inte "serviceplanerare". Rollnamnet `Återförsäljare` bytt till **`Verkstadschef`** i hela dokumentationen | 03, 04, 05-design, 06, prototypen |
 | Kundens fyra steg – analytiker skapar → går till motorns återförsäljare → chefen tilldelar tekniker → teknikern rapporterar – är **exakt** UC-1, UC-2/UC-3 och UC-4. Flödet är bekräftat, inte bara föreslaget | 03 |
 
 **Varför rollnamnet byttes:** samma lärdom som när US-15 saknades. Jag hade
@@ -190,11 +189,11 @@ manuellt.*
 
 | Ändring | Var |
 |---|---|
-| Kopplingen motor → återförsäljare ligger i **vårt eget system**, inte i ett externt motorregister. Integrationen mot "motorregistret" är inte längre en förutsättning för MVP – `Engine` och `Dealer` är **seedade tabeller** | [07](07-losningsforslag-och-arkitektur.md#integrationer) |
+| Kopplingen motor → återförsäljare ligger i **vårt eget system**, inte i ett externt motorregister. Integrationen mot "motorregistret" är inte längre en förutsättning för MVP – `Engine` och `Dealer` är **seedade tabeller** | [06](06-teknisk-plan.md#integrationer-och-seeddata) |
 | **`Ej tilldelat`-kön är borta.** Varje motor hör till exakt en återförsäljare, så fallet "motorn saknar ansvarig verkstad" finns inte. AK-04.2 omskriven, UC-1 A2 borttaget | 03, 04, 05-design, 06 |
-| **Nytt flöde: chefen skickar tillbaka rådet till analytikern med en kommentar.** Status `Avvisat` – som var terminalt – ersatt av **`Återsänt`**, som går *tillbaka till analytikern* och kan routas om | [03](03-use-cases.md) UC-5, [07](07-losningsforslag-och-arkitektur.md#statusmaskin) |
-| Regionkontorets kö för felroutade råd behövs inte – returen går till analytikern, som är den som vet | [06](06-behorighet-och-dataatkomst.md) |
-| **US-16** tillagd: analytikern routar om ett återsänt råd | [04](04-krav-och-user-stories.md), board |
+| **Nytt flöde: chefen skickar tillbaka rådet till analytikern med en kommentar.** Status `Avvisat` – som var terminalt – ersatt av **`Återsänt`**, som går *tillbaka till analytikern* och kan routas om | [03](03-use-cases.md) UC-5, [06](06-teknisk-plan.md#statusmaskin) |
+| Regionkontorets kö för felroutade råd behövs inte – returen går till analytikern, som är den som vet | [06](06-teknisk-plan.md) |
+| **US-16** tillagd: analytikern routar om ett återsänt råd | [04](04-user-stories.md), board |
 
 **Varför det är en viktig skillnad:** mitt `Avvisat` var en återvändsgränd –
 rådet stängdes och analytikern fick börja om. Kundens variant håller rådet
@@ -216,10 +215,10 @@ eller tusen om dagen.*
 
 | Ändring | Var |
 |---|---|
-| 🔶 "okänt antal råd per månad" borta. **Modulär monolit är bekräftat rätt val** – 200 råd i månaden bär inte distribuerad komplexitet | [07](07-losningsforslag-och-arkitektur.md#arkitektur) |
-| Ingen kö behövs. `BackgroundService` för påminnelser räcker med marginal | [07](07-losningsforslag-och-arkitektur.md#teknikval) |
-| **NFR-1 omskriven.** Stod *"inkorgen laddar inom 2 s vid 10 000 öppna råd"* – ett krav jag hittat på och som är två tiopotenser fel. Nu: 2 s vid 500 öppna råd, med noteringen att kunden uttryckligen säger att prestanda inte är huvudproblemet | [04](04-krav-och-user-stories.md#icke-funktionella-krav) |
-| Seedad påhittad data är **godkänt av kunden** för Del B | [07](07-losningsforslag-och-arkitektur.md), [08](08-avgransningar-risker-och-nasta-steg.md) |
+| 🔶 "okänt antal råd per månad" borta. **Modulär monolit är bekräftat rätt val** – 200 råd i månaden bär inte distribuerad komplexitet | [06](06-teknisk-plan.md#arkitektur) |
+| Ingen kö behövs. `BackgroundService` för påminnelser räcker med marginal | [06](06-teknisk-plan.md#teknikval) |
+| **NFR-1 omskriven.** Stod *"inkorgen laddar inom 2 s vid 10 000 öppna råd"* – ett krav jag hittat på och som är två tiopotenser fel. Nu: 2 s vid 500 öppna råd, med noteringen att kunden uttryckligen säger att prestanda inte är huvudproblemet | [04](04-user-stories.md#icke-funktionella-krav) |
+| Seedad påhittad data är **godkänt av kunden** för Del B | [06](06-teknisk-plan.md), [07](07-avgransningar-risker-och-nasta-steg.md) |
 
 **En obekväm kontroll:** mitt NFR-1 påstod en volym som är 50 gånger den
 verkliga. Ingen hade bett om den. Det är precis den sortens siffra som ser
@@ -240,13 +239,13 @@ efter avsändaren.*
 
 | Ändring | Var |
 |---|---|
-| **Nytt fält `Segment {Marint, Industri}`** – obligatoriskt, hämtas med motorn | [07](07-losningsforslag-och-arkitektur.md#domänmodell), vy 2 |
-| **Nytt fält `Rådtyp {Kontroll, Byte, Justering}`** – obligatoriskt. Det fanns inte alls i min modell | [07](07-losningsforslag-och-arkitektur.md#domänmodell), US-02, vy 2, prototypen |
+| **Nytt fält `Segment {Marint, Industri}`** – obligatoriskt, hämtas med motorn | [06](06-teknisk-plan.md#domänmodell), vy 2 |
+| **Nytt fält `Rådtyp {Kontroll, Byte, Justering}`** – obligatoriskt. Det fanns inte alls i min modell | [06](06-teknisk-plan.md#domänmodell), US-02, vy 2, prototypen |
 | `Förfallodatum` är kundens ord för det jag kallade svarsdeadline – termen bytt | alla dokument |
-| **`Rekommenderad åtgärd` är inte obligatoriskt.** Kundens lista innehåller det inte. Fältet är kvar men märkt som **vår utökning**, och 20-teckenregeln är flyttad till `Beskrivning`, som kunden *har* beställt | [04](04-krav-och-user-stories.md) AK-02 |
+| **`Rekommenderad åtgärd` är inte obligatoriskt.** Kundens lista innehåller det inte. Fältet är kvar men märkt som **vår utökning**, och 20-teckenregeln är flyttad till `Beskrivning`, som kunden *har* beställt | [04](04-user-stories.md) AK-02 |
 
 **Två saker värda att notera.** Kunden säger **två** segment, marint och
-industri. [01](01-om-kunden-och-verksamheten.md) beskriver tre marknader
+industri. [01](01-foretaget.md) beskriver tre marknader
 (marin fritid, marin kommersiell, industri) utifrån offentliga källor –
 systemets fält följer kundens indelning, och skillnaden är redovisad i 01.
 
@@ -272,9 +271,9 @@ tolkningsfråga per verkstad.*
 
 | Ändring | Var |
 |---|---|
-| Prioritetsskalan `Akut` / `Hög` / `Planerad` → **`Låg` / `Medel` / `Hög`** | [04](04-krav-och-user-stories.md) AK-02.1, [07](07-losningsforslag-och-arkitektur.md), [05-design](05-design/), prototypen, board |
+| Prioritetsskalan `Akut` / `Hög` / `Planerad` → **`Låg` / `Medel` / `Hög`** | [04](04-user-stories.md) AK-02.1, [06](06-teknisk-plan.md), [05-design](05-design/), prototypen, board |
 | **Tidsgränserna är nu kundens, inte våra:** `Hög` = 72 h, `Medel` = 336 h, `Låg` = 720 h (max 30 dygn) | AK-02.3, `PRIO` i prototypen |
-| **Förfallodatumet är härlett, inte redigerbart.** *"Följer av prioriteten"* – vår möjlighet att skriva över det är borttagen, och UC-1 A3 med den | 03, 04, 05-design, 07, prototypen |
+| **Förfallodatumet är härlett, inte redigerbart.** *"Följer av prioriteten"* – vår möjlighet att skriva över det är borttagen, och UC-1 A3 med den | 03, 04, 05-design, 06, prototypen |
 | Inkorgens standardsortering: `Hög` först, därefter närmast förfallodatum | AK-05.2, UC-2 |
 
 **Vad vi hade gissat, och hur fel det var:**
@@ -309,9 +308,9 @@ omfattningen avgör värdet.*
 
 | Ändring | Var |
 |---|---|
-| Utfallets värden `Ja` / `Nej` / `Delvis` → **`Fel bekräftat` / `Inget fel hittat` / `Kunde inte utföra`** | [07](07-losningsforslag-och-arkitektur.md#domänmodell), US-08, vy 5, prototypen |
+| Utfallets värden `Ja` / `Nej` / `Delvis` → **`Fel bekräftat` / `Inget fel hittat` / `Kunde inte utföra`** | [06](06-teknisk-plan.md#domänmodell), US-08, vy 5, prototypen |
 | **`Vad som gjordes` och `hur lång tid det tog` är obligatoriska** – inte valfria som i vår version | AK-08.4, vy 5 |
-| **Artikelnummer ute ur MVP.** `PartsReplaced` borta ur domänmodellen | 07, US-08, vy 5, prototypen |
+| **Artikelnummer ute ur MVP.** `PartsReplaced` borta ur domänmodellen | 06, US-08, vy 5, prototypen |
 | Träffsäkerheten räknas på `Fel bekräftat` | US-11, vy 6 |
 
 **`Delvis` är borta och `Kunde inte utföra` är nytt.** Det är en bättre
@@ -343,10 +342,10 @@ sådana här system inte används.*
 
 | Ändring | Var |
 |---|---|
-| 🔶 DMS-integrationen är **inte** en MVP-fråga. Flyttad från integrationstabellen till avgränsningar | [07](07-losningsforslag-och-arkitektur.md#integrationer-och-seeddata), [08](08-avgransningar-risker-och-nasta-steg.md) |
-| Rollen **`Tekniker` finns i vårt system** – bekräftat, inte antaget. Egen inloggning för verkstadens personal | [06](06-behorighet-och-dataatkomst.md) |
-| NFR-5 bekräftad: konton och roller i applikationen | [04](04-krav-och-user-stories.md#icke-funktionella-krav) |
-| **Adoptionsrisken måste hanteras på ett annat sätt** | [08](08-avgransningar-risker-och-nasta-steg.md#risker) |
+| 🔶 DMS-integrationen är **inte** en MVP-fråga. Flyttad från integrationstabellen till avgränsningar | [06](06-teknisk-plan.md#integrationer-och-seeddata), [07](07-avgransningar-risker-och-nasta-steg.md) |
+| Rollen **`Tekniker` finns i vårt system** – bekräftat, inte antaget. Egen inloggning för verkstadens personal | [06](06-teknisk-plan.md) |
+| NFR-5 bekräftad: konton och roller i applikationen | [04](04-user-stories.md#icke-funktionella-krav) |
+| **Adoptionsrisken måste hanteras på ett annat sätt** | [07](07-avgransningar-risker-och-nasta-steg.md#risker) |
 
 Den sista raden är den obehagliga. Vår plan mot den största risken –
 *"återförsäljarna använder inte systemet"* – var att **integrera mot deras
@@ -372,10 +371,10 @@ GDPR-hantering.*
 
 | Ändring | Var |
 |---|---|
-| 🔶 på telemetrihistoriken borta – **bekräftat att verkstaden inte ser rådata** | [06](06-behorighet-och-dataatkomst.md#fältmatris--vilken-data-varje-roll-ser-på-ett-råd) |
-| Gränsen är **per återförsäljare**, och det räcker. Inga landsregler att bygga | 06, [08](08-avgransningar-risker-och-nasta-steg.md) |
+| 🔶 på telemetrihistoriken borta – **bekräftat att verkstaden inte ser rådata** | [06](06-teknisk-plan.md#fältmatris--vilken-data-varje-roll-ser-på-ett-råd) |
+| Gränsen är **per återförsäljare**, och det räcker. Inga landsregler att bygga | 06, [07](07-avgransningar-risker-och-nasta-steg.md) |
 | **US-03 (bifoga mätserie) är ute ur MVP** – en graf är rådata, inte beskrivning. Mätserien visas bara för analytikern | 04, 05-design, prototypen |
-| Risken *"dataskydd över landsgränser"* struken ur riskregistret | [08](08-avgransningar-risker-och-nasta-steg.md#risker) |
+| Risken *"dataskydd över landsgränser"* struken ur riskregistret | [07](07-avgransningar-risker-och-nasta-steg.md#risker) |
 
 **Här förlorade jag en funktion jag tyckte om.** US-03 var att bifoga
 mätserien som underlag, och vy 4 hade diagrammet som mittpunkt – argumentet var
@@ -406,8 +405,8 @@ lösningen intern mot nätverket.*
 
 | Ändring | Var |
 |---|---|
-| 🔶 på slutkundsportalen borta. **Ingen sjätte roll** – fem roller står kvar | [06](06-behorighet-och-dataatkomst.md#roller) |
-| Avgränsningen *"slutkundsportal"* är bekräftad, inte villkorad | [08](08-avgransningar-risker-och-nasta-steg.md#avgränsningar-för-hela-lösningen) |
+| 🔶 på slutkundsportalen borta. **Ingen sjätte roll** – fem roller står kvar | [06](06-teknisk-plan.md#roller) |
+| Avgränsningen *"slutkundsportal"* är bekräftad, inte villkorad | [07](07-avgransningar-risker-och-nasta-steg.md#avgränsningar-för-hela-lösningen) |
 
 Det här är det svar som kostade minst att få och sparade mest arbete: en hel
 roll med eget radfilter, egna vyer och egen inloggning som inte ska byggas.
@@ -495,7 +494,7 @@ missade vi takgränsen på 30 dygn.
 ## Vad vi medvetet inte frågade
 
 - **Teknikval** (ramverk, databas, hosting). Det är vårt ansvar att föreslå,
-  inte kundens att beställa. Tas i [07](07-losningsforslag-och-arkitektur.md).
+  inte kundens att beställa. Tas i [06](06-teknisk-plan.md).
 - **Prediktionsmodellernas matematik.** Ligger utanför avgränsningen ovan –
   analysen finns redan.
 - **Budget och tidplan.** Relevant, men inte en kundfråga som ändrar

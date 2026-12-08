@@ -1,4 +1,4 @@
-# 04 – Krav, user stories och acceptanskriterier
+# 04 – User stories och acceptanskriterier
 
 Arbetsnamn på lösningen: **Serviceråd** (eng. *Service Advisory*).
 
@@ -8,7 +8,7 @@ eller ett klick i prototypen. Varje kriterium har ett eget ID (`AK-xx.n`) så
 att det kan refereras från kortet på boardet och från en commit.
 
 > **Kundens svar är införda**, se
-> [02](02-problem-och-nulage.md#kundens-svar-och-vad-varje-svar-ändrade).
+> [02](02-kundfragor.md#kundens-svar-och-vad-varje-svar-ändrade).
 > Alla tio är besvarade. Så här slog de igenom här:
 >
 > | Svar | Följd här |
@@ -28,15 +28,9 @@ att det kan refereras från kortet på boardet och från en commit.
 
 ## Personas
 
-| Persona | Roll | Sitter | Behov i en mening |
-|---|---|---|---|
-| **Sam** | Analytiker drifttid, Volvo Penta | Göteborg | Vill veta om rådet följdes, om felet fanns, och om rådet var rätt – annars kan analysen inte bli bättre |
-| **Rikard** | Verkstadschef, återförsäljare | Verkstad, regionalt | Vill veta vad som ska göras och på vilken motor, och kunna fördela jobbet till en tekniker |
-| **Tina** | Tekniker | Vid motorn | Vill ha sitt uppdrag och underlaget i handen, och snabbt kunna rapportera vad hon hittade |
-| **Markus** | Eftermarknadschef, Volvo Penta region | Göteborg | Vill se att nätverket svarar, och kunna visa effekten på drifttid |
-
-Sam är kunden som mejlade. De tre övriga är härledda ur hans beskrivning av
-flödet – han nämner återförsäljaren och teknikern uttryckligen.
+De fyra personas – Sam, Rikard, Tina och Markus – står i
+[01](01-foretaget.md#personas) tillsammans med intressenterna. Rollerna de
+motsvarar i systemet står i [06](06-teknisk-plan.md#roller).
 
 ## Epics
 
@@ -81,7 +75,7 @@ Use case-referensen pekar på flödet i [03](03-use-cases.md).
 
 Fältlistan är kundens, ur svar 4. `Rekommenderad åtgärd` står **inte** i den
 och är därför valfri – se
-[07](07-losningsforslag-och-arkitektur.md#obligatoriska-fält-enligt-kunden).
+[06](06-teknisk-plan.md#obligatoriska-fält-enligt-kunden).
 
 | ID | Acceptanskriterium |
 |---|---|
@@ -336,7 +330,7 @@ därför storyn ligger kvar på Should medan US-11 höjdes till Must.
 > Som **systemägare** vill jag att varje användare bara ser data de har rätt
 > till, så att kunduppgifter inte läcker mellan återförsäljare.
 
-Fullständig matris i [06](06-behorighet-och-dataatkomst.md).
+Fullständig matris i [06](06-teknisk-plan.md).
 
 | ID | Acceptanskriterium |
 |---|---|
@@ -371,7 +365,7 @@ användare med legitim åtkomst som sträcker sig för långt** – det är det
 realistiska hotet i ett system som delas mellan en tillverkare och ett
 nätverk av fristående återförsäljare. Varje berättelse har ett motsvarande
 felflöde i [03](03-use-cases.md) och en rad i matrisen i
-[06](06-behorighet-och-dataatkomst.md).
+[06](06-teknisk-plan.md).
 
 ### MB-1 · Återförsäljare skapar egna serviceråd
 
@@ -515,7 +509,7 @@ hela E5 är bortkastad.
 
 Varje missbruksberättelse ska ha ett test som visar att nekandet fungerar, och
 inte bara att den tillåtna vägen fungerar. Teststrategin i
-[07](07-losningsforslag-och-arkitektur.md#teststrategi) listar dem som
+[06](06-teknisk-plan.md#teststrategi) listar dem som
 integrationstester, eftersom de gäller API-ytan och inte bara domänen.
 
 | MB | Test |
@@ -577,7 +571,7 @@ fanns i vår första version, och båda kom ur kundens egna formuleringar.
 
 NFR-5 ändrad: tidigare stod det *"inloggning via Entra ID"*. Del B ska byggas
 med inloggning och roller i applikationen enligt kursens vecka 4, se
-[07](07-losningsforslag-och-arkitektur.md#teknikval).
+[06](06-teknisk-plan.md#teknikval).
 
 ---
 
