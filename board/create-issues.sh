@@ -26,9 +26,9 @@ tail -n +2 "$CSV" | while IFS=, read -r id titel epic prio moscow storlek sprint
     "**User story:** se [docs/04](../blob/main/docs/04-krav-och-user-stories.md) → $id" \
     "" \
     "- Epic: $epic" \
-    "- Prioritet: $prio" \
+    "- Priority: $prio" \
     "- MoSCoW: $moscow" \
-    "- Storlek: $storlek sp" \
+    "- Size: $storlek sp" \
     "- Sprint: $sprint" \
     "" \
     "Acceptanskriterierna finns i docs/04 och ska kryssas av där." )

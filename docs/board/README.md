@@ -28,9 +28,9 @@ Arbetsflödet. Det här är vyn som visar var varje kort står just nu.
 | **Fil** | `01-board-status.png` |
 | **Layout** | Board |
 | **Group by** | `Status` |
-| **Kolumner** | Backlog · Sprint · Pågående · Granskning · Klart |
-| **Synliga fält på kortet** | `Prioritet`, `Epic`, `Storlek` |
-| **Att visa i skärmdumpen** | WIP-gränsen 2 i **Pågående**, och att varje kort heter `US-xx` |
+| **Kolumner** | Backlog · Sprint · In progress · In review · Done |
+| **Synliga fält på kortet** | `Priority`, `Epic`, `Size` |
+| **Att visa i skärmdumpen** | WIP-gränsen 3 i **In progress**, och att varje kort heter `US-xx` |
 
 ## Vy 2 · Tabell – alla fält
 
@@ -42,8 +42,8 @@ Den vy som visar att fälten finns och är ifyllda på varje kort.
 |---|---|
 | **Fil** | `02-tabell-alla-falt.png` |
 | **Layout** | Table |
-| **Kolumner** | Title · `Status` · `Prioritet` · `MoSCoW` · `Epic` · `Storlek` · `Sprint` · Labels |
-| **Sort** | `Prioritet` fallande, därefter `Sprint` |
+| **Kolumner** | Title · `Status` · `Priority` · `MoSCoW` · `Epic` · `Size` · `Sprint` · Labels |
+| **Sort** | `Priority` fallande, därefter `Sprint` |
 | **Att visa i skärmdumpen** | Att alla 16 kort har värden i alla fält – inga tomma celler |
 
 ## Vy 3 · Per epic – grupperad på Epic
@@ -86,7 +86,7 @@ Allt görs i GitHubs webbgränssnitt. Inga nya `gh`-behörigheter, ingen token.
    varje vy: välj layout, sätt **Group by** enligt tabellerna ovan, och döp om
    fliken (klicka på flikens namn → *Rename view*) till `Board`, `Tabell`,
    `Per epic`, `Sprint`.
-3. Kontrollera att fälten `Prioritet`, `MoSCoW`, `Epic`, `Storlek` och
+3. Kontrollera att fälten `Priority`, `MoSCoW`, `Epic`, `Size` och
    `Sprint` finns och är ifyllda. Saknas något fält: **+** längst till höger
    i tabellhuvudet → *New field*. Värdena står i
    [`board/backlog.csv`](../../board/backlog.csv).
