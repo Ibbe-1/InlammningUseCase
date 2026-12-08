@@ -5,4 +5,8 @@
     <Project Path="InlammningUseCase.Domain/InlammningUseCase.Domain.csproj" />
     <Project Path="InlammningUseCase.Infrastructure/InlammningUseCase.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="InlammningUseCase.Api.Tests/InlammningUseCase.Api.Tests.csproj" />
+    <Project Path="InlammningUseCase.Domain.Tests/InlammningUseCase.Domain.Tests.csproj" />
+  </Folder>
 </Solution>
