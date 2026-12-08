@@ -519,3 +519,59 @@ i själva verket var hela är den nyttigaste påminnelsen i den här omgången:*
 ett verktyg som rapporterar fel har inte automatiskt rätt. Jag lät det inte
 "laga" de påstådda felen förrän jag hade kontrollerat rubrikerna för hand.
 Slutläget är 175 av 175 gröna.
+
+---
+
+## 2026-12-08 · GitHub Projectet lagt om efter uppgiftens fält- och vylista
+
+**Vad jag bad om:** att få uppgiftens krav på projektet nedbrutet i konkreta
+steg, och att få varje steg kontrollerat mot en skärmdump innan jag gick
+vidare. Projektet går bara att ändra i webbgränssnittet, så AI:n kunde inte
+göra något av det åt mig – bara läsa bilderna och säga vad som var fel.
+
+**Vad som var fel, och som jag inte hade sett själv:**
+
+| Vad jag gjorde | Vad som skulle göras |
+|---|---|
+| Döpte om **fältet** `Sprint` till `Ready` | Det var **alternativet `Sprint` inuti `Status`** som skulle heta `Ready`. Leveransplanens fält heter fortfarande `Sprint` |
+| Döpte om vyn till `Must` | Namnet räcker inte – vyn visade fortfarande alla 30 korten tills filtret och grupperingen satt, **och sparades** |
+| `Tabell per epic` med `Show hierarchy` på | Varje epic-grupp visade `1` rad, med de 16 storiesarna hopvikta under pilen. En granskare hade sett sju epics och ingen story |
+| Döpte om Sprint-vyn till `Roadmap` | Layouten var kvar som `Table`. En vy som heter Roadmap men är en tabell är ingen roadmap |
+
+**Den nyttigaste rättelsen var `Save`-knappen.** Filter och gruppering i
+GitHub Projects är lokala i webbläsaren tills de sparas. Jag hade tagit en
+skärmdump av en vy som såg rätt ut hos mig och som hade varit ogrupperad och
+ofiltrerad för alla andra.
+
+**Fyra beslut jag tog själv:**
+
+- **Fältet heter `Typ`, inte `Type`.** `Type` är reserverat av GitHub, och
+  det inbyggda issue-type-fältets alternativ går bara att redigera på
+  organisationsnivå. `Ibbe-1` är ett personkonto, så `Missbruksberättelse`
+  gick inte att lägga till. Samma sju värden, svenskt fältnamn, och
+  avvikelsen står i [`board/README.md`](../board/README.md) – annars ser det
+  ut som att jag struntat i kravet.
+- **US-03 är `Won't`, inte `Could`.** Uppgiftens `Priority`-skala har ett
+  fjärde värde som min MoSCoW-skala saknade, och det värdet var precis det
+  som fattades: svar 8 säger att verkstaden inte ser rådata, så US-03 är
+  utanför leveransen och inte nedprioriterad. `backlog.csv` är rättad.
+- **Missbruksberättelserna står i `Done`.** Alla sju har ett grönt
+  integrationstest. `Backlog` hade sagt att arbetet inte var påbörjat.
+- **`Del A – v49` är tom.** Del A levererades som dokument, inte som issues.
+  Att i efterhand skapa issues för arbete som redan är gjort, bara för att
+  iterationen ska ha innehåll, är precis det uppgiften säger att de tittar
+  efter: *"Ett board som fylls i efteråt syns."*
+
+**Vad uppgiftstexten avgjorde åt mig:** vilka fyra vyer som krävs. Jag hade
+gissat Board / Tabell / Per epic / Sprint och skrivit ett 🔶 om det i
+[`docs/board/README.md`](board/README.md). Uppgiften säger Board, tabell
+grupperad per epic, **Roadmap** och **"Must"** – två av mina fyra var alltså
+fel vy, och alla fyra skärmdumparna fick tas om ändå eftersom fälten på korten
+hade ändrats.
+
+**Mitt omdöme:** det här var den del av uppgiften där det var svårast att se
+själv om något var rätt. Ett board ser färdigt ut så fort det har kort i sig.
+Skillnaden mellan en vy som heter Roadmap och en som är en roadmap, eller
+mellan ett fält som heter `Ready` och ett statusalternativ som gör det, syns
+inte om man tittar på sin egen skärm och vet vad man menade. Att låta någon
+annan läsa skärmdumpen var vad som fångade det – fyra gånger i rad.
