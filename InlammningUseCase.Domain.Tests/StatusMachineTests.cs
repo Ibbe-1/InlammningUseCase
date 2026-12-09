@@ -7,7 +7,7 @@ namespace InlammningUseCase.Domain.Tests;
 /// <summary>
 /// De fyra tvingande reglerna i statusmaskinen, en testklass per regel plus
 /// det normala flödet. Reglerna står i
-/// [07](../docs/07-losningsforslag-och-arkitektur.md#statusmaskin).
+/// [06](../docs/06-teknisk-plan.md#statusmaskin).
 /// </summary>
 public class StatusMachineTests
 {

@@ -88,7 +88,7 @@ app.MapGet("/", () => Results.Ok(new
 {
     name = "Serviceråd – Web API",
     sprint = 1,
-    docs = "docs/07-losningsforslag-och-arkitektur.md"
+    docs = "docs/06-teknisk-plan.md"
 }));
 
 app.MapAuthEndpoints();

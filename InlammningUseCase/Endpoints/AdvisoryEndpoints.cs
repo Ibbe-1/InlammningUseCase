@@ -5,7 +5,7 @@ using InlammningUseCase.Application.UseCases;
 namespace InlammningUseCase.Api.Endpoints;
 
 /// <summary>
-/// API-ytan ur [07](../../docs/07-losningsforslag-och-arkitektur.md#api-utvalda-endpoints).
+/// API-ytan ur [06](../../docs/06-teknisk-plan.md#api-utvalda-endpoints).
 ///
 /// Två saker som är avsiktliga och lätta att råka bygga bort:
 ///   • Det finns ingen <c>PATCH /status</c>. Status är alltid en följd av en
