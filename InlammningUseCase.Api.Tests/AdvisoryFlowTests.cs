@@ -206,5 +206,6 @@ internal static class SeedKeys
     public static readonly Guid DealerGoteborg = Infrastructure.Persistence.SeedData.DealerGoteborg;
     public static readonly Guid DealerStockholm = Infrastructure.Persistence.SeedData.DealerStockholm;
     public static readonly Guid TechnicianTina = Infrastructure.Persistence.SeedData.TechnicianTina;
+    public static readonly Guid TechnicianTomas = Infrastructure.Persistence.SeedData.TechnicianTomas;
     public static readonly Guid TechnicianSofia = Infrastructure.Persistence.SeedData.TechnicianSofia;
 }

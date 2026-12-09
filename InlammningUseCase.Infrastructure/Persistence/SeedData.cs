@@ -36,6 +36,7 @@ public static class SeedData
     public static readonly Guid UserManagerStockholm = new("bbbbbbb2-0000-0000-0000-000000000001");
     public static readonly Guid UserManagerHamburg = new("bbbbbbb2-0000-0000-0000-000000000002");
     public static readonly Guid UserTechnicianTina = new("bbbbbbb3-0000-0000-0000-000000000001");
+    public static readonly Guid UserTechnicianTomas = new("bbbbbbb3-0000-0000-0000-000000000003");
     public static readonly Guid UserTechnicianSofia = new("bbbbbbb3-0000-0000-0000-000000000002");
     public static readonly Guid UserRegion = new("bbbbbbb4-0000-0000-0000-000000000001");
     public static readonly Guid UserAdmin = new("bbbbbbb5-0000-0000-0000-000000000001");
@@ -73,6 +74,7 @@ public static class SeedData
             new AppUser(UserManagerStockholm, "chef.stockholm@hamnverkstaden.example", "Anna Verkstadschef", hasher.Hash(DemoPassword), UserRole.Verkstadschef, DealerStockholm),
             new AppUser(UserManagerHamburg, "chef.hamburg@nordsee-motoren.example", "Jonas Verkstadschef", hasher.Hash(DemoPassword), UserRole.Verkstadschef, DealerHamburg),
             new AppUser(UserTechnicianTina, "tina@nordmarin.example", "Tina Ek", hasher.Hash(DemoPassword), UserRole.Tekniker, DealerGoteborg, TechnicianTina),
+            new AppUser(UserTechnicianTomas, "tomas@nordmarin.example", "Tomas Nilsson", hasher.Hash(DemoPassword), UserRole.Tekniker, DealerGoteborg, TechnicianTomas),
             new AppUser(UserTechnicianSofia, "sofia@hamnverkstaden.example", "Sofia Lind", hasher.Hash(DemoPassword), UserRole.Tekniker, DealerStockholm, TechnicianSofia),
             new AppUser(UserRegion, "region.norden@volvopenta.example", "Regionkontor Norden", hasher.Hash(DemoPassword), UserRole.Regionkontor, region: "Norden"),
             new AppUser(UserAdmin, "admin@volvopenta.example", "Systemadmin", hasher.Hash(DemoPassword), UserRole.Admin));

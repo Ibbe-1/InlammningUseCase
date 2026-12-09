@@ -48,6 +48,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     public Task<HttpClient> ManagerGoteborgAsync() => LoginAsync("chef.goteborg@nordmarin.example");
     public Task<HttpClient> ManagerStockholmAsync() => LoginAsync("chef.stockholm@hamnverkstaden.example");
     public Task<HttpClient> TechnicianTinaAsync() => LoginAsync("tina@nordmarin.example");
+    public Task<HttpClient> TechnicianTomasAsync() => LoginAsync("tomas@nordmarin.example");
     public Task<HttpClient> RegionAsync() => LoginAsync("region.norden@volvopenta.example");
 
     protected override void Dispose(bool disposing)

@@ -90,7 +90,7 @@ annars uppfattas det som ett misslyckande att rapportera.
 |---|---|
 | ② | **Segment** (`Marint` / `Industri`) och övriga motorfält hämtas med motorn och går inte att skriva i (AK-01.5). Ett autofyllt fält som går att ändra är ett fält som kommer att ändras. |
 | ③ | **Rådtyp** `Kontroll` / `Byte` / `Justering` – obligatorisk, ur kundens svar 4. Fältet fanns inte alls i vår första version. |
-| ④ | Prioritet `Låg` / `Medel` / `Hög` som tre knappar, inte en rullgardin. **Förfallodatumet följer av prioriteten** – `Hög` 3 dygn, `Medel` 14 dygn, `Låg` max 30 dygn (svar 5) – och är därför inget inmatningsfält. Vill man ha en annan svarstid byter man prioritet. |
+| ④ | Prioritet `Låg` / `Medel` / `Hög` som tre knappar, inte en rullgardin. **Förfallodatumet följer av prioriteten** – `Hög` 3 dygn, `Medel` 14 dygn, `Låg` max 30 dygn (svar 5) – och är därför inget inmatningsfält. Vill man ha en annan tidsgräns byter man prioritet. |
 | ⑤ | **Beskrivning av vad datan visar** – kundens formulering, obligatorisk, minst 20 tecken. Sams eget exempel, *"kontrollera kylvätskan på motor X"*, är för tunt för att skicka till en tekniker. Regeln är designens hållning i en mening. |
 | ⑥ | **Rekommenderad åtgärd är valfri** och märkt som vår utökning. Den står inte i kundens obligatoriska lista, och fältet ska inte låtsas vara beställt. Mätserien längst ner bifogas också, men **visas bara för analytikern själv** (svar 8). |
 
@@ -109,7 +109,7 @@ autofyllt fält som går att ändra är ett fält som kommer att ändras.
 | ① | Inkorgen visar **bara råd för egna motorer**. Radfiltret, inte ett filterval användaren kan stänga av. |
 |---|---|
 | ② | Nyckeltalet **UTAN TEKNIKER** står jämsides med öppna och försenade. Att ett råd saknar en person är ett eget problem, inte en detalj på raden. |
-| ③ | Standardsorteringen är `Hög` först, sedan närmast deadline (AK-05.2), och den syns som ett valt chip – sorteringen är inte dold i en meny. |
+| ③ | Standardsorteringen är `Hög` först, sedan närmast förfallodatum (AK-05.2), och den syns som ett valt chip – sorteringen är inte dold i en meny. |
 | ④ | **Kvittera mottaget** och **Återsänd** direkt i listan. Kvittensen ska kosta ett klick, annars blir den inte gjord. |
 | ⑤ | **Boka in och fördela** på kvitterade råd leder till vy 4. |
 
@@ -143,7 +143,7 @@ vad som ska göras innan hen väljer vem som ska göra det.
 
 | ① | **Mina uppdrag** – två råd, inte verkstadens sju. Rådtypen står på kortet, så teknikern vet om det är en `Kontroll`, ett `Byte` eller en `Justering` innan hen åker. |
 |---|---|
-| ② | Den streckade rutan är ritad för att visa vad som **inte** finns i vyn. Teknikerrollen är smalare än chefsrollen, också inom samma verkstad (US-13). |
+| ② | Den streckade rutan är ritad för att visa vad som **inte** finns i vyn. *Mina uppdrag* är en arbetslista, inte verkstadens inkorg: här ligger bara de råd som är tilldelade Tina. Att hon dessutom **får läsa** den egna verkstadens öppna råd är en annan sak – se [radfiltret i 06](../06-teknisk-plan.md#radfilter--vilka-rader-varje-roll-ser). Kvittera, fördela och återsända är fortfarande chefens (US-13). |
 | ③ | **Ingen mätserie, ingen rådata** (svar 8). Beskrivningen är hela underlaget teknikern får. |
 | ④ | **Utfall** är obligatoriskt och ligger högst upp med stora träffytor. |
 | ⑤ | Tre värden, kundens egna: `Fel bekräftat`, `Inget fel hittat`, **`Kunde inte utföra`**. Det sista är nytt – och det är det som gör att ett råd som inte går att genomföra kan avslutas ärligt i stället för att ligga kvar. |
@@ -223,9 +223,10 @@ systemet avgör inloggningen vilken roll man har.
 Det här är Sams mejl, hela vägen:
 
 1. Som **Rikard** – öppna det brådskande rådet `SR-2612-0184` (D13 MH,
-   M/S Högholmen). Notera **"Ingen tekniker"** i orange i inkorgen. Se
-   mätserien för `SPN 110`, 14 dygns stigande kylvätsketemperatur mot
-   larmgränsen 96 °C. **Kvittera mottaget**. → *"Gjorde de det?"*
+   M/S Högholmen). Notera **"Ingen tekniker"** i orange i inkorgen. Under
+   *Underlag* står **ingen mätserie** – Rikard ser motorns uppgifter och
+   analytikerns beskrivning av den stigande kylvätsketemperaturen, inte rådatan
+   (svar 8). **Kvittera mottaget**. → *"Gjorde de det?"*
 2. Fortfarande som **Rikard** – klicka **Boka in och fördela**. Försök spara
    utan att välja tekniker: det går inte. Välj Tina Okoye och ett datum.
    → *"där de fördelas till en tekniker"*
@@ -236,7 +237,9 @@ Det här är Sams mejl, hela vägen:
    det går inte, alla tre är obligatoriska (svar 6). Fyll i och spara.
    → *"Hittade de något?"*
 4. Byt till **Sam** – rådet har flyttat från *Väntar på svar* till
-   *Besvarade*, och händelseloggen visar vem som gjorde vad och när.
+   *Besvarade*, och händelseloggen visar vem som gjorde vad och när. Öppna
+   samma råd som i steg 1 och jämför: **här finns mätserien**, eftersom
+   analytikern äger datan. Det är svar 8 ritat i två vyer.
    → *"Sedan hör vi ofta ingenting"*
 5. Som **Sam** – öppna **Utfall och träffsäkerhet**. Andelen råd med utfall
    står först, mot baslinjen ca 33 %. `Justering` ligger på 50 % och
@@ -274,7 +277,12 @@ Sam. Det **stängs inte** – det byter adress.
 - **Prioritet sätter förfallodatum**, 3 / 14 / 30 dygn, och datumet går inte
   att skriva över. Försenade råd räknas och markeras rött.
 - **Serienummer valideras.** Prototypen känner bara `D13MH-8841072`.
-- **Rekommenderad åtgärd minst 20 tecken.**
+- **Beskrivning av vad datan visar minst 20 tecken.** Regeln ligger på
+  **beskrivningen**, som kunden kräver (svar 4) – inte på *rekommenderad
+  åtgärd*, som är vår utökning och valfri. Prototypen publicerar ett råd med
+  tomt åtgärdsfält, men inte med en för tunn beskrivning.
+- **Ingen mätserie utanför analytikerrollen.** Byt roll på samma råd: Sam ser
+  diagrammet, Rikard och Tina ser texten (svar 8).
 - **Händelseloggen går bara att lägga till i** (US-14).
 
 ### Vad prototypen medvetet *inte* gör
