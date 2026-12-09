@@ -82,7 +82,7 @@ och är därför valfri – se
 | **AK-02.1** | **Givet** att jag fyller i ett serviceråd<br>**När** jag öppnar prioritetsfältet<br>**Så** kan jag välja mellan exakt `Låg`, `Medel` och `Hög` |
 | **AK-02.2** | **Givet** att jag fyller i ett serviceråd<br>**När** jag öppnar rådtypsfältet<br>**Så** kan jag välja mellan exakt `Kontroll`, `Byte` och `Justering`, och fältet är obligatoriskt |
 | **AK-02.3** | **Givet** att jag har valt en prioritet<br>**När** prioriteten sätts<br>**Så** beräknas förfallodatum som `Hög` = **72 h**, `Medel` = **336 h** (14 dygn), `Låg` = **720 h** (max 30 dygn) från publiceringen |
-| **AK-02.4** | **Givet** att ett förfallodatum visas<br>**När** jag försöker ändra det<br>**Så** går det inte – datumet **följer av prioriteten** (svar 5) och är inte ett inmatningsfält. Vill jag ha en annan svarstid byter jag prioritet |
+| **AK-02.4** | **Givet** att ett förfallodatum visas<br>**När** jag försöker ändra det<br>**Så** går det inte – datumet **följer av prioriteten** (svar 5) och är inte ett inmatningsfält. Vill jag ha en annan tidsgräns byter jag prioritet |
 | **AK-02.5** | **Givet** att fältet *beskrivning av vad datan visar* innehåller färre än 20 tecken<br>**När** jag försöker publicera<br>**Så** avbryts publiceringen med *"Beskriv vad datan visar, så att teknikern kan agera utan att ringa tillbaka"* och inmatningen bevaras |
 | **AK-02.6** | **Givet** att rådtyp eller prioritet inte är valda<br>**När** jag försöker publicera<br>**Så** avbryts publiceringen och de fälten markeras som obligatoriska |
 | **AK-02.7** | **Givet** att fältet *rekommenderad åtgärd* är tomt<br>**När** jag publicerar<br>**Så** går publiceringen igenom – fältet är vår utökning, inte ett av kundens obligatoriska fält |
@@ -152,16 +152,27 @@ därför.
 #### US-05 (M) · UC-2
 
 > Som **verkstadschef** vill jag se alla öppna serviceråd för mina motorer
-> i en inkorg sorterad på prioritet och deadline, så att jag ser vad som
+> i en inkorg sorterad på prioritet och förfallodatum, så att jag ser vad som
 > brinner.
 
 | ID | Acceptanskriterium |
 |---|---|
 | **AK-05.1** | **Givet** att jag är inloggad som verkstadschef hos återförsäljare A<br>**När** jag öppnar inkorgen<br>**Så** visas bara råd för motorer som A ansvarar för |
-| **AK-05.2** | **Givet** att inkorgen innehåller råd med olika prioritet och deadline<br>**När** vyn laddas utan att jag ändrat sorteringen<br>**Så** visas `Hög` först, därefter närmast svarsdeadline |
-| **AK-05.3** | **Givet** att ett råd har passerat sin svarsdeadline<br>**När** det visas i inkorgen<br>**Så** märks det som försenat och räknas i räknaren för försenade råd |
+| **AK-05.2** | **Givet** att inkorgen innehåller råd med olika prioritet och förfallodatum<br>**När** vyn laddas utan att jag ändrat sorteringen<br>**Så** visas `Hög` först, därefter närmast förfallodatum |
+| **AK-05.3** | **Givet** att ett råds förfallodatum har passerat och inget utfall är registrerat<br>**När** rådet visas i inkorgen<br>**Så** märks det som **försenat** och räknas i räknaren för försenade råd |
 | **AK-05.4** | **Givet** att ett råd är kvitterat men saknar tilldelad tekniker<br>**När** det visas i inkorgen<br>**Så** märks det **"Ingen tekniker"** |
 | **AK-05.5** | **Givet** att jag filtrerar på status, prioritet eller kund<br>**När** filtret tillämpas<br>**Så** visas bara matchande råd, och filtret syns i vyn |
+
+**Försenat betyder att förfallodatumet har passerat utan att ett utfall är
+registrerat.** Det är definitionen på ett ställe, och den gäller i inkorgens
+räknare (AK-05.3), i eskaleringen (AK-07.3), i uppföljningen (AK-12.1) och i
+koden (`Advisory.IsOverdue`). En kvittens eller en inbokning gör alltså inte
+ett råd icke-försenat – bara ett registrerat utfall gör det, vilket är hela
+poängen med Sams fråga *"Hittade de något?"*.
+
+**Förfallodatum** är kundens term ur svar 4 och 5 och ersätter vårt tidigare
+*svarsdeadline*. Ordet *svarstid* används bara om nyckeltalet *median svarstid*
+i US-12 – tiden från publicerat råd till kvittens – och är något annat.
 
 #### US-06 (M) · UC-2, UC-5
 
@@ -207,8 +218,8 @@ därför.
 | ID | Acceptanskriterium |
 |---|---|
 | **AK-07.1** | **Givet** att ett råd med prioritet `Hög` publiceras till min verkstad<br>**När** publiceringen går igenom<br>**Så** skickas en e-postnotis till verkstadens kontaktadress |
-| **AK-07.2** | **Givet** att ett råd är `Nytt` och halva svarstiden har gått<br>**När** påminnelsejobbet körs<br>**Så** skickas en påminnelse till verkstaden |
-| **AK-07.3** | **Givet** att ett råds svarsdeadline har passerats utan kvittens<br>**När** eskaleringsjobbet körs<br>**Så** eskaleras rådet till regionkontoret och eskaleringen loggas |
+| **AK-07.2** | **Givet** att ett råd är `Nytt` och halva tiden till förfallodatumet har gått<br>**När** påminnelsejobbet körs<br>**Så** skickas en påminnelse till verkstaden |
+| **AK-07.3** | **Givet** att ett råds förfallodatum har passerats utan kvittens<br>**När** eskaleringsjobbet körs<br>**Så** eskaleras rådet till regionkontoret och eskaleringen loggas |
 | **AK-07.4** | **Givet** att notistjänsten är nere<br>**När** ett råd publiceras<br>**Så** publiceras rådet ändå, och den misslyckade notisen loggas och försöks igen |
 
 ### E4 – Registrera utfall
@@ -336,9 +347,11 @@ Fullständig matris i [06](06-teknisk-plan.md).
 |---|---|
 | **AK-13.1** | **Givet** rollerna `Analytiker`, `Verkstadschef`, `Tekniker`, `Regionkontor` och `Admin`<br>**När** en användare loggar in<br>**Så** styrs vyer och API-åtkomst av rollen enligt behörighetsmatrisen |
 | **AK-13.2** | **Givet** att jag är inloggad hos återförsäljare A<br>**När** jag anropar `GET /api/advisories/{id}` med ett ID som tillhör återförsäljare B<br>**Så** svarar API:t `403 Forbidden` och lämnar inte ut någon data (verifieras med integrationstest) |
-| **AK-13.3** | **Givet** att jag är inloggad som tekniker<br>**När** jag begär ett råd som inte är tilldelat mig<br>**Så** svarar API:t `403 Forbidden` |
+| **AK-13.3** | **Givet** att jag är inloggad som tekniker på verkstad A<br>**När** jag begär ett **öppet** råd på verkstad A som inte är tilldelat mig<br>**Så** får jag läsa det – gränsen går per återförsäljare (svar 8), och teknikern ska kunna se vad som väntar på den egna verkstaden |
 | **AK-13.4** | **Givet** att en begäran nekas på grund av behörighet<br>**När** svaret skickas<br>**Så** loggas nekandet med användare, resurs och tidpunkt |
 | **AK-13.5** | **Givet** att behörighetskontrollen finns i gränssnittet<br>**När** samma anrop görs direkt mot API:t utan gränssnittet<br>**Så** nekas det likadant – kontrollen ligger i applikationslagret, inte i vyn |
+| **AK-13.6** | **Givet** att jag är inloggad som tekniker på verkstad A<br>**När** jag begär ett `Åtgärdat` råd som en kollega utförde, eller ett råd på verkstad B<br>**Så** svarar API:t `403 Forbidden` – radfiltret täcker egna tilldelade råd plus den egna verkstadens **öppna** råd, inget annat |
+| **AK-13.7** | **Givet** att jag är inloggad som tekniker<br>**När** jag försöker registrera ett utfall på ett råd som inte är tilldelat mig<br>**Så** svarar API:t `403 Forbidden` – att läsa den egna verkstadens öppna råd är inte samma sak som att få rapportera på dem (MB-5) |
 
 #### US-14 (M) · UC-7
 
@@ -420,7 +433,7 @@ valideringsfel i ett formulär.
 motorn ser i statistiken ut som att rådet är omhändertaget. Det är precis den
 sorts tomma kvittens som Sams problem handlar om.
 
-**Felflöde:** UC-3 F3, F4 · **Krav:** AK-15.3, AK-15.4, AK-13.3
+**Felflöde:** UC-3 F3, F4 · **Krav:** AK-15.3, AK-15.4, AK-13.6
 
 ### MB-4 · Städa inkorgen genom att stänga råd utan utfall
 
@@ -429,7 +442,12 @@ sorts tomma kvittens som Sams problem handlar om.
 > verkstads svarstid ser bra ut i uppföljningen.
 
 **Ska nekas:** `Åtgärdat` är inte en status någon kan sätta. Den nås bara som
-följd av att ett `Utfall` med `Fel bekräftat` registreras. Det finns ingen
+följd av att ett **komplett `Utfall`** registreras – utfallsvärde, vad som
+gjordes och hur lång tid det tog (AK-08.4). Utfallsvärdet kan vara **vilket som
+helst av kundens tre**: `Fel bekräftat`, `Inget fel hittat` eller `Kunde inte
+utföra`. Det är alltså inte ett bekräftat fel som krävs, utan ett *registrerat
+svar* – ett `Inget fel hittat` stänger rådet precis lika giltigt och drar ner
+träffsäkerheten, som det ska. Det finns ingen
 endpoint som sätter status direkt, och statusmaskinen avvisar övergången
 `Inbokat → Åtgärdat` utan kopplat utfall. Vill verkstaden få rådet ur sin
 inkorg utan att utföra det är den tillåtna vägen `Återsänt` **med kommentar** –
@@ -448,7 +466,7 @@ hos en namngiven analytiker som måste göra något med den. Upprepade returer
 syns dessutom i uppföljningen (AK-16.6). Det gör genvägen dyrare än att göra
 jobbet.
 
-**Felflöde:** UC-4 F2 · **Krav:** AK-08.1, AK-08.3, AK-06.3, AK-16.6
+**Felflöde:** UC-4 F2 · **Krav:** AK-08.1, AK-08.3, AK-08.4, AK-06.3, AK-16.6
 
 ### MB-5 · Tekniker skickar tillbaka eller skriver om sitt obekväma uppdrag
 
@@ -467,7 +485,7 @@ synligt.
 redigeras i efterhand av den som har mest att vinna på att den ser annorlunda
 ut. Det gäller lika mycket teknikern som alla andra.
 
-**Felflöde:** UC-5 F4 · UC-4 F3, F4 · UC-7 F1 · **Krav:** AK-08.5, AK-14.2, AK-14.3
+**Felflöde:** UC-5 F4 · UC-4 F3, F4 · UC-7 F1 · **Krav:** AK-08.5, AK-13.7, AK-14.2, AK-14.3
 
 ### MB-6 · Återförsäljare jämför sig med nätverket
 

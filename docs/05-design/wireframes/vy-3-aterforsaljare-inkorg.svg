@@ -37,7 +37,7 @@
   <text x="780" y="114" font-size="20" font-weight="700" fill="#212529">6 h</text>
 
   <rect x="216" y="140" width="130" height="26" rx="13" fill="#212529"/>
-  <text x="281" y="157" text-anchor="middle" fill="#ffffff" font-weight="600">Prio, sen deadline</text>
+  <text x="281" y="157" text-anchor="middle" fill="#ffffff" font-weight="600">Prio, förfallodatum</text>
   <rect x="354" y="140" width="96" height="26" rx="13" fill="#e9ecef" stroke="#ced4da"/>
   <text x="402" y="157" text-anchor="middle" fill="#495057">Status</text>
   <rect x="458" y="140" width="96" height="26" rx="13" fill="#e9ecef" stroke="#ced4da"/>
@@ -107,7 +107,7 @@
 
   <rect x="216" y="520" width="744" height="56" rx="4" fill="#f8f9fa" stroke="#dee2e6"/>
   <text x="232" y="542" font-size="11" font-weight="700" fill="#495057">SORTERINGSREGEL (AK-05.2)</text>
-  <text x="232" y="562" font-size="11" fill="#212529">Hög först, därefter närmast svarsdeadline. Försenade råd markeras rött och räknas i nyckeltalet.</text>
+  <text x="232" y="562" font-size="11" fill="#212529">Hög först, därefter närmast förfallodatum. Försenade råd markeras rött och räknas i nyckeltalet.</text>
 
   <rect x="216" y="592" width="744" height="48" rx="4" fill="#fff9db" stroke="#e8590c" stroke-dasharray="4 3"/>
   <text x="232" y="612" font-size="11" fill="#212529">Märkningen "Ingen tekniker" är vyns viktigaste element: den gör nulägets tysta glapp synligt</text>

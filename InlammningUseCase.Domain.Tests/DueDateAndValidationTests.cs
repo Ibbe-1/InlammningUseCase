@@ -39,13 +39,40 @@ public class DueDatePolicyTests
         => Given.Draft().DueDate.Should().BeNull();
 
     [Fact] // AK-05.3
-    public void Forsenat_rad_markeras_mot_den_harledda_deadlinen()
+    public void Forsenat_rad_markeras_mot_det_harledda_forfallodatumet()
     {
         var advisory = Given.Published(Priority.Hög);
 
         advisory.IsOverdue(Given.Now.AddHours(71)).Should().BeFalse();
         advisory.IsOverdue(Given.Now.AddHours(73)).Should().BeTrue();
     }
+
+    [Fact] // AK-05.3: försenat = förfallodatumet har passerat UTAN utfall
+    public void Kvittens_och_inbokning_gor_inte_ett_rad_icke_forsenat()
+    {
+        var (advisory, _) = Given.Scheduled();
+
+        advisory.Status.Should().Be(AdvisoryStatus.Inbokat);
+        advisory.IsOverdue(Given.Now.AddHours(73)).Should().BeTrue("bara ett utfall svarar på frågan");
+    }
+
+    [Fact] // AK-05.3
+    public void Ett_rad_med_registrerat_utfall_ar_aldrig_forsenat()
+    {
+        var advisory = Given.Answered();
+
+        advisory.IsOverdue(Given.Now.AddHours(73)).Should().BeFalse();
+        advisory.IsOverdue(Given.Now.AddYears(1)).Should().BeFalse();
+    }
+
+    [Fact] // AK-05.3: ett negativt utfall är också ett svar
+    public void Aven_inget_fel_hittat_tar_rad_ur_forsenat()
+        => Given.Answered(OutcomeResult.IngetFelHittat)
+            .IsOverdue(Given.Now.AddYears(1)).Should().BeFalse();
+
+    [Fact] // AK-05.3
+    public void Utkast_kan_inte_vara_forsenat()
+        => Given.Draft().IsOverdue(Given.Now.AddYears(1)).Should().BeFalse();
 }
 
 public class CreateAdvisoryValidationTests

@@ -8,7 +8,7 @@ och koden pekar på samma sak.
 > [02](02-kundfragor.md#kundens-svar-och-vad-varje-svar-ändrade).
 > Det som påverkar use casen mest:
 >
-> - prioritetsskalan är `Låg` / `Medel` / `Hög` med svarstiderna **72 / 336 /
+> - prioritetsskalan är `Låg` / `Medel` / `Hög` med tidsgränserna **72 / 336 /
 >   720 h**, och förfallodatumet **följer av prioriteten** – det går inte att
 >   skriva över (svar 5),
 > - utfallet har värdena **`Fel bekräftat` / `Inget fel hittat` / `Kunde inte
@@ -21,6 +21,19 @@ och koden pekar på samma sak.
 > - varje motor hör till **exakt en** återförsäljare, och ett felroutat råd
 >   **återsänds till analytikern med en kommentar** (svar 2). Det ersatte den
 >   terminala statusen `Avvisat` – UC-5 är omskrivet.
+
+## Två termer som används genomgående
+
+**Förfallodatum** är kundens ord (svar 4 och 5). Varje publicerat råd har ett,
+och det följer av prioriteten: `Hög` 72 h, `Medel` 336 h, `Låg` 720 h efter
+publiceringen. Det är inget inmatningsfält. Den tidigare termen *svarsdeadline*
+var vår egen och används inte längre.
+
+**Försenat** betyder att **förfallodatumet har passerat utan att ett utfall är
+registrerat**. Ett utfall är alltså det enda som gör ett råd icke-försenat –
+inte en kvittens, inte en inbokning. Det följer av att `Åtgärdat` inte går att
+nå utan ett komplett utfall (UC-4), och det är den definition inkorgens
+räknare, nyckeltalen och koden använder: `Advisory.IsOverdue`.
 
 ---
 
@@ -147,7 +160,7 @@ när det skapas, och en gång per omroutning.
 
 1. Chefen öppnar **Inkorg**. Systemet visar bara råd för de motorer den
    egna verkstaden ansvarar för, sorterade `Hög` först och därefter närmast
-   svarsdeadline.
+   förfallodatum.
 2. Chefen öppnar ett råd och läser iakttagelse, rekommenderad åtgärd,
    rådtyp, prioritet och förfallodatum. **Ingen mätserie visas** – verkstaden
    får motorns uppgifter och analytikerns beskrivning, inte rådatan (svar 8).
@@ -209,7 +222,7 @@ tekniker"*, och det som nuläget saknar helt.
 | # | Situation | Flöde |
 |---|---|---|
 | A1 | Teknikern blir sjuk eller byter schema | Chefen öppnar rådet och väljer en annan tekniker. Systemet skriver en `Tilldelning ändrad`-händelse med både gammal och ny tekniker. Rådet stannar i `Inbokat`. |
-| A2 | Besöket måste flyttas | Chefen ändrar datum. Statusen är oförändrad, det nya datumet loggas. Om datumet ligger efter svarsdeadline varnar systemet, men blockerar inte. |
+| A2 | Besöket måste flyttas | Chefen ändrar datum. Statusen är oförändrad, det nya datumet loggas. Om datumet ligger efter förfallodatum varnar systemet, men blockerar inte. |
 | A3 | Rådet visar sig behöva en annan verkstad efter kvittens | Chefen återsänder rådet enligt **UC-5**. En tilldelning som redan finns tas bort och loggas. |
 
 ### Felflöden
@@ -273,7 +286,7 @@ Alla tre uppgifterna är kundens, ur svar 6. **Artikelnummer efterfrågas inte**
 | F1 | Teknikern försöker spara utan att välja utfall | Sparningen avbryts: *"Välj utfall."* Domänregeln ligger i `Outcome`, inte i formuläret. |
 | F2 | Utfall valt, men *vad som gjordes* eller *hur lång tid* saknas | Sparningen avbryts. Båda är obligatoriska enligt svar 6, och inget halvt utfall sparas. |
 | F3 | Någon försöker sätta `Åtgärdat` utan utfall | API:t avvisar statusövergången. `Åtgärdat` kan bara nås genom att ett komplett utfall registreras (se [MB-4](04-user-stories.md#missbruksberättelser)). |
-| F4 | Teknikern är inte den tilldelade | `403 Forbidden`. Rådet syns inte under *Mina uppdrag*, och direkta anrop nekas och loggas. |
+| F4 | Teknikern är inte den tilldelade | `403 Forbidden` på `POST /outcome`, och nekandet loggas. Rådet syns inte under *Mina uppdrag* – arbetslistan innehåller bara egna tilldelade uppdrag. Att **läsa** rådet går däremot, så länge det är ett öppet råd på den egna verkstaden ([radfiltret i 06](06-teknisk-plan.md#radfilter--vilka-rader-varje-roll-ser)): en tekniker ska kunna se vad som väntar på verkstaden, men bara den tilldelade rapporterar utfallet. |
 | F5 | Utfall finns redan | *"Utfallet är redan registrerat."* Utfallet är 1:1 mot rådet. En rättelse läggs till som ett nytt händelseloggsinlägg, den ursprungliga posten skrivs inte över. |
 | F6 | Mobilen tappar täckning vid sparningen | Inmatningen behålls i formuläret och teknikern kan försöka igen. Antingen är hela utfallet sparat eller inget. |
 

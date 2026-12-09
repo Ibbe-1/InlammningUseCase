@@ -137,7 +137,7 @@ public class Advisory
         Status = AdvisoryStatus.Nytt;
 
         Log(AdvisoryEventType.Publicerat, analystId, now,
-            $"Publicerat till verkstad {DealerId}, svarsdeadline {DueDate:yyyy-MM-dd HH:mm}");
+            $"Publicerat till verkstad {DealerId}, förfallodatum {DueDate:yyyy-MM-dd HH:mm}");
     }
 
     /// <summary>UC-2, AK-06.1.</summary>
@@ -270,10 +270,15 @@ public class Advisory
             $"Omroutat från verkstad {previousDealerId} till {newDealerId}. Returkommentar: {comment}");
     }
 
-    /// <summary>AK-05.3: försenat räknas mot den härledda svarsdeadlinen.</summary>
+    /// <summary>
+    /// AK-05.3: <b>försenat betyder att det härledda förfallodatumet har
+    /// passerat utan att ett utfall är registrerat</b>. Varken kvittens eller
+    /// inbokning gör ett råd icke-försenat – bara ett utfall gör det. Ett
+    /// <c>Utkast</c> har inget förfallodatum och kan därför inte vara försenat.
+    /// </summary>
     public bool IsOverdue(DateTimeOffset now)
         => DueDate.HasValue
-           && Status is AdvisoryStatus.Nytt or AdvisoryStatus.Mottaget or AdvisoryStatus.Inbokat
+           && Outcome is null
            && now > DueDate.Value;
 
     private void RequireStatus(AdvisoryStatus expected, string action)
