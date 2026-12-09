@@ -51,4 +51,15 @@ internal static class Given
         advisory.Assign(technician, Now.AddDays(3), Manager, Now);
         return (advisory, technician);
     }
+
+    /// <summary>Ett åtgärdat råd med ett komplett, registrerat utfall.</summary>
+    public static Advisory Answered(OutcomeResult result = OutcomeResult.FelBekräftat)
+    {
+        var (advisory, technician) = Scheduled();
+        advisory.RegisterOutcome(
+            new Outcome(result, "Rengjorde värmeväxlarens sjövattensida", TimeSpan.FromHours(2),
+                technician.Id, Now),
+            technician.Id, Now);
+        return advisory;
+    }
 }

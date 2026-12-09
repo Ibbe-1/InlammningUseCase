@@ -34,7 +34,7 @@ public static class InfrastructureServices
         return services;
     }
 
-    /// <summary>Use cases ur [07](../docs/07-losningsforslag-och-arkitektur.md#arkitektur).</summary>
+    /// <summary>Use cases ur [06](../docs/06-teknisk-plan.md#arkitektur).</summary>
     public static IServiceCollection AddUseCases(this IServiceCollection services)
     {
         services.AddScoped<LoginUser>();

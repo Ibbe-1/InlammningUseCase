@@ -94,6 +94,25 @@ fördelning, uppföljning och återkoppling.
 
 ## Källor
 
-- Volvo Penta: arbetet med uppkopplade industrimotorer
-- Power Progress: Volvo Penta stärker sitt återförsäljarnät
-- Volvokoncernen: om oss
+Allt om företaget i det här dokumentet är hämtat ur offentligt material.
+Kolumnen längst till höger säger vad källan faktiskt bär upp, så att det går
+att skilja **läst** från **antaget** – caset i övrigt är fiktivt.
+
+| # | Källa | Länk | Vad den belägger här |
+|---|---|---|---|
+| K1 | Volvo Penta – *Connectivity: connect engine and off-highway telematics* | https://www.volvopenta.com/industrial/services-and-solutions/performance-and-uptime/connectivity/ | Avsnittet **Uppkopplade motorer**: att uppkopplade motorer ger driftdata (drifttimmar, felkoder, prestanda) och att poängen är att upptäcka fel tidigt, före stillestånd |
+| K2 | Power Progress – *Volvo Penta strengthens dealer, OEM partnerships* | https://www.powerprogress.com/news/volvo-penta-strengthens-dealer-oem-partnerships/8055064.article | Avsnittet **Hur service levereras i dag**: att servicen utförs av ett nätverk av återförsäljare och verkstäder, och att nätverket är strategiskt viktigt för eftermarknaden |
+| K3 | Volvokoncernen – *Om oss* | https://www.volvogroup.com/se/about-us.html | Att Volvo Penta är en del av Volvokoncernen, med huvudkontor i Göteborg |
+| K4 | Volvo Penta – *Marine leisure* | https://www.volvopenta.com/marine/leisure-boating/ | Segmentet **marin fritid** i tabellen ovan |
+| K5 | Volvo Penta – *Marine commercial* | https://www.volvopenta.com/en-us/marine/marine-commercial/ | Segmentet **marin kommersiell**: färjor, lotsbåtar och arbetsfartyg |
+| K6 | Volvo Penta – *Industrial, performance and uptime* | https://www.volvopenta.com/industrial/services-and-solutions/performance-and-uptime/ | Segmentet **industri**, och att Volvo Penta säljer drifttid och inte bara motorer |
+
+Länkarna lästes **9 december 2026**.
+
+**Det källorna inte säger.** Siffran *"svar på ungefär vart tredje råd"*, de tre
+servicestegen och allt om Sam kommer ur [kundens svar](02-kundfragor.md), inte
+ur offentligt material. Personerna – Sam, Rikard, Tina och Markus – är
+påhittade. Att kunden delar in marknaden i **två** segment (marint och
+industri) medan de offentliga källorna beskriver **tre** är redovisat ovan och
+i [02, svar 4](02-kundfragor.md#4-vad-måste-stå-i-ett-serviceråd-för-att-teknikern-ska-kunna-agera-direkt):
+systemets fält följer kundens indelning, inte webbplatsens.

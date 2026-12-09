@@ -7,7 +7,7 @@ namespace InlammningUseCase.Api.Tests;
 
 /// <summary>
 /// Ett test per missbruksberättelse, enligt tabellen i
-/// [04](../docs/04-krav-och-user-stories.md#missbruksberättelser--tester).
+/// [04](../docs/04-user-stories.md#missbruksberättelser--tester).
 /// Varje test visar att <b>nekandet</b> fungerar – inte att den tillåtna vägen
 /// gör det.
 /// </summary>
@@ -207,7 +207,7 @@ public class MisuseStoryTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact] // AK-13.3
-    public async Task Tekniker_kan_inte_lasa_rad_som_inte_ar_tilldelat_hen()
+    public async Task Tekniker_far_lasa_egna_verkstadens_oppna_rad()
     {
         var analyst = await factory.AnalystAsync();
         var manager = await factory.ManagerGoteborgAsync();
@@ -219,7 +219,83 @@ public class MisuseStoryTests(ApiFactory factory) : IClassFixture<ApiFactory>
 
         var response = await technician.GetAsync($"/api/advisories/{advisory.Id}");
 
-        response.StatusCode.Should().Be(HttpStatusCode.Forbidden, "teknikerrollen är smalare än chefsrollen");
+        response.StatusCode.Should().Be(HttpStatusCode.OK,
+            "gränsen går per återförsäljare (svar 8) – teknikern ska se vad som väntar på verkstaden");
+
+        // Men arbetslistan är fortfarande bara de egna tilldelade uppdragen.
+        var jobs = await technician.GetFromJsonAsync<List<AdvisoryDto>>("/api/technicians/me/jobs", ApiFactory.Json);
+        jobs!.Should().NotContain(a => a.Id == advisory.Id, "Mina uppdrag är inte verkstadens inkorg");
+    }
+
+    [Fact] // AK-13.6
+    public async Task Tekniker_kan_inte_lasa_annan_verkstads_rad()
+    {
+        var analyst = await factory.AnalystAsync();
+        var technician = await factory.TechnicianTinaAsync();
+
+        var advisory = await AdvisoryFlowTests.CreateDraftAsync(analyst, engineSerial: "VP-DEMO-STO");
+        await AdvisoryFlowTests.PostAsync(analyst, $"/api/advisories/{advisory.Id}/publish");
+
+        var response = await technician.GetAsync($"/api/advisories/{advisory.Id}");
+
+        response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+    }
+
+    [Fact] // AK-13.6
+    public async Task Tekniker_kan_inte_lasa_atgardat_rad_som_en_kollega_utforde()
+    {
+        var analyst = await factory.AnalystAsync();
+        var manager = await factory.ManagerGoteborgAsync();
+        var technician = await factory.TechnicianTinaAsync();
+
+        var advisory = await AdvisoryFlowTests.CreateDraftAsync(analyst);
+        await AdvisoryFlowTests.PostAsync(analyst, $"/api/advisories/{advisory.Id}/publish");
+        await AdvisoryFlowTests.PostAsync(manager, $"/api/advisories/{advisory.Id}/acknowledge");
+
+        // Kollegan Tomas på samma verkstad får jobbet, och rapporterar det.
+        await AdvisoryFlowTests.PostAsync(manager, $"/api/advisories/{advisory.Id}/assign",
+            new { technicianId = SeedKeys.TechnicianTomas, scheduledDate = DateTimeOffset.UtcNow.AddDays(2) });
+
+        // Innan utfallet är rådet öppet och därmed läsbart för Tina.
+        (await technician.GetAsync($"/api/advisories/{advisory.Id}")).StatusCode
+            .Should().Be(HttpStatusCode.OK);
+
+        var tomas = await factory.TechnicianTomasAsync();
+        await AdvisoryFlowTests.PostAsync(tomas, $"/api/advisories/{advisory.Id}/outcome", new
+        {
+            result = nameof(OutcomeResult.FelBekräftat),
+            workPerformed = "Rengjorde sjövattensidan på laddluftkylaren",
+            hours = 2.5
+        });
+
+        var response = await technician.GetAsync($"/api/advisories/{advisory.Id}");
+
+        response.StatusCode.Should().Be(HttpStatusCode.Forbidden,
+            "ett åtgärdat råd är en kollegas arbete och bedömning, inte Tinas uppdrag");
+    }
+
+    [Fact] // AK-13.7, MB-5
+    public async Task Tekniker_kan_inte_registrera_utfall_pa_nagon_annans_uppdrag()
+    {
+        var analyst = await factory.AnalystAsync();
+        var manager = await factory.ManagerGoteborgAsync();
+        var technician = await factory.TechnicianTinaAsync();
+
+        var advisory = await AdvisoryFlowTests.CreateDraftAsync(analyst);
+        await AdvisoryFlowTests.PostAsync(analyst, $"/api/advisories/{advisory.Id}/publish");
+        await AdvisoryFlowTests.PostAsync(manager, $"/api/advisories/{advisory.Id}/acknowledge");
+        await AdvisoryFlowTests.PostAsync(manager, $"/api/advisories/{advisory.Id}/assign",
+            new { technicianId = SeedKeys.TechnicianTomas, scheduledDate = DateTimeOffset.UtcNow.AddDays(2) });
+
+        var response = await technician.PostAsJsonAsync($"/api/advisories/{advisory.Id}/outcome", new
+        {
+            result = nameof(OutcomeResult.FelBekräftat),
+            workPerformed = "Tog jobbet eftersom jag ändå var där",
+            hours = 1.0
+        });
+
+        response.StatusCode.Should().Be(HttpStatusCode.Forbidden,
+            "att få läsa den egna verkstadens öppna råd är inte att få rapportera på dem");
     }
 
     [Fact] // AK-16.5

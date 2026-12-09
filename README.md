@@ -68,6 +68,7 @@ dokument länkar till nästa led.
 docs/                            01–07 plus AI-loggen
 docs/05-design/                  skiss och wireframes (SVG)
 docs/board/                      skärmdumpar av projektets fyra vyer
+.github/                         ci.yml (bygg, test, länkkontroll), PR-mall
 board/                           kolumner, fält, etiketter, backlog.csv, skript
 prototype/index.html             den klickbara prototypen, fristående HTML
 
@@ -75,8 +76,8 @@ InlammningUseCase/               Web API:t – endpoints, auth, DTO:er
 InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
 InlammningUseCase.Application/   use cases, radfilter, nyckeltal
 InlammningUseCase.Infrastructure/ EF Core, seeddata, lösenord, JWT
-InlammningUseCase.Domain.Tests/  enhetstester (50)
-InlammningUseCase.Api.Tests/     integrationstester (18)
+InlammningUseCase.Domain.Tests/  enhetstester (54)
+InlammningUseCase.Api.Tests/     integrationstester (21)
 ```
 
 Beroendena pekar inåt: `Domain` känner inte till databasen och inte till HTTP.
@@ -97,11 +98,47 @@ står i
 [docs/06](docs/06-teknisk-plan.md#vad-som-ändrades-och-varför),
 leveransplanen i samma dokument.
 
+### Arbetssätt i Del B
+
+**En branch och en PR per story.** Ingen story byggs direkt på `main`, och
+ingen PR samlar två stories – då går det inte att se vilken ändring som hörde
+till vilket krav, och boardet kan inte flytta ett kort i taget.
+
+| Steg | Vad |
+|---|---|
+| 1 | Plocka ett kort ur `Ready` på [boardet](https://github.com/users/Ibbe-1/projects/3) och flytta det till `In progress`. Max 3 samtidigt (WIP-gräns) |
+| 2 | `git switch -c story/US-08-registrera-utfall` – branchnamnet börjar med story-ID:t, så att branch, kort, issue och PR har samma namn |
+| 3 | Commit-meddelandena refererar acceptanskriteriet: `US-08: utfallet kräver tre uppgifter (AK-08.4)` |
+| 4 | `gh pr create` – titeln är `US-08 – Registrera utfall`, och brödtexten `Stänger #8`, så att issuet stängs av mergen |
+| 5 | **CI måste vara grön** innan merge: bygg, 75 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
+| 6 | Squash-merge till `main`. Automatiseringen på boardet flyttar kortet till `Done`, och branchen raderas |
+
+Varje PR går igenom [Definition of Done](docs/04-user-stories.md#definition-of-done)
+via [PR-mallen](.github/pull_request_template.md). En ändrad affärsregel ska
+uppdatera dokumentationen i **samma** PR – dokumenten är specifikationen, och
+en regel som bara finns i koden är en regel ingen granskat.
+
+Jag arbetar ensamt, så granskningen är min egen genomgång av PR-diffen mot
+acceptanskriterierna. Det är därför CI gör den delen som inte går att
+självgranska bort: att det bygger, att testerna passerar och att länkarna
+pekar på filer som finns.
+
+### GitHub Actions
+
+| Jobb | Kör | När |
+|---|---|---|
+| **Bygg och testa** | `dotnet restore / build / test` på hela `InlammningUseCase.slnx`, SQLite i minnet så att inget databassteg behövs | push till `main` och varje PR |
+| **Länkar i dokumentationen** | [`.github/check-doc-links.pl`](.github/check-doc-links.pl) – varje länk till en fil i repot, från både dokument och kodkommentarer, måste peka på en fil som finns | push till `main` och varje PR |
+
+Det andra jobbet finns av en konkret anledning: när dokumenten numrerades om
+till 01–07 pekade länkarna i issues, skript och kodkommentarer kvar på de gamla
+filnamnen, och ingen såg det förrän någon klickade. Nu faller bygget i stället.
+
 ### Kör och testa
 
 ```bash
 dotnet run --project InlammningUseCase    # API:t, skapar och seedar databasen
-dotnet test                               # 68 tester
+dotnet test                               # 75 tester
 ```
 
 Databasen är **SQLite** i sprint 1, så att `dotnet run` och `dotnet test`
@@ -116,6 +153,7 @@ Demokonton, alla med lösenordet `Demo!1234`:
 | `sam@volvopenta.example` | Analytiker |
 | `chef.goteborg@nordmarin.example` | Verkstadschef, Göteborg |
 | `tina@nordmarin.example` | Tekniker, Göteborg |
+| `tomas@nordmarin.example` | Tekniker, Göteborg – finns för att visa radfiltret: Tina ser verkstadens öppna råd men inte Tomas avslutade |
 | `region.norden@volvopenta.example` | Regionkontor, Norden |
 
 ```bash

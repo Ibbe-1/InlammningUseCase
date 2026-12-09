@@ -66,10 +66,11 @@ F_SIZE=$(field_id "Size")
 
 # --- kort ------------------------------------------------------------------
 echo "Lägger in korten …"
-tail -n +2 "$CSV" | tr -d '\r' | while IFS=, read -r id titel epic prio moscow storlek sprint; do
+tail -n +2 "$CSV" | tr -d '\r' | while IFS=, read -r id titel epic prio moscow storlek sprint usecases; do
   [ -z "${id:-}" ] && continue
 
-  BODY="User story: $id – se docs/04-krav-och-user-stories.md
+  BODY="User story: $id – se docs/04-user-stories.md
+Use case: ${usecases//;/, } – se docs/03-use-cases.md
 
 Epic: $epic
 Prioritet: $prio
@@ -77,7 +78,8 @@ MoSCoW: $moscow
 Storlek: $storlek sp
 Sprint: $sprint
 
-Acceptanskriterierna finns i docs/04 och kryssas av där."
+Acceptanskriterierna finns i docs/04 och kryssas av där.
+En branch och en PR per story, se README, Arbetssätt i Del B."
 
   ITEM=$(gh project item-create "$NUM" --owner "@me" \
            --title "$id – $titel" --body "$BODY" --format json -q .id) || {

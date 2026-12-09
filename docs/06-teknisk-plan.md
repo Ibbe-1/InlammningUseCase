@@ -13,7 +13,7 @@ hos domänmodellen och API-ytan, inte ett eget lager vid sidan av dem.
 | [Domänmodell](#domänmodell) · [Statusmaskin](#statusmaskin) | Vilka regler som är tvingande |
 | [Utfallet och de två måtten](#utfallet-och-de-två-måtten) | Kundens två nyckeltal, och hur de beräknas |
 | [API](#api-utvalda-endpoints) · [Behörighet och dataåtkomst](#behörighet-och-dataåtkomst) | Vem som får göra vad, på vilken rad, och vilka fält som lämnar servern |
-| [Teststrategi](#teststrategi) · [Leveransplan](#leveransplan) | Hur det verifieras och i vilken ordning det byggs |
+| [Teststrategi](#teststrategi) · [Leveransplan](#leveransplan) · [Arbetssätt och CI](#arbetssätt-och-ci) | Hur det verifieras, i vilken ordning det byggs och hur en ändring tar sig in i `main` |
 
 ## Lösningen i en mening
 
@@ -71,7 +71,7 @@ adresseringen.
 | Jobb | Bakgrundstjänst i API-processen (`BackgroundService`) för påminnelser och eskalering | 200 råd i månaden behöver ingen köinfrastruktur |
 | Loggning | Serilog, strukturerad logg · separat säkerhetslogg för nekanden | Spårbarhet och felsökning (NFR-8) |
 | Tester | xUnit, FluentAssertions, `WebApplicationFactory` för API-tester | Affärslogik och behörighet |
-| CI/CD | GitHub Actions | Bygg, test och deploy per PR |
+| CI/CD | **GitHub Actions** – finns, se [Arbetssätt och CI](#arbetssätt-och-ci) | Bygg, test och länkkontroll på varje PR. En branch och en PR per story, så att varje story har en grön körning bakom sig. Deploy ligger utanför kursens krav |
 
 ### Vad som ändrades, och varför
 
@@ -395,7 +395,7 @@ kan läsa allt är den enklaste vägen runt hela matrisen nedan.
 | **Publicera råd** | ✅ | ⛔ | ⛔ | ⛔ | ⛔ |
 | **Åsidosätta mottagande verkstad** | ✅ orsak krävs | ⛔ | ⛔ | ✅ | ⛔ |
 | **Routa om ett `Återsänt` råd** | ✅ | ⛔ | ⛔ | ✅ | ⛔ |
-| **Läsa serviceråd** | 🔸 egna råd | 🔸 egen verkstads råd | 🔸 **egna tilldelade** råd | 🔸 råd i egen region | ⛔ |
+| **Läsa serviceråd** | 🔸 egna råd | 🔸 egen verkstads råd | 🔸 **egna tilldelade + egen verkstads öppna** råd | 🔸 råd i egen region | ⛔ |
 | **Kvittera mottaget** | ⛔ | ✅ | ⛔ | ⛔ | ⛔ |
 | **Boka in och fördela till tekniker** | ⛔ | ✅ | ⛔ | ⛔ | ⛔ |
 | **Ändra tilldelning** | ⛔ | ✅ | ⛔ | ⛔ | ⛔ |
@@ -404,8 +404,8 @@ kan läsa allt är den enklaste vägen runt hela matrisen nedan.
 | **Bifoga foto till utfall** (US-09, utanför v1) | ⛔ | ⛔ | ✅ 🔸 egna tilldelade | ⛔ | ⛔ |
 | **Ändra eller radera registrerat utfall** | ⛔ | ⛔ | ⛔ | ⛔ | ⛔ |
 | **Radera publicerat råd** | ⛔ | ⛔ | ⛔ | ⛔ | ⛔ |
-| **Läsa utfall** | ✅ 🔸 egna råd | 🔸 egen verkstads råd | 🔸 egna tilldelade | 🔸 egen region | ⛔ |
-| **Läsa händelselogg** | 🔸 egna råd | 🔸 egen verkstads råd | 🔸 egna tilldelade | 🔸 egen region | ⛔ |
+| **Läsa utfall** | ✅ 🔸 egna råd | 🔸 egen verkstads råd | 🔸 egna tilldelade – ett öppet råd har inget utfall | 🔸 egen region | ⛔ |
+| **Läsa händelselogg** | 🔸 egna råd | 🔸 egen verkstads råd | 🔸 egna tilldelade + egen verkstads öppna | 🔸 egen region | ⛔ |
 | **Redigera händelselogg** | ⛔ | ⛔ | ⛔ | ⛔ | ⛔ |
 | **Se träffsäkerhet per rådtyp och signaltyp** | ✅ | ⛔ | ⛔ | ✅ | ⛔ |
 | **Se svarstid för egen verkstad** | ⛔ | ✅ | ⛔ | ✅ | ⛔ |
@@ -438,7 +438,7 @@ begäran, även när ID:t är känt.
 |---|---|
 | `Analytiker` | `CreatedByAnalyst == användaren`. Ett `Återsänt` råd ligger kvar hos sin egen upphovsman – det är hen som ska routa om det (US-16). 🔶 om analytiker ska se kollegors råd är en öppen fråga till kunden |
 | `Verkstadschef` | `Advisory.DealerId == användarens DealerId` |
-| `Tekniker` | `Advisory.DealerId == användarens DealerId` **och** `Advisory.AssignedTechnicianId == användaren` |
+| `Tekniker` | `Advisory.DealerId == användarens DealerId` **och** (`Advisory.AssignedTechnicianId == användaren` **eller** rådet är öppet, dvs. status `Nytt`, `Mottaget` eller `Inbokat`) |
 | `Regionkontor` | `Dealer.Region ∈ användarens regioner` |
 | `Admin` | inga rader – `Admin` läser inte råd |
 
@@ -448,9 +448,20 @@ Konsekvenser som är avsiktliga:
   samla in genom att lista först och läsa sen (MB-2).
 - Ett **direkt ID-anrop** på en rad utanför filtret svarar `403` och en tom
   svarskropp. Inte motormodell, inte kundnamn, inte ens i ett felmeddelande.
-- **Teknikern ser inte verkstadens hela inkorg.** Teknikerrollen är smalare än
-  chefsrollen, också inom samma verkstad. Det är en medveten
-  dataminimering, inte en glömd funktion.
+- **Teknikern ser sina egna tilldelade råd och den egna verkstadens öppna
+  råd.** Gränsen kunden drar är **per återförsäljare** – *"varje återförsäljare
+  ser bara sina egna motorer och råd. Det räcker som gräns"* (svar 8) – och en
+  tekniker arbetar i den verkstaden. Hen behöver kunna se vad som ligger och
+  väntar på verkstaden för att kunna ta över ett jobb, täcka en sjukfrånvaro
+  eller svara i telefon när kunden ringer om sin motor.
+- **Men bara det som är öppet, och bara den egna verkstadens.** Ett `Åtgärdat`
+  råd som en kollega utförde ligger utanför filtret – där finns ett utfall,
+  alltså en annan persons arbete och bedömning, och det behöver teknikern inte
+  för att göra sitt eget jobb. Ett `Återsänt` råd ligger hos analytikern, inte
+  hos verkstaden. Andra verkstäders råd är aldrig synliga (MB-2).
+- **`Mina uppdrag` är inte samma sak som radfiltret.** Vyn (UC-4, vy 5) listar
+  bara de råd som är tilldelade teknikern själv – det är hens arbetslista.
+  Radfiltret avgör vad hen får *öppna*, vyn vad hen *får i handen*.
 
 ### 403 eller 404?
 
@@ -629,8 +640,10 @@ statusar – inklusive minst ett `Återsänt` och ett `Åtgärdat` med
   gissa ett ID och nå någon annans data (MB-2).
 - **Roll och `DealerId` kommer från token**, aldrig från anropets kropp eller
   query. Annars vore behörigheten en fråga om att byta ett värde.
-- **Teknikern ser bara sina egna tilldelade råd.** Teknikerrollen är smalare
-  än chefsrollen, också inom samma verkstad.
+- **Teknikern ser sina egna tilldelade råd och den egna verkstadens öppna
+  råd** – inte avslutade råd som en kollega utförde, och aldrig någon annan
+  verkstads råd. Kundens gräns går per återförsäljare (svar 8), och
+  arbetslistan *Mina uppdrag* innehåller ändå bara det som är tilldelat hen.
 - **Dataminimering:** verkstaden ser slutsatsen och det underlag som behövs
   för åtgärden, inte motorns rådata. **Bekräftat i svar 8** – 🔶 borta.
   Fältmatrisen finns i [06](06-teknisk-plan.md).
@@ -673,3 +686,29 @@ enhetstestad regel som inte är kopplad till endpointen skyddar ingenting.
 Inloggning och roller ligger i sprint 1, inte sprint 3. Att bygga sju vyer och
 sedan lägga på behörigheten är det säkraste sättet att få en behörighetsmodell
 som bara finns i gränssnittet.
+
+## Arbetssätt och CI
+
+**En branch och en PR per story.** Branchen heter `story/US-xx-<kort>`, PR:en
+`US-xx – <titel>` och stänger sitt issue med `Stänger #n`. Kortet på boardet
+flyttas `Ready → In progress → In review → Done`, och det sista steget sker av
+mergen, inte för hand. Stegen i detalj står i
+[README, Arbetssätt i Del B](../README.md#arbetssätt-i-del-b).
+
+Varför en story per PR och inte en per sprint: spårbarheten i den här
+leveransen går *kundens ord → problem → use case → story och AK → vy →
+endpoint*. Om en PR innehåller tre stories bryts kedjan i sista ledet – det går
+inte längre att visa vilken ändring som uppfyllde `AK-08.4`.
+
+| Jobb i [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | Vad det skyddar |
+|---|---|
+| **Bygg och testa** – `dotnet build` och `dotnet test` på `InlammningUseCase.slnx` | Att statusmaskinens tvingande regler och behörighetstesterna faktiskt körs före merge. Testerna använder SQLite i minnet, så CI behöver ingen databasserver |
+| **Länkar i dokumentationen** – [`check-doc-links.pl`](../.github/check-doc-links.pl) | Att länkar i dokument, skript och kodkommentarer pekar på filer som finns. Det gick fel en gång, när dokumenten numrerades om |
+
+Behörighetstesterna är integrationstester (se [Teststrategi](#teststrategi)),
+och det är de som gör CI värd något här: en regel om radfilter som inte körs
+mot API-ytan vid varje merge är en regel som tystnar vid första refaktorering.
+
+Deploy ligger utanför kursens krav och därmed utanför det här arbetsflödet –
+`CI/CD`-raden i [Teknikval](#teknikval) nämner deploy per PR som nästa steg,
+inte som något som finns i dag.

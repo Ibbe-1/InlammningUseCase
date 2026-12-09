@@ -21,6 +21,11 @@ gränssnittet. **Värdena är däremot kundens egna ord** där kunden har satt d
 WIP-gräns 3 i **In progress**. Jag arbetar ensam, och fler parallella kort
 betyder i praktiken att inget blir klart.
 
+**Ett kort = en branch = en PR.** `In progress` betyder att branchen
+`story/US-xx-…` finns, `In review` att PR:en är öppen och CI kör, och `Done`
+sätts av mergen – inte för hand. Hela arbetssättet står i
+[README, Arbetssätt i Del B](../README.md#arbetssätt-i-del-b).
+
 ## Fält på varje kort
 
 | Fält | Typ | Värden | Källa |
@@ -69,6 +74,18 @@ De 16 storiesarna ligger som **sub-issues** under sin epic, så att
 epic-kortet visar framdriften (`2/3`, `66 %`) direkt på boardet. Varje
 story-issue innehåller user storyn, acceptanskriterierna som checklista
 (`- [ ]`), en länk till rätt use case och värden i alla fält.
+
+Länkarna i issuesarna pekar på `docs/03-use-cases.md` och
+`docs/04-user-stories.md` med rubrikens eget ankare, så att de landar på rätt
+avsnitt och inte bara på rätt fil. En story som realiserar två use case har
+**två** länkar – US-06 pekar på UC-2 *och* UC-5. Vilka use case varje story hör
+till står i kolumnen `UseCase` i [`backlog.csv`](backlog.csv), och det är den
+kolumnen skripten bygger länkarna ur.
+
+> Länkarna pekade tidigare på `docs/04-krav-och-user-stories.md`, som inte
+> finns kvar sedan dokumenten numrerades om. Alla 30 issues är rättade, och
+> [länkkontrollen i CI](../.github/check-doc-links.pl) gör att samma fel inte
+> kan komma tillbaka obemärkt i dokument, skript eller kodkommentarer.
 
 Etiketter: `story`, `security`, `use-case`, `design`, `docs`, `bug`,
 `frontend`, `backend`, `infra`.
@@ -119,7 +136,7 @@ Hela story-backloggen ligger i [`backlog.csv`](backlog.csv) – **16 rader**,
 sprint 1–4.
 
 ```
-Id,Titel,Epic,Prioritet,MoSCoW,Storlek,Sprint
+Id,Titel,Epic,Prioritet,MoSCoW,Storlek,Sprint,UseCase
 ```
 
 CSV-rubrikerna är svenska och fältnamnen på boardet engelska:
@@ -130,6 +147,7 @@ CSV-rubrikerna är svenska och fältnamnen på boardet engelska:
 | `MoSCoW` | `Priority` | – |
 | `Storlek` | `Size` | 2 → `XS`, 3 → `S`, 5 → `M` |
 | `Epic`, `Sprint` | heter likadant | – |
+| `UseCase` | inget fält – blir **länkarna** i issuetexten | `;`-separerad lista, t.ex. `UC-2;UC-5` |
 
 ---
 

@@ -36,7 +36,7 @@ public sealed class AdvisoryQueries(
         => (await GetAsync(advisoryId, ct)).Events;
 
     /// <summary>
-    /// UC-2, US-05. Hög först, därefter närmast svarsdeadline (AK-05.2).
+    /// UC-2, US-05. Hög först, därefter närmast förfallodatum (AK-05.2).
     /// Utkast och återsända råd ligger inte i inkorgen (AK-02.8, AK-06.4).
     /// </summary>
     public async Task<IReadOnlyList<Advisory>> DealerInboxAsync(CancellationToken ct = default)

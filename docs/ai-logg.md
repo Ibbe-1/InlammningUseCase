@@ -575,3 +575,53 @@ Skillnaden mellan en vy som heter Roadmap och en som är en roadmap, eller
 mellan ett fält som heter `Ready` och ett statusalternativ som gör det, syns
 inte om man tittar på sin egen skärm och vet vad man menade. Att låta någon
 annan läsa skärmdumpen var vad som fångade det – fyra gånger i rad.
+
+---
+
+## 2026-12-09 · Sex rättelser efter granskningen "Godkänd med justeringar"
+
+**Återkopplingen:** godkänd med justeringar, med sex namngivna fel att rätta
+under veckan. Fyra av dem var gamla ord och länkar som levt vidare efter
+omskrivningar, en var ett radfilter jag ritat snävare än kunden, och en var
+arbetssättet för Del B.
+
+**Vad jag bad AI:n om:** läsa de sex punkterna mot repot, rätta dem, och säga
+till där en punkt följde med sig något mer än det som stod i den.
+
+| Punkt | Vad som var fel | Vad som gjordes |
+|---|---|---|
+| 1 | `svarsdeadline` levde kvar i 03, 04, en wireframe, prototypen och tre kodkommentarer, trots att [02](02-kundfragor.md) påstod att termen var bytt i "alla dokument". `Försenat` var aldrig definierat. MB-4 krävde `Fel bekräftat` | Termen bytt överallt till **förfallodatum**. Definitionen skriven på ett ställe i 03 och 04: *förfallodatumet har passerat utan att ett utfall är registrerat*. MB-4 säger nu **komplett utfall med något av de tre värdena** |
+| 2 | Klickflödet i 05 lät Rikard "se mätserien", vilket går emot svar 8. 20-teckenregeln stod på *rekommenderad åtgärd* | Båda rättade. Prototypkoden var redan rätt – det var **texten som beskrev den** som var fel, vilket är värre, för den är det en granskare läser |
+| 3 | Alla 30 issues länkade till `docs/04-krav-och-user-stories.md`, borta sedan omnumreringen. Flera pekade på ett use case när storyn realiserar två. #32 var en dubblett av #18 | 30 issues rättade med ankarlänk till rätt avsnitt i 03 och 04, kolumnen `UseCase` tillagd i `backlog.csv`, #32 stängd som dubblett |
+| 4 | Radfiltret gav teknikern **bara** sina tilldelade råd | Nu egna tilldelade **plus den egna verkstadens öppna** råd, i 06, i `AdvisoryAccess` och i fyra nya tester |
+| 5 | Källorna i 01 stod som tre rader utan länkar | Sex källor med URL, läsdatum och **vad varje källa belägger** – plus vad de inte belägger |
+| 6 | Inget arbetssätt dokumenterat, ingen CI | `.github/workflows/ci.yml`, PR-mall, och arbetssättet skrivet i README, 06 och `board/README.md` |
+
+**Punkt 4 var den enda som ändrade en designtanke.** Jag hade skrivit
+"teknikern ser inte verkstadens hela inkorg" som en medveten dataminimering,
+och det *lät* principfast. Men kunden sätter gränsen **per återförsäljare** i
+svar 8 – *"det räcker som gräns"* – och en tekniker som inte kan se vad som
+ligger och väntar på den egna verkstaden kan inte ta över ett jobb eller svara
+när kunden ringer. Min gräns var strängare än kundens utan att vara bättre.
+Rättelsen skiljer nu på tre saker som jag hade klumpat ihop: vad man får
+**läsa** (radfiltret), vad man får **i handen** (*Mina uppdrag*) och vad man
+får **rapportera på** (bara den tilldelade, MB-5).
+
+**Två följder jag tog själv, utöver punkterna:**
+
+- **`IsOverdue` räknar nu på utfallet, inte på statusen.** Definitionen skulle
+  skrivas som *"förfallodatumet har passerat utan utfall"*, och koden sa
+  *"status är Nytt, Mottaget eller Inbokat"*. Det var nästan samma sak, men
+  inte riktigt: ett `Återsänt` råd saknar utfall och räknades inte som
+  försenat. Nu säger dokument och kod exakt samma sak, och fyra nya
+  enhetstester visar det – inklusive att ett `Inget fel hittat` också tar ett
+  råd ur försenat.
+- **Länkkontrollen i CI.** Punkt 3 var ett fel ingen ser förrän någon klickar.
+  Att rätta 30 issues för hand utan att hindra att det händer igen är att
+  göra samma arbete igen nästa gång dokumenten rör sig.
+
+**Vad som är mitt eget i den här rundan:** besluten ovan, och formuleringen av
+varje rättelse. **Vad AI:n gjorde:** hittade alla förekomster, skrev om texten
+och koden, och körde testerna. **Vad jag kontrollerade själv:** att de sex
+punkterna är åtgärdade var för sig, att källorna i 01 faktiskt säger det jag
+påstår att de säger, och att 75 tester är gröna.
