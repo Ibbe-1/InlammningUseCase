@@ -1,0 +1,5 @@
+# Byggt och hämtat – inget av det här hör hemma i repot.
+node_modules/
+dist/
+*.local
+.vite/

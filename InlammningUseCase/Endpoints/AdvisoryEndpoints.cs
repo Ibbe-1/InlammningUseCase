@@ -47,18 +47,18 @@ public static class AdvisoryEndpoints
             .RequireAuthorization(policy => policy.RequireRole("Analytiker"));
 
         // Analytikerns egna råd, inklusive de återsända som väntar på omroutning (AK-16.1).
-        group.MapGet("/mine", async (AdvisoryQueries queries, IClock clock, CancellationToken ct) =>
+        group.MapGet("/mine", async (AdvisoryQueries queries, IEngineRepository engines, IClock clock, CancellationToken ct) =>
             {
                 var rows = await queries.MyAdvisoriesAsync(ct);
-                return Results.Ok(rows.Select(a => a.ToResponse(clock.Now)));
+                return Results.Ok(await rows.ToResponsesAsync(engines, clock.Now, ct));
             })
             .RequireAuthorization(policy => policy.RequireRole("Analytiker"));
 
         // UC-2, US-05. Radfiltret ligger i AdvisoryQueries, inte i vyn.
-        group.MapGet("/inbox", async (AdvisoryQueries queries, IClock clock, CancellationToken ct) =>
+        group.MapGet("/inbox", async (AdvisoryQueries queries, IEngineRepository engines, IClock clock, CancellationToken ct) =>
             {
                 var rows = await queries.DealerInboxAsync(ct);
-                return Results.Ok(rows.Select(a => a.ToResponse(clock.Now)));
+                return Results.Ok(await rows.ToResponsesAsync(engines, clock.Now, ct));
             })
             .RequireAuthorization(policy => policy.RequireRole("Verkstadschef"));
 

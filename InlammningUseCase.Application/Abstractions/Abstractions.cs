@@ -53,6 +53,15 @@ public interface IAdvisoryRepository
 public interface IEngineRepository
 {
     Task<Engine?> GetAsync(string serialNumber, CancellationToken ct = default);
+
+    /// <summary>
+    /// Motorerna bakom en lista råd, i ett anrop. Listvyerna visar motortyp,
+    /// segment och slutkund (svar 4, punkt 4) och ska inte hämta dem en rad i
+    /// taget – med 1 203 motorer i seeddatan blir det synligt direkt.
+    /// </summary>
+    Task<IReadOnlyDictionary<string, Engine>> ForSerialsAsync(
+        IEnumerable<string> serialNumbers,
+        CancellationToken ct = default);
 }
 
 public interface IDealerRepository
@@ -72,6 +81,17 @@ public interface ITechnicianRepository
 public interface IUserRepository
 {
     Task<AppUser?> ByEmailAsync(string email, CancellationToken ct = default);
+}
+
+/// <summary>
+/// Taket för inloggningsförsök. Raden skapas för den inskickade adressen även
+/// när inget konto finns – annars svarar själva låsningen på frågan vilka
+/// konton som existerar (se <see cref="LoginAttempt"/>).
+/// </summary>
+public interface ILoginAttemptRepository
+{
+    Task<LoginAttempt?> ByEmailAsync(string email, CancellationToken ct = default);
+    Task AddAsync(LoginAttempt attempt, CancellationToken ct = default);
 }
 
 public interface IUnitOfWork

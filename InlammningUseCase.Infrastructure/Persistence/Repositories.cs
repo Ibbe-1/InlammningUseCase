@@ -48,6 +48,20 @@ public sealed class EngineRepository(AppDbContext db) : IEngineRepository
 {
     public async Task<Engine?> GetAsync(string serialNumber, CancellationToken ct = default)
         => await db.Engines.FirstOrDefaultAsync(e => e.SerialNumber == serialNumber, ct);
+
+    public async Task<IReadOnlyDictionary<string, Engine>> ForSerialsAsync(
+        IEnumerable<string> serialNumbers,
+        CancellationToken ct = default)
+    {
+        var unika = serialNumbers.Distinct().ToArray();
+
+        if (unika.Length == 0)
+            return new Dictionary<string, Engine>();
+
+        return await db.Engines
+            .Where(e => unika.Contains(e.SerialNumber))
+            .ToDictionaryAsync(e => e.SerialNumber, ct);
+    }
 }
 
 public sealed class DealerRepository(AppDbContext db) : IDealerRepository
@@ -75,6 +89,15 @@ public sealed class UserRepository(AppDbContext db) : IUserRepository
 {
     public async Task<AppUser?> ByEmailAsync(string email, CancellationToken ct = default)
         => await db.Users.FirstOrDefaultAsync(u => u.Email == email, ct);
+}
+
+public sealed class LoginAttemptRepository(AppDbContext db) : ILoginAttemptRepository
+{
+    public async Task<LoginAttempt?> ByEmailAsync(string email, CancellationToken ct = default)
+        => await db.LoginAttempts.FirstOrDefaultAsync(a => a.Email == email, ct);
+
+    public async Task AddAsync(LoginAttempt attempt, CancellationToken ct = default)
+        => await db.LoginAttempts.AddAsync(attempt, ct);
 }
 
 public sealed class UnitOfWork(AppDbContext db) : IUnitOfWork

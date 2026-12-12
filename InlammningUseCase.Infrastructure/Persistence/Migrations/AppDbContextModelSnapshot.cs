@@ -267,6 +267,26 @@ namespace InlammningUseCase.Infrastructure.Persistence.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("InlammningUseCase.Domain.Users.LoginAttempt", b =>
+                {
+                    b.Property<string>("Email")
+                        .HasMaxLength(320)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset?>("LåstTill")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Missar")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTimeOffset?>("SenasteMissen")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Email");
+
+                    b.ToTable("LoginAttempts");
+                });
+
             modelBuilder.Entity("InlammningUseCase.Domain.Advisories.Advisory", b =>
                 {
                     b.HasOne("InlammningUseCase.Domain.Dealers.Dealer", null)

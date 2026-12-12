@@ -1,0 +1,38 @@
+# Hela lösningen i en container, lokalt, på samma sätt som i drift.
+#
+#   docker compose up --build        bygger och startar, http://localhost:8080
+#   docker compose down              stoppar
+#   docker compose down -v           stoppar och kastar databasen
+#
+# Poängen med filen är att kunna köra *det som driftsätts*, inte en variant av
+# det. Går det här igenom fungerar Render, och går det inte går inte Render
+# heller – det är billigare att få veta här.
+
+services:
+  serviceraad:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: serviceraad:lokal
+    ports:
+      - '8080:8080'
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Nyckeln är påhittad och gäller bara den här lokala containern. I drift
+      # kommer den ur plattformens hemligheter, aldrig ur en fil i repot.
+      Jwt__Key: 'lokal-compose-nyckel-som-inte-ar-hemlig-minst-32-tecken'
+      ConnectionStrings__Default: 'Data Source=/data/serviceraad.db'
+    volumes:
+      # Utan volymen seedas databasen om vid varje omstart. Med den beter sig
+      # lokal körning som en driftsättning med disk.
+      - serviceraad-data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'curl --fail --silent http://localhost:8080/api/health || exit 1']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  serviceraad-data:

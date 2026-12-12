@@ -1,7 +1,7 @@
 # Serviceråd – Volvo Penta-caset
 
-**Inlämningsuppgift 1, Del A: Förstå kunden och bygg lösningen**
-Ibrahim (ensamt arbete) · komplettering 8 december 2026
+**Inlämningsuppgift 1, Del A och Del B**
+Ibrahim (ensamt arbete) · Del B 13 december 2026
 
 > ℹ️ Fiktivt case inspirerat av ett riktigt företag och byggt på offentlig
 > information. Volvo Penta har inte beställt något, och personen som mejlar i
@@ -13,8 +13,10 @@ Ibrahim (ensamt arbete) · komplettering 8 december 2026
 
 | | |
 |---|---|
-| 🖱️ **Klickbar prototyp** | https://claude.ai/artifact/NAiGrhoijZrSuVuXxtVNfP |
+| 🚀 **Driftsatt app** | *(fylls i när Render-tjänsten är uppsatt)* |
+| 🎬 **Demovideo** | *(fylls i)* |
 | 📋 **GitHub Project** | https://github.com/users/Ibbe-1/projects/3 |
+| 🖱️ **Klickbar prototyp** (Del A) | https://claude.ai/artifact/NAiGrhoijZrSuVuXxtVNfP |
 | 🤖 **AI-logg** | [docs/ai-logg.md](docs/ai-logg.md) |
 
 ## Caset i korthet
@@ -57,6 +59,10 @@ påminnelser i gränssnittet:
 | 05 | [Design](docs/05-design/) | Skiss över navigationen, wireframes för sju vyer, prototyplänken |
 | 06 | [Teknisk plan](docs/06-teknisk-plan.md) | .NET 10 Web API + React, lager, domänmodell, statusmaskin, de två måtten, API-endpoints, **behörighetsmatris, radfilter och fältmatris**, teststrategi, leveransplan |
 | 07 | [Avgränsningar, risker och nästa steg](docs/07-avgransningar-risker-och-nasta-steg.md) | Vad som ligger utanför, risker, nästa steg |
+| 🔒 | [Säkerhetsgenomgång](docs/sakerhet/README.md) | 50 curl-kontroller mot den driftsatta appen, tre fynd och vad som lagades |
+| 📈 | [De två måtten, uppmätta](docs/matvarden/README.md) | Kundens nyckeltal mätta på riktigt, före och efter att ett råd gick hela vägen |
+| 💭 | [Reflektion](docs/reflektion/README.md) | Designbesluten, vad kundsvaren ändrade, avvägningarna och nästa version |
+| 🎬 | [Manus för demovideon](docs/demovideo.md) | Fem minuter: huvudflödet för varje roll och två missbruksberättelser som nekas |
 
 Spårbarheten går i en kedja: **kundens ord → problem (02) → use case (03) →
 user story och AK (04) → vy (05) → behörighet och endpoint (06)**. Varje
@@ -68,16 +74,25 @@ dokument länkar till nästa led.
 docs/                            01–07 plus AI-loggen
 docs/05-design/                  skiss och wireframes (SVG)
 docs/board/                      skärmdumpar av projektets fyra vyer
-.github/                         ci.yml (bygg, test, länkkontroll), PR-mall
+docs/sakerhet/                   curl-genomgången av den driftsatta appen
+docs/matvarden/                  de två måtten, uppmätta
+docs/reflektion/                 designbesluten och nästa version
+.github/                         ci.yml (bygg, test, länkkontroll, CD), PR-mall
 board/                           kolumner, fält, etiketter, backlog.csv, skript
 prototype/index.html             den klickbara prototypen, fristående HTML
+
+frontend/                        React-klienten (Vite, TypeScript)
+
+Dockerfile                       bygger klient + API till en avbildning
+docker-compose.yml               kör samma avbildning lokalt
+render.yaml                      driftsättningen som kod
 
 InlammningUseCase/               Web API:t – endpoints, auth, DTO:er
 InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
 InlammningUseCase.Application/   use cases, radfilter, nyckeltal
 InlammningUseCase.Infrastructure/ EF Core, seeddata, lösenord, JWT
-InlammningUseCase.Domain.Tests/  enhetstester (54)
-InlammningUseCase.Api.Tests/     integrationstester (24)
+InlammningUseCase.Domain.Tests/  enhetstester (62)
+InlammningUseCase.Api.Tests/     integrationstester (55)
 ```
 
 Beroendena pekar inåt: `Domain` känner inte till databasen och inte till HTTP.
@@ -110,7 +125,7 @@ till vilket krav, och boardet kan inte flytta ett kort i taget.
 | 2 | `git switch -c story/US-08-registrera-utfall` – branchnamnet börjar med story-ID:t, så att branch, kort, issue och PR har samma namn |
 | 3 | Commit-meddelandena refererar acceptanskriteriet: `US-08: utfallet kräver tre uppgifter (AK-08.4)` |
 | 4 | `gh pr create` – titeln är `US-08 – Registrera utfall`, och brödtexten `Stänger #8`, så att issuet stängs av mergen |
-| 5 | **CI måste vara grön** innan merge: bygg, 78 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
+| 5 | **CI måste vara grön** innan merge: bygg, 117 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
 | 6 | Squash-merge till `main`. Automatiseringen på boardet flyttar kortet till `Done`, och branchen raderas |
 
 Varje PR går igenom [Definition of Done](docs/04-user-stories.md#definition-of-done)
@@ -127,19 +142,34 @@ pekar på filer som finns.
 
 | Jobb | Kör | När |
 |---|---|---|
-| **Bygg och testa** | `dotnet restore / build / test` på hela `InlammningUseCase.slnx`, SQLite i minnet så att inget databassteg behövs | push till `main` och varje PR |
+| **Bygg och testa** | `dotnet restore / build / test` på hela `InlammningUseCase.slnx`, SQLite i minnet så att inget databassteg behövs. Faller också på **sårbara beroenden**, transitiva inräknade | push till `main` och varje PR |
+| **Bygg klienten** | `npm ci` och `npm run build` i `frontend/` – `tsc -b` före Vite, så typfel faller i CI och inte i drift. Plus `npm audit` på hög nivå | push till `main` och varje PR |
 | **Länkar i dokumentationen** | [`.github/check-doc-links.pl`](.github/check-doc-links.pl) – varje länk till en fil i repot, från både dokument och kodkommentarer, måste peka på en fil som finns | push till `main` och varje PR |
+| **Driftsätt till Render** | Utlöser driftsättningen och väntar tills `/api/health` svarar `200` | bara push till `main`, och bara om de tre jobben ovan är gröna |
 
-Det andra jobbet finns av en konkret anledning: när dokumenten numrerades om
+Länkjobbet finns av en konkret anledning: när dokumenten numrerades om
 till 01–07 pekade länkarna i issues, skript och kodkommentarer kvar på de gamla
 filnamnen, och ingen såg det förrän någon klickade. Nu faller bygget i stället.
 
 ### Kör och testa
 
 ```bash
-dotnet run --project InlammningUseCase    # API:t, skapar och seedar databasen
-dotnet test                               # 78 tester
+dotnet run --project InlammningUseCase    # API:t på http://localhost:5199
+dotnet test                               # 117 tester
 ```
+
+Klienten i ett eget skal, med API:t igång:
+
+```bash
+cd frontend
+npm install
+npm run dev                               # http://localhost:5173
+```
+
+Vite proxar `/api` till `http://localhost:5199`, så klienten anropar samma
+relativa adresser i utveckling som i drift. Logga in med ett av demokontona
+nedan – de ligger också som knappar i inloggningsvyn, så att alla fyra rollerna
+går att klicka igenom utan att leta i den här filen.
 
 Databasen är **SQLite**, så att `dotnet run` och `dotnet test` fungerar utan
 databasserver – provider-bytet till SQL Server eller PostgreSQL är en rad i
@@ -162,21 +192,166 @@ håller det ärligt: att migreringarna är tillämpade, att inga ligger och vän
 och att modellen inte glidit ifrån sin senaste migrering. Det sista är felet som
 annars upptäcks först i drift.
 
-Demokonton, alla med lösenordet `Demo!1234`:
+### Testkonton
 
-| Konto | Roll |
-|---|---|
-| `sam@volvopenta.example` | Analytiker |
-| `chef.goteborg@nordmarin.example` | Verkstadschef, Göteborg |
-| `tina@nordmarin.example` | Tekniker, Göteborg |
-| `tomas@nordmarin.example` | Tekniker, Göteborg – finns för att visa radfiltret: Tina ser verkstadens öppna råd men inte Tomas avslutade |
-| `region.norden@volvopenta.example` | Regionkontor, Norden |
+Alla konton har det **påhittade testlösenordet** `Demo!1234`. De finns bara i
+seeddatan, och inloggningsvyn har en knapp per roll som fyller i formuläret –
+man ska kunna klicka igenom alla rollerna utan att komma tillbaka hit.
+
+| Konto | Roll | Startvy |
+|---|---|---|
+| `sam@volvopenta.example` | Analytiker | Mina serviceråd |
+| `maja@volvopenta.example` | Analytiker | Mina serviceråd – finns för att visa att en analytiker inte ser kollegans råd |
+| `chef.goteborg@nordmarin.example` | Verkstadschef, Göteborg | Inkorg |
+| `chef.stockholm@hamnverkstaden.example` | Verkstadschef, Stockholm | Inkorg – den andra verkstaden i missbruksberättelserna |
+| `tina@nordmarin.example` | Tekniker, Göteborg | Mina uppdrag |
+| `tomas@nordmarin.example` | Tekniker, Göteborg | Mina uppdrag – finns för att visa radfiltret: Tina ser verkstadens öppna råd men inte Tomas avslutade |
+| `region.norden@volvopenta.example` | Regionkontor, Norden | Uppföljning |
+| `admin@volvopenta.example` | Admin | Mitt konto – förvaltningsroll, läser inga råd |
 
 ```bash
 curl -X POST http://localhost:5199/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"sam@volvopenta.example","password":"Demo!1234"}'
 ```
+
+### De två måtten, uppmätta
+
+Kundens två nyckeltal ur svar 10, mätta på en körande installation med
+[`docs/matvarden/mat.sh`](docs/matvarden/mat.sh). Talen räknas av API:t;
+skriptet loggar bara in och läser `/api/analytics/accuracy`.
+
+**Mått 1 – andel råd som får ett utfall.** Baslinje ca **33 %** (svar 1).
+
+| Urval | Publicerade | Med utfall | Andel |
+|---|---|---|---|
+| Regionkontor Norden | 7 | 3 | **43 %** |
+| Analytiker Sam | 5 | 1 | **20 %** |
+| Analytiker Maja | 3 | 2 | **67 %** |
+
+För att visa att talet räknas och inte är inskrivet togs ett inbokat råd hela
+vägen: Tina registrerade utfallet `Inget fel hittat` på `VP-DEMO-GBG`.
+
+| Urval | Före | Efter |
+|---|---|---|
+| Analytiker Sam | 20 % (1 av 5) | **40 %** (2 av 5) |
+| Regionkontor Norden | 43 % (3 av 7) | **57 %** (4 av 7) |
+
+Nämnaren står still, täljaren ökar, i båda urvalen samtidigt.
+
+**Mått 2 – träffsäkerhet per typ av råd**, regionkontor Norden efter mätningen:
+
+| Rådtyp | Fel bekräftat | Inget fel hittat | Kunde inte utföra | Träffsäkerhet |
+|---|---|---|---|---|
+| `Byte` | 1 | 0 | 0 | **100 %** |
+| `Kontroll` | 0 | 2 | 0 | **0 %** |
+| `Justering` | 0 | 0 | 1 | **–** |
+
+`Justering` visar `–` och inte 0 %: den enda raden är `Kunde inte utföra`, som
+ligger utanför nämnaren. Och **inget** av talen är statistiskt hållbart – med
+en till tre mätpunkter per grupp markerar vyn dem som osäkra (AK-11.5). Få
+mätpunkter ska se osäkra ut, inte precisa.
+
+Hela mätningen, med avgränsningarna och vad den **inte** svarar på, står i
+[docs/matvarden](docs/matvarden/README.md).
+
+### Säkerhetsgenomgång
+
+50 curl-kontroller mot den driftsatta appen,
+[`docs/sakerhet/granskning.sh`](docs/sakerhet/granskning.sh). Tre fynd, alla
+lagade – och inget av dem i behörighetsmodellen, som har integrationstester
+från början:
+
+1. **Inga säkerhetshuvuden alls.** Serviceråden har råd-ID i adressen, och utan
+   `Referrer-Policy` följde de med som `Referer` till varje extern länk.
+2. **`Server: Kestrel`** i varje svar – en upplysning vi inte behöver lämna.
+3. **HSTS satt i koden men borta ur svaret.** Render avslutar TLS och skickar
+   vidare över http, så `UseHsts()` hoppade tyst över sitt huvud. Skyddet fanns
+   i koden men inte i svaret. Det var curl som visade det, inte kodläsningen.
+
+Hela genomgången, inklusive vad som **höll** och ett falskt fynd i skriptet
+självt, står i [docs/sakerhet](docs/sakerhet/README.md).
+
+### Tak för inloggningsförsök
+
+Fem misslyckade försök på samma e-postadress låser den i **15 minuter**. Svaret
+är `429 Too Many Requests` med `Retry-After`, inte `401` – annars står
+användaren och skriver rätt lösenord om och om igen utan att förstå varför det
+inte går igenom.
+
+Tre detaljer som är lätta att göra fel, och som därför har egna tester:
+
+- **Räkningen sker på den inskickade adressen, inte på ett hittat konto.** Kunde
+  bara riktiga konton låsas skulle låsningen i sig svara på frågan vilka konton
+  som finns, och då hade vi bytt ut ett problem mot ett annat.
+- **Rätt lösenord släpper inte igenom ett låst konto.** Annars vore taket bara
+  en fördröjning.
+- **Räknaren nollställs när låsningen slår till**, så att nästa låsning kräver
+  lika många nya försök. Utan det blir kontot i praktiken permanent låst efter
+  den första låsningen.
+
+En miss som är äldre än 15 minuter räknas inte med. Den som skriver fel i dag
+och fel igen om en timme är inte mitt i ett angrepp, och utan fönstret summeras
+felstavningar över en hel dag ihop till en låsning som ingen förstår.
+
+Reglerna ligger i
+[`LoginAttempt`](InlammningUseCase.Domain/Users/LoginAttempt.cs) och tar emot
+tiden som ett värde, inte som `DateTimeOffset.UtcNow`. Annars går en låsning på
+15 minuter inte att testa utan att vänta i 15 minuter.
+
+### Docker och docker compose
+
+```bash
+docker compose up --build     # bygger och startar, http://localhost:8080
+docker compose down -v        # stoppar och kastar databasen
+```
+
+[`Dockerfile`](Dockerfile) bygger i tre steg: Node bygger klienten, .NET-SDK:n
+publicerar API:t, och driftsavbildningen innehåller bara körtiden plus
+resultatet av de två. **En avbildning, inte två** – klienten ligger i
+`wwwroot` bakom samma Kestrel som API:t, och då finns inget glapp mellan
+adresserna: klienten anropar `/api/...` relativt sig själv i både utveckling
+och drift. Två containrar hade krävt CORS i drift, en bas-URL i klientbygget
+och en proxy framför.
+
+Containern kör **inte som root**, och appen **vägrar starta** utanför
+utvecklingsmiljön om `Jwt__Key` saknas. En app som startar med en gissad
+signeringsnyckel är värre än en som inte startar.
+
+Poängen med compose-filen är att kunna köra *det som driftsätts*, inte en
+variant av det. Går `docker compose up` igenom fungerar Render, och går det
+inte gör inte Render det heller – det är billigare att få veta lokalt.
+
+### Driftsättning (CD)
+
+Driftsatt på **Render** som Docker-tjänst, konfigurerad i
+[`render.yaml`](render.yaml). Driftsättningen sker **från GitHub Actions**,
+inte av Render själv: `autoDeploy` är avstängt, och jobbet *Driftsätt till
+Render* i [`ci.yml`](.github/workflows/ci.yml) körs bara efter att bygget,
+testerna och länkkontrollen är gröna.
+
+Det är hela skillnaden mellan *"det byggdes"* och *"det testades och byggdes"*.
+Med Renders egen auto-deploy skulle varje push till `main` driftsättas oavsett
+om testerna gick igenom, och då mäter en grön CI ingenting.
+
+Jobbet gör två saker, och det andra är det som gör det värt något:
+
+1. anropar Renders deploy-hook (`RENDER_DEPLOY_HOOK_URL`, en hemlighet i repots
+   inställningar – aldrig i en fil),
+2. **väntar tills `/api/health` svarar `200`**. Ett grönt arbetsflöde ska betyda
+   att appen svarar, inte att vi lyckades be den börja svara.
+
+| Hemlighet / variabel | Vad |
+|---|---|
+| `RENDER_DEPLOY_HOOK_URL` *(secret)* | Renders deploy-hook. Innehåller en nyckel i query-strängen, så den skrivs aldrig ut i loggen |
+| `DRIFTSATT_URL` *(variable)* | Appens publika adress, används av hälsokontrollen efter driftsättningen |
+| `Jwt__Key` *(i Render)* | Signeringsnyckeln, genererad av Render |
+
+**Känd begränsning:** Renders gratisnivå har ingen beständig disk, så
+SQLite-filen byggs om och seedas vid varje start. För en demo med påhittad data
+är det acceptabelt – det som skrivs under en demonstration finns kvar tills
+tjänsten startas om. Provider-bytet till PostgreSQL är en rad i
+`InfrastructureServices.cs` plus en migrering, inte en omskrivning.
 
 ### Sprint 1 – klart
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Serviceråd">
+  <rect width="32" height="32" rx="7" fill="#10355c"/>
+  <!-- Slingan som sluts: rådet går ut och utfallet kommer tillbaka. -->
+  <path d="M16 7a9 9 0 1 1-8.6 11.6" fill="none" stroke="#4bb8c6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M6 14.5 7.6 19.3 12.4 17.7" fill="none" stroke="#4bb8c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="16" r="2.6" fill="#ffffff"/>
+</svg>

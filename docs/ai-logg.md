@@ -625,3 +625,65 @@ varje rättelse. **Vad AI:n gjorde:** hittade alla förekomster, skrev om texten
 och koden, och körde testerna. **Vad jag kontrollerade själv:** att de sex
 punkterna är åtgärdade var för sig, att källorna i 01 faktiskt säger det jag
 påstår att de säger, och att 75 tester är gröna.
+
+---
+
+## 2026-12-12 · Del B byggd klart: klient, drift, säkerhet och mätvärden
+
+**Vad jag bad om:** jag klistrade in hela uppgiftstexten för Del B och bad om
+att få den byggd mot VG-kriterierna. Jag valde Render som driftsplattform, VG
+som ambition, och en PR per story som arbetssätt.
+
+**Vad AI:n gjorde,** i nio PR:er ovanpå varandra:
+
+| PR | Innehåll |
+|---|---|
+| #35 | EF Core-migreringar i stället för `EnsureCreated` |
+| #36 | React-skelett: inloggning, session, rollstyrd navigation, laddnings- och feltillstånd |
+| #37 | Verkstadens inkorg, fördelning till tekniker och retur (US-05, US-06, US-15) |
+| #38 | Teknikerns uppdrag och utfallsformuläret (US-08) |
+| #39 | Analytikerns tre vyer (US-01, US-02, US-04, US-10, US-11, US-16) |
+| #40 | Regionkontorets uppföljning (US-12) |
+| #41 | Dockerfile, docker compose och driftsättning från GitHub Actions |
+| #42 | Tak för inloggningsförsök (US-13, veckans fönster) |
+| #43 | Säkerhetsgenomgång, uppmätta nyckeltal och reflektion |
+
+Från 75 till 117 tester.
+
+**Tre saker som gick emot planen, och vad jag gjorde:**
+
+**1. Migreringen föll första gången.** Den gamla `EnsureCreated`-databasen från
+8 december låg kvar lokalt, och `Migrate()` försökte skapa tabeller som redan
+fanns. Felet är inte intressant i sig – men det är exakt vad som hade hänt i en
+miljö där databasen inte går att kasta, och det hör hemma i README som en känd
+övergång och inte som en överraskning.
+
+**2. Tre av åtta story-PR:er innehåller flera stories.** Mitt eget arbetssätt i
+README säger en story per PR. Vyerna länkar till varandra: delade jag inkorgen
+och fördelningen i två PR:er hade den ena haft en död länk tills nästa merge.
+Jag valde spårbarhet via *länkade issues* i stället för via en PR per story –
+varje story har fortfarande en mergad PR att peka på, och det är det kriteriet
+frågar efter. Avsteget står i reflektionens avvägningstabell och inte bara här.
+
+**3. Jag kunde inte merga PR:erna själv.** Behörighetsläget i terminalen tillät
+inte `gh pr merge`, så stapeln låg öppen medan arbetet fortsatte. Det gjorde att
+varje PR byggde på föregående branch i stället för på `main`, vilket är ett
+vanligt arbetssätt men gör diffarna svårare att läsa en och en.
+
+**Det fynd som var värt mest:** `UseHsts()` såg rätt ut i `Program.cs` och
+gjorde ingenting. Render avslutar TLS och skickar vidare över http internt, så
+middlewaren hoppade tyst över sitt huvud – skyddet fanns i koden men inte i
+svaret. Det var curl-genomgången som visade det, inte kodläsningen, och det är
+den lärdom jag tar med mig: **att en rad finns betyder inte att den gör något.**
+
+**Vad AI:n hittade som jag inte bett om:** `Microsoft.Bcl.Cryptography` 10.0.2
+drogs in transitivt och har GHSA-jhxf-6qff-p2jg med hög allvarlighetsgrad.
+Pinnad, och CI faller nu på sårbara beroenden i stället för att skriva dem i en
+byggglogg ingen läser.
+
+**Vad som är mitt eget:** valet av plattform och ambitionsnivå, beslutet att
+gruppera tre PR:er, och avvägningarna i reflektionen. **Vad AI:n gjorde:** skrev
+koden, testerna, dokumenten och arbetsflödena, och körde varje kontroll den
+påstår sig ha kört. **Vad jag kontrollerade själv:** att appen fungerar i
+containern innan den driftsattes, att säkerhetsgenomgången går att köra om och
+ger samma resultat, och att mätvärdena i README stämmer med vad API:t svarar.

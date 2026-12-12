@@ -1,3 +1,4 @@
+using InlammningUseCase.Application.Abstractions;
 using InlammningUseCase.Domain.Advisories;
 using InlammningUseCase.Domain.Engines;
 
@@ -103,6 +104,24 @@ public static class ContractMapping
             advisory.ReturnCount,
             advisory.Outcome?.ToResponse(),
             engine?.ToResponse());
+
+    /// <summary>
+    /// En lista råd med sina motorer, i ett databasanrop i stället för ett per
+    /// rad. Listvyerna behöver motortyp, segment och slutkund – det är punkt 4
+    /// i kundens fältlista, och det verkstaden faktiskt får se (svar 8).
+    /// </summary>
+    public static async Task<IReadOnlyList<AdvisoryResponse>> ToResponsesAsync(
+        this IReadOnlyList<Advisory> advisories,
+        IEngineRepository engines,
+        DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        var motorer = await engines.ForSerialsAsync(advisories.Select(a => a.EngineSerial), ct);
+
+        return advisories
+            .Select(a => a.ToResponse(now, motorer.GetValueOrDefault(a.EngineSerial)))
+            .ToList();
+    }
 
     public static OutcomeResponse ToResponse(this Outcome outcome)
         => new(outcome.Result.ToString(), outcome.WorkPerformed, outcome.TimeSpent.TotalHours,
