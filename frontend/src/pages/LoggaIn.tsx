@@ -34,13 +34,21 @@ export function LoggaIn() {
     try {
       await loggaIn(email, lösenord)
     } catch (e: unknown) {
-      // Felmeddelandet skiljer inte på okänt konto och fel lösenord – annars
-      // blir inloggningen en lista över vilka konton som finns (LoginUser.cs).
-      setFel(
-        e instanceof ApiFel && e.status === 401
-          ? 'Fel e-postadress eller lösenord.'
-          : 'Det gick inte att logga in just nu.',
-      )
+      // Taket för inloggningsförsök svarar 429, inte 401, och det ska synas:
+      // annars står användaren och skriver rätt lösenord om och om igen utan
+      // att förstå varför det inte går igenom.
+      if (e instanceof ApiFel && e.status === 429) {
+        setFel(e.message)
+      } else {
+        // I övrigt skiljer felmeddelandet inte på okänt konto och fel lösenord
+        // – annars blir inloggningen en lista över vilka konton som finns
+        // (LoginUser.cs).
+        setFel(
+          e instanceof ApiFel && e.status === 401
+            ? 'Fel e-postadress eller lösenord.'
+            : 'Det gick inte att logga in just nu.',
+        )
+      }
     } finally {
       setSparar(false)
     }

@@ -91,6 +91,15 @@ public sealed class UserRepository(AppDbContext db) : IUserRepository
         => await db.Users.FirstOrDefaultAsync(u => u.Email == email, ct);
 }
 
+public sealed class LoginAttemptRepository(AppDbContext db) : ILoginAttemptRepository
+{
+    public async Task<LoginAttempt?> ByEmailAsync(string email, CancellationToken ct = default)
+        => await db.LoginAttempts.FirstOrDefaultAsync(a => a.Email == email, ct);
+
+    public async Task AddAsync(LoginAttempt attempt, CancellationToken ct = default)
+        => await db.LoginAttempts.AddAsync(attempt, ct);
+}
+
 public sealed class UnitOfWork(AppDbContext db) : IUnitOfWork
 {
     public Task SaveChangesAsync(CancellationToken ct = default) => db.SaveChangesAsync(ct);

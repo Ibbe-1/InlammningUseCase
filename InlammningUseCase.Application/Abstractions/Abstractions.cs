@@ -83,6 +83,17 @@ public interface IUserRepository
     Task<AppUser?> ByEmailAsync(string email, CancellationToken ct = default);
 }
 
+/// <summary>
+/// Taket för inloggningsförsök. Raden skapas för den inskickade adressen även
+/// när inget konto finns – annars svarar själva låsningen på frågan vilka
+/// konton som existerar (se <see cref="LoginAttempt"/>).
+/// </summary>
+public interface ILoginAttemptRepository
+{
+    Task<LoginAttempt?> ByEmailAsync(string email, CancellationToken ct = default);
+    Task AddAsync(LoginAttempt attempt, CancellationToken ct = default);
+}
+
 public interface IUnitOfWork
 {
     Task SaveChangesAsync(CancellationToken ct = default);

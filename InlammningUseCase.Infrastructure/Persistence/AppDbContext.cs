@@ -17,6 +17,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Dealer> Dealers => Set<Dealer>();
     public DbSet<Technician> Technicians => Set<Technician>();
     public DbSet<AppUser> Users => Set<AppUser>();
+    public DbSet<LoginAttempt> LoginAttempts => Set<LoginAttempt>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -70,6 +71,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             b.Property(u => u.Email).IsRequired();
             b.Property(u => u.PasswordHash).IsRequired();
             b.Property(u => u.Role).HasConversion<string>().IsRequired();
+        });
+
+        // E-postadressen är nyckeln. Raden finns per inskickad adress, också
+        // för adresser utan konto – annars skulle bara riktiga konton kunna
+        // låsas, och låsningen i sig vore ett svar på vilka konton som finns.
+        model.Entity<LoginAttempt>(b =>
+        {
+            b.HasKey(a => a.Email);
+            b.Property(a => a.Email).HasMaxLength(320);
         });
 
         model.Entity<Advisory>(b =>

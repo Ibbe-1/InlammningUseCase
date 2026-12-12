@@ -84,8 +84,8 @@ InlammningUseCase/               Web API:t – endpoints, auth, DTO:er
 InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
 InlammningUseCase.Application/   use cases, radfilter, nyckeltal
 InlammningUseCase.Infrastructure/ EF Core, seeddata, lösenord, JWT
-InlammningUseCase.Domain.Tests/  enhetstester (54)
-InlammningUseCase.Api.Tests/     integrationstester (45)
+InlammningUseCase.Domain.Tests/  enhetstester (62)
+InlammningUseCase.Api.Tests/     integrationstester (50)
 ```
 
 Beroendena pekar inåt: `Domain` känner inte till databasen och inte till HTTP.
@@ -118,7 +118,7 @@ till vilket krav, och boardet kan inte flytta ett kort i taget.
 | 2 | `git switch -c story/US-08-registrera-utfall` – branchnamnet börjar med story-ID:t, så att branch, kort, issue och PR har samma namn |
 | 3 | Commit-meddelandena refererar acceptanskriteriet: `US-08: utfallet kräver tre uppgifter (AK-08.4)` |
 | 4 | `gh pr create` – titeln är `US-08 – Registrera utfall`, och brödtexten `Stänger #8`, så att issuet stängs av mergen |
-| 5 | **CI måste vara grön** innan merge: bygg, 99 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
+| 5 | **CI måste vara grön** innan merge: bygg, 112 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
 | 6 | Squash-merge till `main`. Automatiseringen på boardet flyttar kortet till `Done`, och branchen raderas |
 
 Varje PR går igenom [Definition of Done](docs/04-user-stories.md#definition-of-done)
@@ -138,6 +138,7 @@ pekar på filer som finns.
 | **Bygg och testa** | `dotnet restore / build / test` på hela `InlammningUseCase.slnx`, SQLite i minnet så att inget databassteg behövs. Faller också på **sårbara beroenden**, transitiva inräknade | push till `main` och varje PR |
 | **Bygg klienten** | `npm ci` och `npm run build` i `frontend/` – `tsc -b` före Vite, så typfel faller i CI och inte i drift. Plus `npm audit` på hög nivå | push till `main` och varje PR |
 | **Länkar i dokumentationen** | [`.github/check-doc-links.pl`](.github/check-doc-links.pl) – varje länk till en fil i repot, från både dokument och kodkommentarer, måste peka på en fil som finns | push till `main` och varje PR |
+| **Driftsätt till Render** | Utlöser driftsättningen och väntar tills `/api/health` svarar `200` | bara push till `main`, och bara om de tre jobben ovan är gröna |
 
 Länkjobbet finns av en konkret anledning: när dokumenten numrerades om
 till 01–07 pekade länkarna i issues, skript och kodkommentarer kvar på de gamla
@@ -147,7 +148,7 @@ filnamnen, och ingen såg det förrän någon klickade. Nu faller bygget i stäl
 
 ```bash
 dotnet run --project InlammningUseCase    # API:t på http://localhost:5199
-dotnet test                               # 99 tester
+dotnet test                               # 112 tester
 ```
 
 Klienten i ett eget skal, med API:t igång:
@@ -206,6 +207,33 @@ curl -X POST http://localhost:5199/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"sam@volvopenta.example","password":"Demo!1234"}'
 ```
+
+### Tak för inloggningsförsök
+
+Fem misslyckade försök på samma e-postadress låser den i **15 minuter**. Svaret
+är `429 Too Many Requests` med `Retry-After`, inte `401` – annars står
+användaren och skriver rätt lösenord om och om igen utan att förstå varför det
+inte går igenom.
+
+Tre detaljer som är lätta att göra fel, och som därför har egna tester:
+
+- **Räkningen sker på den inskickade adressen, inte på ett hittat konto.** Kunde
+  bara riktiga konton låsas skulle låsningen i sig svara på frågan vilka konton
+  som finns, och då hade vi bytt ut ett problem mot ett annat.
+- **Rätt lösenord släpper inte igenom ett låst konto.** Annars vore taket bara
+  en fördröjning.
+- **Räknaren nollställs när låsningen slår till**, så att nästa låsning kräver
+  lika många nya försök. Utan det blir kontot i praktiken permanent låst efter
+  den första låsningen.
+
+En miss som är äldre än 15 minuter räknas inte med. Den som skriver fel i dag
+och fel igen om en timme är inte mitt i ett angrepp, och utan fönstret summeras
+felstavningar över en hel dag ihop till en låsning som ingen förstår.
+
+Reglerna ligger i
+[`LoginAttempt`](InlammningUseCase.Domain/Users/LoginAttempt.cs) och tar emot
+tiden som ett värde, inte som `DateTimeOffset.UtcNow`. Annars går en låsning på
+15 minuter inte att testa utan att vänta i 15 minuter.
 
 ### Docker och docker compose
 
