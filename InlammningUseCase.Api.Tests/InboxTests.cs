@@ -36,9 +36,10 @@ public class InboxTests(ApiFactory factory) : IClassFixture<ApiFactory>
             _ => 1
         };
 
+        inbox.Should().NotBeNull();
         inbox!.Select(a => rang(a.Priority)).Should().BeInDescendingOrder();
 
-        foreach (var grupp in inbox.GroupBy(a => a.Priority))
+        foreach (var grupp in inbox!.GroupBy(a => a.Priority))
             grupp.Select(a => a.DueDate ?? DateTimeOffset.MaxValue).Should().BeInAscendingOrder();
     }
 

@@ -158,15 +158,20 @@ jobs:
             exit 0
           fi
 
-          for försök in $(seq 1 60); do
+          # Variabelnamnet är med flit utan å, ä och ö: bash tillåter dem inte i
+          # identifierare, och felet man får ("not a valid identifier") pekar på
+          # raden utan att säga varför. Samma fel fanns i docs/sakerhet och
+          # rättades där – och missades här, vilket är anledningen till att det
+          # står en kommentar och inte bara ett ASCII-namn.
+          for forsok in $(seq 1 60); do
             kod=$(curl --silent --max-time 10 --output /dev/null --write-out '%{http_code}' "$URL/api/health" || true)
 
             if [ "$kod" = "200" ]; then
-              echo "Appen svarar efter $försök försök"
+              echo "Appen svarar efter $forsok försök"
               exit 0
             fi
 
-            echo "Försök $försök: $kod"
+            echo "Försök $forsok: $kod"
             sleep 10
           done
 
