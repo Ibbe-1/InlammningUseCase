@@ -8,13 +8,32 @@ public static class AuthEndpoints
 {
     public static void MapAuthEndpoints(this IEndpointRouteBuilder app)
     {
-        // NFR-5: egen inloggning, token med roll-claims.
-        app.MapPost("/api/auth/login", async (LoginRequest request, LoginUser useCase, CancellationToken ct) =>
+        // NFR-5: egen inloggning, token med roll-claims. Taket för antalet
+        // försök ligger i LoginUser – 429 och inte 401, så att klienten kan
+        // säga "för många försök" i stället för att låta användaren skriva
+        // rätt lösenord om och om igen.
+        app.MapPost("/api/auth/login", async (LoginRequest request, LoginUser useCase, HttpContext context, CancellationToken ct) =>
         {
-            var result = await useCase.ExecuteAsync(request.Email, request.Password, ct);
+            var svar = await useCase.ExecuteAsync(request.Email, request.Password, ct);
 
-            if (result is null)
+            if (svar.Utfall == LoginUtfall.ForMangaForsok)
+            {
+                var sekunder = Math.Max(1, (int)Math.Ceiling(svar.ÅterstårAvLåsning.TotalSeconds));
+
+                // Retry-After är det maskinläsbara svaret på samma fråga som
+                // texten nedan ställer. En klient som gör om försöket ska
+                // kunna veta när, utan att läsa svenska.
+                context.Response.Headers.RetryAfter = sekunder.ToString();
+
+                return Results.Json(
+                    new { error = $"För många misslyckade inloggningsförsök. Försök igen om {Math.Ceiling(sekunder / 60.0)} minuter." },
+                    statusCode: StatusCodes.Status429TooManyRequests);
+            }
+
+            if (svar.Utfall == LoginUtfall.FelUppgifter || svar.Resultat is null)
                 return Results.Unauthorized();
+
+            var result = svar.Resultat;
 
             return Results.Ok(new LoginResponse(
                 result.Token,
