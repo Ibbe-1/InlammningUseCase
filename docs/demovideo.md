@@ -131,21 +131,21 @@ Visa en terminal. Två konton, samma roll, olika verkstäder.
 
 ```bash
 # Verkstadschefen i Göteborg hämtar ett råd-ID ur sin egen inkorg
-GBG=$(curl -s -X POST https://<adressen>/api/auth/login \
+GBG=$(curl -s -X POST https://inlammningusecase.onrender.com/api/auth/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"chef.goteborg@nordmarin.example","password":"Demo!1234"}' \
   | sed -E 's/.*"token":"([^"]+)".*/\1/')
 
-RAD=$(curl -s https://<adressen>/api/advisories/inbox \
+RAD=$(curl -s https://inlammningusecase.onrender.com/api/advisories/inbox \
   -H "Authorization: Bearer $GBG" | sed -E 's/^\[\{"id":"([^"]+)".*/\1/')
 
 # Samma råd, läst av verkstadschefen i Stockholm
-STO=$(curl -s -X POST https://<adressen>/api/auth/login \
+STO=$(curl -s -X POST https://inlammningusecase.onrender.com/api/auth/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"chef.stockholm@hamnverkstaden.example","password":"Demo!1234"}' \
   | sed -E 's/.*"token":"([^"]+)".*/\1/')
 
-curl -i https://<adressen>/api/advisories/$RAD -H "Authorization: Bearer $STO"
+curl -i https://inlammningusecase.onrender.com/api/advisories/$RAD -H "Authorization: Bearer $STO"
 ```
 
 > *"MB-2: en återförsäljare som läser en annan verkstads råd. Stockholmschefen
@@ -162,7 +162,7 @@ Om tiden räcker, lägg till en andra på samma skärm:
 
 ```bash
 # MB-1: verkstadschefen skapar ett eget serviceråd
-curl -i -X POST https://<adressen>/api/advisories \
+curl -i -X POST https://inlammningusecase.onrender.com/api/advisories \
   -H "Authorization: Bearer $GBG" -H 'Content-Type: application/json' \
   -d '{"engineSerial":"VP-DEMO-GBG","signalType":"Oljetryck",
        "advisoryType":"Kontroll","priority":"Hög",

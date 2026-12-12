@@ -5,7 +5,7 @@ Kundens två nyckeltal ur svar 10, mätta på en körande installation med
 `/api/analytics/accuracy`.
 
 ```bash
-bash docs/matvarden/mat.sh https://<den-driftsatta-adressen>
+bash docs/matvarden/mat.sh https://inlammningusecase.onrender.com
 bash docs/matvarden/mat.sh http://localhost:8080     # samma avbildning
 ```
 
@@ -32,8 +32,13 @@ råden mäter ingenting**, och det är precis nuläget.
 
 ## Mätningen
 
-Mätt 2026-12-12 mot den byggda avbildningen, på seeddatan. Seeddatan är
-konstruerad för att likna nuläget: få utfall, och inte bara positiva.
+Mätt **2026-12-12 kl. 20:08 UTC mot https://inlammningusecase.onrender.com** –
+den driftsatta appen, inte en lokal körning. Samma skript körs lokalt mot samma
+avbildning och ger samma tal, vilket är hela poängen med att driftsätta den
+avbildning som testas.
+
+Underlaget är seeddatan, som är konstruerad för att likna nuläget: få utfall,
+och inte bara positiva.
 
 ### Utgångsläge
 
@@ -50,17 +55,37 @@ skrivit in, inte som en man räknat fram.
 ### Efter att ett råd gick hela vägen
 
 För att visa att talet rör sig på riktigt, och inte är ett värde som räknats ut
-en gång, togs ett inbokat råd hela vägen: Tina registrerade utfallet
-`Inget fel hittat` på `VP-DEMO-GBG` (laddluftstryck), via
-`POST /api/advisories/{id}/outcome`.
+en gång, kördes **hela slingan mot drift** – inte mot en testdatabas:
+
+| Steg | Anrop | Som | Svar |
+|---|---|---|---|
+| 1 | `POST /api/advisories` | Sam | `200` |
+| 2 | `POST /api/advisories/{id}/publish` | Sam | `200` |
+| 3 | `POST /api/advisories/{id}/acknowledge` | Chefen i Göteborg | `200` |
+| 4 | `POST /api/advisories/{id}/assign` | Chefen i Göteborg | `200` |
+| 5 | `POST /api/advisories/{id}/outcome` | Tomas | `200` |
+
+Rådet gällde `VP-DEMO-GBG`, signaltyp *Oljetryck*, rådtyp `Kontroll`, prioritet
+`Medel`, och utfallet blev `Inget fel hittat` på 1,5 timmar.
 
 | Urval | Mått 1 före | Mått 1 efter |
 |---|---|---|
-| Analytiker Sam | 20 % (1 av 5) | **40 %** (2 av 5) |
-| Regionkontor Norden | 43 % (3 av 7) | **57 %** (4 av 7) |
+| Analytiker Sam | 20 % (1 av 5) | **33 %** (2 av 6) |
+| Regionkontor Norden | 43 % (3 av 7) | **50 %** (4 av 8) |
+| Nordmarin Service Göteborg | 25 % (1 av 4) | **40 %** (2 av 5) |
 
-Nämnaren står still och täljaren ökar, i båda urvalen samtidigt. Måttet räknas
-alltså ur databasen vid varje anrop, och inte ur ett cachat tal.
+Här ökade **både** täljare och nämnare, eftersom rådet var nytt – till skillnad
+från en mätning där ett redan publicerat råd får sitt utfall och nämnaren står
+still. Båda varianterna visar samma sak: talet räknas ur databasen vid varje
+anrop och inte ur ett cachat värde.
+
+Att Sam landade på exakt baslinjen 33 % är en tillfällighet. Det är värt att
+säga rakt ut, eftersom ett tal som råkar stämma med baslinjen är precis det tal
+en granskare bör misstänka är inskrivet.
+
+Teknikern **Tomas** valdes med flit i stället för Tina: Tinas inbokade uppdrag i
+seeddatan ska finnas kvar för demonstrationen, och en mätning som förbrukar det
+som ska visas är en mätning som ställer till det för nästa steg.
 
 ### Mått 2, per typ av råd
 

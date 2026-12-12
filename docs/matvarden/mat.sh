@@ -2,7 +2,7 @@
 #
 # Mater kundens tva nyckeltal (svar 10) pa en korande installation.
 #
-#   ./mat.sh https://<den-driftsatta-adressen>
+#   ./mat.sh https://inlammningusecase.onrender.com
 #   ./mat.sh http://localhost:8080
 #
 # Talen rakans av API:t, inte av det har skriptet. Skriptet loggar in, laser

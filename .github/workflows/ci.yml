@@ -118,7 +118,13 @@ jobs:
     name: Driftsätt till Render
     runs-on: ubuntu-latest
     needs: [build-och-test, klient, dokumentlankar]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Push till main driftsätter, och workflow_dispatch gör det möjligt att
+    # driftsätta om utan att hitta på en commit. Grenvillkoret står kvar i
+    # båda fallen – en manuell körning på en feature-branch ska inte gå till
+    # drift bara för att någon tryckte på knappen.
+    if: >
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
 
     concurrency:
       group: driftsattning

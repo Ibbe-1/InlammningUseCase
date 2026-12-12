@@ -2,7 +2,7 @@
 #
 # Säkerhetsgenomgång med curl (vecka 3-metoden).
 #
-#   ./granskning.sh https://serviceraad.onrender.com
+#   ./granskning.sh https://inlammningusecase.onrender.com
 #   ./granskning.sh http://localhost:8080          # samma avbildning, lokalt
 #
 # Skriptet gör inga ändringar och kräver ingen åtkomst utöver demokontona. Det
