@@ -13,7 +13,7 @@ Ibrahim (ensamt arbete) · Del B 13 december 2026
 
 | | |
 |---|---|
-| 🚀 **Driftsatt app** | *(fylls i när Render-tjänsten är uppsatt)* |
+| 🚀 **Driftsatt app** | https://inlammningusecase.onrender.com |
 | 🎬 **Demovideo** | *(fylls i)* |
 | 📋 **GitHub Project** | https://github.com/users/Ibbe-1/projects/3 |
 | 🖱️ **Klickbar prototyp** (Del A) | https://claude.ai/artifact/NAiGrhoijZrSuVuXxtVNfP |
@@ -221,6 +221,8 @@ Kundens två nyckeltal ur svar 10, mätta på en körande installation med
 [`docs/matvarden/mat.sh`](docs/matvarden/mat.sh). Talen räknas av API:t;
 skriptet loggar bara in och läser `/api/analytics/accuracy`.
 
+Mätt **2026-12-12 på den driftsatta appen**, inte lokalt.
+
 **Mått 1 – andel råd som får ett utfall.** Baslinje ca **33 %** (svar 1).
 
 | Urval | Publicerade | Med utfall | Andel |
@@ -229,15 +231,20 @@ skriptet loggar bara in och läser `/api/analytics/accuracy`.
 | Analytiker Sam | 5 | 1 | **20 %** |
 | Analytiker Maja | 3 | 2 | **67 %** |
 
-För att visa att talet räknas och inte är inskrivet togs ett inbokat råd hela
-vägen: Tina registrerade utfallet `Inget fel hittat` på `VP-DEMO-GBG`.
+För att visa att talet **räknas** och inte är inskrivet kördes hela slingan mot
+drift: Sam skapade och publicerade ett råd på `VP-DEMO-GBG`, verkstadschefen i
+Göteborg kvitterade och fördelade till Tomas, och Tomas registrerade utfallet
+`Inget fel hittat`. Fem anrop, fem gånger `200`.
 
 | Urval | Före | Efter |
 |---|---|---|
-| Analytiker Sam | 20 % (1 av 5) | **40 %** (2 av 5) |
-| Regionkontor Norden | 43 % (3 av 7) | **57 %** (4 av 7) |
+| Analytiker Sam | 20 % (1 av 5) | **33 %** (2 av 6) |
+| Regionkontor Norden | 43 % (3 av 7) | **50 %** (4 av 8) |
+| Nordmarin Göteborg | 25 % (1 av 4) | **40 %** (2 av 5) |
 
-Nämnaren står still, täljaren ökar, i båda urvalen samtidigt.
+Både täljare och nämnare ökade, eftersom rådet var nytt. Talet räknas alltså ur
+databasen vid varje anrop – att det landade på exakt baslinjen 33 % är en
+tillfällighet, inte ett inskrivet värde.
 
 **Mått 2 – träffsäkerhet per typ av råd**, regionkontor Norden efter mätningen:
 
@@ -258,9 +265,11 @@ Hela mätningen, med avgränsningarna och vad den **inte** svarar på, står i
 ### Säkerhetsgenomgång
 
 50 curl-kontroller mot den driftsatta appen,
-[`docs/sakerhet/granskning.sh`](docs/sakerhet/granskning.sh). Tre fynd, alla
-lagade – och inget av dem i behörighetsmodellen, som har integrationstester
-från början:
+[`docs/sakerhet/granskning.sh`](docs/sakerhet/granskning.sh). Körd mot
+https://inlammningusecase.onrender.com 2026-12-12: **OK 50, FEL 0**.
+
+Tre fynd, alla lagade – och inget av dem i behörighetsmodellen, som har
+integrationstester från början:
 
 1. **Inga säkerhetshuvuden alls.** Serviceråden har råd-ID i adressen, och utan
    `Referrer-Policy` följde de med som `Referer` till varje extern länk.
@@ -268,6 +277,9 @@ från början:
 3. **HSTS satt i koden men borta ur svaret.** Render avslutar TLS och skickar
    vidare över http, så `UseHsts()` hoppade tyst över sitt huvud. Skyddet fanns
    i koden men inte i svaret. Det var curl som visade det, inte kodläsningen.
+   Efter `UseForwardedHeaders()` svarar den driftsatta appen med
+   `strict-transport-security: max-age=2592000` – verifierat i drift, vilket är
+   enda stället det går att verifiera.
 
 Hela genomgången, inklusive vad som **höll** och ett falskt fynd i skriptet
 självt, står i [docs/sakerhet](docs/sakerhet/README.md).

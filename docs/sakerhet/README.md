@@ -6,7 +6,7 @@ driftsätts. Skriptet gör inga ändringar och kräver ingen åtkomst utöver
 demokontona.
 
 ```bash
-bash docs/sakerhet/granskning.sh https://<den-driftsatta-adressen>
+bash docs/sakerhet/granskning.sh https://inlammningusecase.onrender.com
 bash docs/sakerhet/granskning.sh http://localhost:8080     # samma avbildning
 ```
 
@@ -143,10 +143,30 @@ på.
 
 ## Resultat
 
+Körd mot **https://inlammningusecase.onrender.com** 2026-12-12:
+
 ```
 OK: 50    FEL: 0
 ```
 
-Körningen ovan är gjord mot den byggda avbildningen. Samma skript körs mot den
-driftsatta adressen, och utfallet ska vara identiskt – det är hela poängen med
-att driftsätta samma avbildning som testas.
+Identiskt med körningen mot den lokalt byggda avbildningen, vilket är hela
+poängen med att driftsätta den avbildning som testas.
+
+### Och det fynd som bara gick att verifiera i drift
+
+HSTS-fyndet (nummer 3 ovan) går per definition inte att bekräfta lokalt: felet
+uppstod för att Render avslutar TLS och skickar vidare över http, och den
+situationen finns inte i en container på den egna maskinen.
+
+Efter `UseForwardedHeaders()` svarar den driftsatta appen:
+
+```
+strict-transport-security: max-age=2592000
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; …
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+```
+
+`Server`-huvudet kommer nu från Renders edge (`cloudflare`) och inte från
+Kestrel – vårt eget huvud är borta, vilket var avsikten.
