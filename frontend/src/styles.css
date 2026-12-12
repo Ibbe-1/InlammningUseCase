@@ -1226,3 +1226,7 @@ span.chip {
 .anteckning li code {
   color: var(--text);
 }
+
+.tabell td.vanster {
+  text-align: left;
+}

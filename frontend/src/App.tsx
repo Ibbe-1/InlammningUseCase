@@ -12,6 +12,7 @@ import { MinaUppdrag } from './pages/MinaUppdrag'
 import { MinaServiceraad } from './pages/MinaServiceraad'
 import { NyttServiceraad } from './pages/NyttServiceraad'
 import { Traffsakerhet } from './pages/Traffsakerhet'
+import { Uppfoljning } from './pages/Uppfoljning'
 import type { Roll } from './api/typer'
 
 /** Oinloggad användare ska till inloggningen, inte till en tom vy. */
@@ -110,6 +111,15 @@ export default function App() {
             element={
               <KräverRoll roller={['Analytiker', 'Regionkontor']}>
                 <Traffsakerhet />
+              </KräverRoll>
+            }
+          />
+
+          <Route
+            path="/uppfoljning"
+            element={
+              <KräverRoll roller={['Regionkontor']}>
+                <Uppfoljning />
               </KräverRoll>
             }
           />
