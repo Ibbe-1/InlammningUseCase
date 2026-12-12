@@ -89,4 +89,15 @@ internal sealed record EventDto(string EventType, Guid ActorId, DateTimeOffset T
 
 internal sealed record TechnicianDto(Guid Id, string Name);
 
-internal sealed record MetricsDto(int PublishedCount, int WithOutcomeCount, double? OutcomeRate);
+internal sealed record MetricsDto(
+    int PublishedCount,
+    int WithOutcomeCount,
+    double? OutcomeRate,
+    List<AccuracyDto> Accuracy);
+
+internal sealed record AccuracyDto(
+    string Group,
+    int FaultConfirmed,
+    int NoFaultFound,
+    int CouldNotPerform,
+    double? Accuracy);

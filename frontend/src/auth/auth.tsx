@@ -92,7 +92,7 @@ export function useAuth() {
  * eftersom vyn finns – ingen roll pekas mot en adress som inte är byggd.
  */
 export const startsidaFörRoll: Record<Roll, string> = {
-  Analytiker: '/konto',
+  Analytiker: '/mina-raad',
   Verkstadschef: '/inkorg',
   Tekniker: '/mina-uppdrag',
   Regionkontor: '/konto',

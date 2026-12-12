@@ -9,6 +9,9 @@ import { IngenVy } from './pages/IngenVy'
 import { Inkorg } from './pages/Inkorg'
 import { BokaInOchFordela } from './pages/BokaInOchFordela'
 import { MinaUppdrag } from './pages/MinaUppdrag'
+import { MinaServiceraad } from './pages/MinaServiceraad'
+import { NyttServiceraad } from './pages/NyttServiceraad'
+import { Traffsakerhet } from './pages/Traffsakerhet'
 import type { Roll } from './api/typer'
 
 /** Oinloggad användare ska till inloggningen, inte till en tom vy. */
@@ -82,6 +85,31 @@ export default function App() {
             element={
               <KräverRoll roller={['Tekniker']}>
                 <MinaUppdrag />
+              </KräverRoll>
+            }
+          />
+
+          <Route
+            path="/mina-raad"
+            element={
+              <KräverRoll roller={['Analytiker']}>
+                <MinaServiceraad />
+              </KräverRoll>
+            }
+          />
+          <Route
+            path="/nytt-raad"
+            element={
+              <KräverRoll roller={['Analytiker']}>
+                <NyttServiceraad />
+              </KräverRoll>
+            }
+          />
+          <Route
+            path="/traffsakerhet"
+            element={
+              <KräverRoll roller={['Analytiker', 'Regionkontor']}>
+                <Traffsakerhet />
               </KräverRoll>
             }
           />

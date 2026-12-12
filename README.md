@@ -79,7 +79,7 @@ InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
 InlammningUseCase.Application/   use cases, radfilter, nyckeltal
 InlammningUseCase.Infrastructure/ EF Core, seeddata, lösenord, JWT
 InlammningUseCase.Domain.Tests/  enhetstester (54)
-InlammningUseCase.Api.Tests/     integrationstester (36)
+InlammningUseCase.Api.Tests/     integrationstester (43)
 ```
 
 Beroendena pekar inåt: `Domain` känner inte till databasen och inte till HTTP.
@@ -112,7 +112,7 @@ till vilket krav, och boardet kan inte flytta ett kort i taget.
 | 2 | `git switch -c story/US-08-registrera-utfall` – branchnamnet börjar med story-ID:t, så att branch, kort, issue och PR har samma namn |
 | 3 | Commit-meddelandena refererar acceptanskriteriet: `US-08: utfallet kräver tre uppgifter (AK-08.4)` |
 | 4 | `gh pr create` – titeln är `US-08 – Registrera utfall`, och brödtexten `Stänger #8`, så att issuet stängs av mergen |
-| 5 | **CI måste vara grön** innan merge: bygg, 90 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
+| 5 | **CI måste vara grön** innan merge: bygg, 97 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
 | 6 | Squash-merge till `main`. Automatiseringen på boardet flyttar kortet till `Done`, och branchen raderas |
 
 Varje PR går igenom [Definition of Done](docs/04-user-stories.md#definition-of-done)
@@ -141,7 +141,7 @@ filnamnen, och ingen såg det förrän någon klickade. Nu faller bygget i stäl
 
 ```bash
 dotnet run --project InlammningUseCase    # API:t på http://localhost:5199
-dotnet test                               # 90 tester
+dotnet test                               # 97 tester
 ```
 
 Klienten i ett eget skal, med API:t igång:
