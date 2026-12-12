@@ -62,6 +62,7 @@ påminnelser i gränssnittet:
 | 🔒 | [Säkerhetsgenomgång](docs/sakerhet/README.md) | 50 curl-kontroller mot den driftsatta appen, tre fynd och vad som lagades |
 | 📈 | [De två måtten, uppmätta](docs/matvarden/README.md) | Kundens nyckeltal mätta på riktigt, före och efter att ett råd gick hela vägen |
 | 💭 | [Reflektion](docs/reflektion/README.md) | Designbesluten, vad kundsvaren ändrade, avvägningarna och nästa version |
+| 🎬 | [Manus för demovideon](docs/demovideo.md) | Fem minuter: huvudflödet för varje roll och två missbruksberättelser som nekas |
 
 Spårbarheten går i en kedja: **kundens ord → problem (02) → use case (03) →
 user story och AK (04) → vy (05) → behörighet och endpoint (06)**. Varje
