@@ -49,11 +49,31 @@ function Start() {
   return <Navigate to={startsidaFörRoll[session.konto.role]} replace />
 }
 
+/**
+ * Inloggningsvyn, men bara för den som inte redan är inloggad.
+ *
+ * Utan det här steget blir en lyckad inloggning osynlig: sessionen sätts,
+ * men routern står kvar på /logga-in och renderar formuläret igen. Användaren
+ * ser ingen skillnad och måste redigera adressfältet för att komma in.
+ *
+ * Omdirigeringen ligger här och inte i formuläret, eftersom den gäller två fall
+ * och inte ett: dels precis efter inloggningen, dels när någon öppnar
+ * /logga-in med en session som redan finns i localStorage.
+ */
+function BaraOinloggad() {
+  const { session, laddar } = useAuth()
+
+  if (laddar) return <Laddar text="Kontrollerar sessionen…" />
+  if (session) return <Navigate to={startsidaFörRoll[session.konto.role]} replace />
+
+  return <LoggaIn />
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <Routes>
-        <Route path="/logga-in" element={<LoggaIn />} />
+        <Route path="/logga-in" element={<BaraOinloggad />} />
         <Route
           element={
             <KräverInloggning>
