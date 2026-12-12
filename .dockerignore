@@ -1,0 +1,20 @@
+# Allt som bygget ska bygga självt, eller inte behöver alls. Utan den här
+# raden kopieras frontend/node_modules och bin/obj in i byggkontexten, och
+# byggtiden går från sekunder till minuter.
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.vs/
+.git/
+.github/
+docs/
+board/
+prototype/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.user
+Dockerfile
+docker-compose.yml
+.dockerignore

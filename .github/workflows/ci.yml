@@ -109,3 +109,60 @@ jobs:
       - name: Granska klientens beroenden
         working-directory: frontend
         run: npm audit --audit-level=high
+
+  # Driftsättning (CD). Render kan bygga själv vid varje push, men då har
+  # testerna inte kört först – auto-deploy är avstängt i Render och
+  # driftsättningen sker härifrån, efter att alla tre jobben är gröna.
+  # Det är hela skillnaden mellan "det byggdes" och "det testades och byggdes".
+  driftsatt:
+    name: Driftsätt till Render
+    runs-on: ubuntu-latest
+    needs: [build-och-test, klient, dokumentlankar]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    concurrency:
+      group: driftsattning
+      cancel-in-progress: false
+
+    steps:
+      - name: Utlös driftsättning
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        shell: bash
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Hemligheten RENDER_DEPLOY_HOOK_URL saknas"
+            exit 1
+          fi
+          # Hooken innehåller en nyckel i query-strängen, så utdatan skrivs
+          # aldrig ut – bara statuskoden.
+          kod=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$HOOK")
+          echo "Render svarade $kod"
+          [ "$kod" = "200" ] || [ "$kod" = "201" ]
+
+      # Ett grönt arbetsflöde ska betyda att appen svarar, inte att vi lyckades
+      # skicka en begäran om att den ska börja svara.
+      - name: Vänta tills appen svarar
+        env:
+          URL: ${{ vars.DRIFTSATT_URL }}
+        shell: bash
+        run: |
+          if [ -z "$URL" ]; then
+            echo "::notice::Variabeln DRIFTSATT_URL saknas, hoppar över kontrollen"
+            exit 0
+          fi
+
+          for försök in $(seq 1 60); do
+            kod=$(curl --silent --max-time 10 --output /dev/null --write-out '%{http_code}' "$URL/api/health" || true)
+
+            if [ "$kod" = "200" ]; then
+              echo "Appen svarar efter $försök försök"
+              exit 0
+            fi
+
+            echo "Försök $försök: $kod"
+            sleep 10
+          done
+
+          echo "::error::Appen svarade inte inom tio minuter"
+          exit 1

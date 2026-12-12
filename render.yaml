@@ -1,0 +1,37 @@
+# Driftsättningen som kod, i stället för som klick i ett webbgränssnitt.
+# Render läser filen som en blueprint, och den som vill sätta upp en egen kopia
+# av tjänsten behöver inte gissa vilka inställningar som gäller.
+#
+# autoDeploy är avstängt med flit: driftsättningen utlöses av GitHub Actions
+# efter att bygget, testerna och länkkontrollen är gröna (.github/workflows/ci.yml,
+# jobbet "Driftsätt till Render"). Med autoDeploy på skulle varje push till main
+# driftsättas oavsett om testerna gick igenom, och då mäter en grön CI ingenting.
+
+services:
+  - type: web
+    name: serviceraad
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    autoDeploy: false
+
+    # Hälsokontrollen rör inte databasen: den svarar på om processen lever, och
+    # ska inte få en driftsättning att rullas tillbaka för att en fråga är långsam.
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+
+      # Signeringsnyckeln genereras av Render och står aldrig i repot. Appen
+      # vägrar starta utanför utvecklingsmiljön om den saknas (Program.cs) –
+      # en app som startar med en gissad nyckel är värre än en som inte startar.
+      - key: Jwt__Key
+        generateValue: true
+
+      # Free-planen har ingen beständig disk. Databasen byggs om och seedas vid
+      # varje start, vilket är acceptabelt för en demo med påhittad data men
+      # står utskrivet i README så att ingen tror något annat.
+      - key: ConnectionStrings__Default
+        value: Data Source=/data/serviceraad.db
