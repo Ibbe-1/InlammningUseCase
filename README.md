@@ -72,6 +72,8 @@ docs/board/                      skärmdumpar av projektets fyra vyer
 board/                           kolumner, fält, etiketter, backlog.csv, skript
 prototype/index.html             den klickbara prototypen, fristående HTML
 
+frontend/                        React-klienten (Vite, TypeScript)
+
 InlammningUseCase/               Web API:t – endpoints, auth, DTO:er
 InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
 InlammningUseCase.Application/   use cases, radfilter, nyckeltal
@@ -127,19 +129,33 @@ pekar på filer som finns.
 
 | Jobb | Kör | När |
 |---|---|---|
-| **Bygg och testa** | `dotnet restore / build / test` på hela `InlammningUseCase.slnx`, SQLite i minnet så att inget databassteg behövs | push till `main` och varje PR |
+| **Bygg och testa** | `dotnet restore / build / test` på hela `InlammningUseCase.slnx`, SQLite i minnet så att inget databassteg behövs. Faller också på **sårbara beroenden**, transitiva inräknade | push till `main` och varje PR |
+| **Bygg klienten** | `npm ci` och `npm run build` i `frontend/` – `tsc -b` före Vite, så typfel faller i CI och inte i drift. Plus `npm audit` på hög nivå | push till `main` och varje PR |
 | **Länkar i dokumentationen** | [`.github/check-doc-links.pl`](.github/check-doc-links.pl) – varje länk till en fil i repot, från både dokument och kodkommentarer, måste peka på en fil som finns | push till `main` och varje PR |
 
-Det andra jobbet finns av en konkret anledning: när dokumenten numrerades om
+Länkjobbet finns av en konkret anledning: när dokumenten numrerades om
 till 01–07 pekade länkarna i issues, skript och kodkommentarer kvar på de gamla
 filnamnen, och ingen såg det förrän någon klickade. Nu faller bygget i stället.
 
 ### Kör och testa
 
 ```bash
-dotnet run --project InlammningUseCase    # API:t, skapar och seedar databasen
+dotnet run --project InlammningUseCase    # API:t på http://localhost:5199
 dotnet test                               # 78 tester
 ```
+
+Klienten i ett eget skal, med API:t igång:
+
+```bash
+cd frontend
+npm install
+npm run dev                               # http://localhost:5173
+```
+
+Vite proxar `/api` till `http://localhost:5199`, så klienten anropar samma
+relativa adresser i utveckling som i drift. Logga in med ett av demokontona
+nedan – de ligger också som knappar i inloggningsvyn, så att alla fyra rollerna
+går att klicka igenom utan att leta i den här filen.
 
 Databasen är **SQLite**, så att `dotnet run` och `dotnet test` fungerar utan
 databasserver – provider-bytet till SQL Server eller PostgreSQL är en rad i
