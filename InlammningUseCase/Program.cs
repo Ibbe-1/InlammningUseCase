@@ -14,6 +14,15 @@ using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Render och de flesta containervärdar talar om vilken port de vill nå appen
+// på genom PORT. Utan den här raden lyssnar Kestrel på sin standardport,
+// värden får inget svar på hälsokontrollen och driftsättningen rullas tillbaka
+// utan att något i loggen ser trasigt ut.
+var port = Environment.GetEnvironmentVariable("PORT");
+
+if (!string.IsNullOrWhiteSpace(port))
+    builder.WebHost.UseUrls($"http://*:{port}");
+
 var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
 
 if (string.IsNullOrWhiteSpace(jwtOptions.Key))
@@ -58,11 +67,14 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
-// React-klienten är ett eget projekt och pratar REST (07, Teknikval).
-builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
-    .WithOrigins("http://localhost:5173", "https://localhost:5173")
-    .AllowAnyHeader()
-    .AllowAnyMethod()));
+// CORS behövs bara i utveckling, där Vite står på 5173 och API:t på 5199. I
+// drift ligger klienten i wwwroot bakom samma Kestrel, alltså samma origin –
+// och då ska det inte finnas någon tillåten främmande origin alls.
+if (builder.Environment.IsDevelopment())
+    builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
+        .WithOrigins("http://localhost:5173", "https://localhost:5173")
+        .AllowAnyHeader()
+        .AllowAnyMethod()));
 
 var app = builder.Build();
 
@@ -82,21 +94,37 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.UseDomainExceptionHandling();
-app.UseCors();
+
+if (app.Environment.IsDevelopment())
+    app.UseCors();
+
+// Den byggda React-klienten ligger i wwwroot i avbildningen. I utveckling är
+// katalogen tom och Vite serverar klienten i stället – samma kod, två lägen.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/", () => Results.Ok(new
-{
-    name = "Serviceråd – Web API",
-    sprint = 1,
-    docs = "docs/06-teknisk-plan.md"
-}));
+// Hälsokontroll för driftsplattformen. Den rör inte databasen med flit: den
+// ska svara på frågan "lever processen", inte "är allt i hela systemet bra".
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapAuthEndpoints();
 app.MapAdvisoryEndpoints();
 app.MapReferenceEndpoints();
 app.MapAnalyticsEndpoints();
+
+// Allt under /api som ingen endpoint matchat är ett fel, inte en sida. Utan
+// den här raden skulle reservvägen nedan svara med index.html på en PUT mot
+// /api/advisories/{id}/outcome – alltså 200 på något som uttryckligen inte ska
+// finnas (MB-7, AK-14.2). Literala rutter vinner över en catch-all, så den här
+// fångar bara det som verkligen blev över.
+app.Map("/api/{**resten}", () => Results.NotFound());
+
+// Klientens router äger resten av adresserna. En direktlänk till /inkorg/<id>
+// ska ge appen, inte 404 från Kestrel.
+app.MapFallbackToFile("index.html");
 
 app.Run();
 

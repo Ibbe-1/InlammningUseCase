@@ -1,7 +1,7 @@
 # Serviceråd – Volvo Penta-caset
 
-**Inlämningsuppgift 1, Del A: Förstå kunden och bygg lösningen**
-Ibrahim (ensamt arbete) · komplettering 8 december 2026
+**Inlämningsuppgift 1, Del A och Del B**
+Ibrahim (ensamt arbete) · Del B 13 december 2026
 
 > ℹ️ Fiktivt case inspirerat av ett riktigt företag och byggt på offentlig
 > information. Volvo Penta har inte beställt något, och personen som mejlar i
@@ -13,8 +13,10 @@ Ibrahim (ensamt arbete) · komplettering 8 december 2026
 
 | | |
 |---|---|
-| 🖱️ **Klickbar prototyp** | https://claude.ai/artifact/NAiGrhoijZrSuVuXxtVNfP |
+| 🚀 **Driftsatt app** | *(fylls i när Render-tjänsten är uppsatt)* |
+| 🎬 **Demovideo** | *(fylls i)* |
 | 📋 **GitHub Project** | https://github.com/users/Ibbe-1/projects/3 |
+| 🖱️ **Klickbar prototyp** (Del A) | https://claude.ai/artifact/NAiGrhoijZrSuVuXxtVNfP |
 | 🤖 **AI-logg** | [docs/ai-logg.md](docs/ai-logg.md) |
 
 ## Caset i korthet
@@ -73,6 +75,10 @@ board/                           kolumner, fält, etiketter, backlog.csv, skript
 prototype/index.html             den klickbara prototypen, fristående HTML
 
 frontend/                        React-klienten (Vite, TypeScript)
+
+Dockerfile                       bygger klient + API till en avbildning
+docker-compose.yml               kör samma avbildning lokalt
+render.yaml                      driftsättningen som kod
 
 InlammningUseCase/               Web API:t – endpoints, auth, DTO:er
 InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
@@ -178,21 +184,82 @@ håller det ärligt: att migreringarna är tillämpade, att inga ligger och vän
 och att modellen inte glidit ifrån sin senaste migrering. Det sista är felet som
 annars upptäcks först i drift.
 
-Demokonton, alla med lösenordet `Demo!1234`:
+### Testkonton
 
-| Konto | Roll |
-|---|---|
-| `sam@volvopenta.example` | Analytiker |
-| `chef.goteborg@nordmarin.example` | Verkstadschef, Göteborg |
-| `tina@nordmarin.example` | Tekniker, Göteborg |
-| `tomas@nordmarin.example` | Tekniker, Göteborg – finns för att visa radfiltret: Tina ser verkstadens öppna råd men inte Tomas avslutade |
-| `region.norden@volvopenta.example` | Regionkontor, Norden |
+Alla konton har det **påhittade testlösenordet** `Demo!1234`. De finns bara i
+seeddatan, och inloggningsvyn har en knapp per roll som fyller i formuläret –
+man ska kunna klicka igenom alla rollerna utan att komma tillbaka hit.
+
+| Konto | Roll | Startvy |
+|---|---|---|
+| `sam@volvopenta.example` | Analytiker | Mina serviceråd |
+| `maja@volvopenta.example` | Analytiker | Mina serviceråd – finns för att visa att en analytiker inte ser kollegans råd |
+| `chef.goteborg@nordmarin.example` | Verkstadschef, Göteborg | Inkorg |
+| `chef.stockholm@hamnverkstaden.example` | Verkstadschef, Stockholm | Inkorg – den andra verkstaden i missbruksberättelserna |
+| `tina@nordmarin.example` | Tekniker, Göteborg | Mina uppdrag |
+| `tomas@nordmarin.example` | Tekniker, Göteborg | Mina uppdrag – finns för att visa radfiltret: Tina ser verkstadens öppna råd men inte Tomas avslutade |
+| `region.norden@volvopenta.example` | Regionkontor, Norden | Uppföljning |
+| `admin@volvopenta.example` | Admin | Mitt konto – förvaltningsroll, läser inga råd |
 
 ```bash
 curl -X POST http://localhost:5199/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"sam@volvopenta.example","password":"Demo!1234"}'
 ```
+
+### Docker och docker compose
+
+```bash
+docker compose up --build     # bygger och startar, http://localhost:8080
+docker compose down -v        # stoppar och kastar databasen
+```
+
+[`Dockerfile`](Dockerfile) bygger i tre steg: Node bygger klienten, .NET-SDK:n
+publicerar API:t, och driftsavbildningen innehåller bara körtiden plus
+resultatet av de två. **En avbildning, inte två** – klienten ligger i
+`wwwroot` bakom samma Kestrel som API:t, och då finns inget glapp mellan
+adresserna: klienten anropar `/api/...` relativt sig själv i både utveckling
+och drift. Två containrar hade krävt CORS i drift, en bas-URL i klientbygget
+och en proxy framför.
+
+Containern kör **inte som root**, och appen **vägrar starta** utanför
+utvecklingsmiljön om `Jwt__Key` saknas. En app som startar med en gissad
+signeringsnyckel är värre än en som inte startar.
+
+Poängen med compose-filen är att kunna köra *det som driftsätts*, inte en
+variant av det. Går `docker compose up` igenom fungerar Render, och går det
+inte gör inte Render det heller – det är billigare att få veta lokalt.
+
+### Driftsättning (CD)
+
+Driftsatt på **Render** som Docker-tjänst, konfigurerad i
+[`render.yaml`](render.yaml). Driftsättningen sker **från GitHub Actions**,
+inte av Render själv: `autoDeploy` är avstängt, och jobbet *Driftsätt till
+Render* i [`ci.yml`](.github/workflows/ci.yml) körs bara efter att bygget,
+testerna och länkkontrollen är gröna.
+
+Det är hela skillnaden mellan *"det byggdes"* och *"det testades och byggdes"*.
+Med Renders egen auto-deploy skulle varje push till `main` driftsättas oavsett
+om testerna gick igenom, och då mäter en grön CI ingenting.
+
+Jobbet gör två saker, och det andra är det som gör det värt något:
+
+1. anropar Renders deploy-hook (`RENDER_DEPLOY_HOOK_URL`, en hemlighet i repots
+   inställningar – aldrig i en fil),
+2. **väntar tills `/api/health` svarar `200`**. Ett grönt arbetsflöde ska betyda
+   att appen svarar, inte att vi lyckades be den börja svara.
+
+| Hemlighet / variabel | Vad |
+|---|---|
+| `RENDER_DEPLOY_HOOK_URL` *(secret)* | Renders deploy-hook. Innehåller en nyckel i query-strängen, så den skrivs aldrig ut i loggen |
+| `DRIFTSATT_URL` *(variable)* | Appens publika adress, används av hälsokontrollen efter driftsättningen |
+| `Jwt__Key` *(i Render)* | Signeringsnyckeln, genererad av Render |
+
+**Känd begränsning:** Renders gratisnivå har ingen beständig disk, så
+SQLite-filen byggs om och seedas vid varje start. För en demo med påhittad data
+är det acceptabelt – det som skrivs under en demonstration finns kvar tills
+tjänsten startas om. Provider-bytet till PostgreSQL är en rad i
+`InfrastructureServices.cs` plus en migrering, inte en omskrivning.
 
 ### Sprint 1 – klart
 
