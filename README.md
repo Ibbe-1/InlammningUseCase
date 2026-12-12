@@ -59,6 +59,9 @@ påminnelser i gränssnittet:
 | 05 | [Design](docs/05-design/) | Skiss över navigationen, wireframes för sju vyer, prototyplänken |
 | 06 | [Teknisk plan](docs/06-teknisk-plan.md) | .NET 10 Web API + React, lager, domänmodell, statusmaskin, de två måtten, API-endpoints, **behörighetsmatris, radfilter och fältmatris**, teststrategi, leveransplan |
 | 07 | [Avgränsningar, risker och nästa steg](docs/07-avgransningar-risker-och-nasta-steg.md) | Vad som ligger utanför, risker, nästa steg |
+| 🔒 | [Säkerhetsgenomgång](docs/sakerhet/README.md) | 50 curl-kontroller mot den driftsatta appen, tre fynd och vad som lagades |
+| 📈 | [De två måtten, uppmätta](docs/matvarden/README.md) | Kundens nyckeltal mätta på riktigt, före och efter att ett råd gick hela vägen |
+| 💭 | [Reflektion](docs/reflektion/README.md) | Designbesluten, vad kundsvaren ändrade, avvägningarna och nästa version |
 
 Spårbarheten går i en kedja: **kundens ord → problem (02) → use case (03) →
 user story och AK (04) → vy (05) → behörighet och endpoint (06)**. Varje
@@ -70,7 +73,10 @@ dokument länkar till nästa led.
 docs/                            01–07 plus AI-loggen
 docs/05-design/                  skiss och wireframes (SVG)
 docs/board/                      skärmdumpar av projektets fyra vyer
-.github/                         ci.yml (bygg, test, länkkontroll), PR-mall
+docs/sakerhet/                   curl-genomgången av den driftsatta appen
+docs/matvarden/                  de två måtten, uppmätta
+docs/reflektion/                 designbesluten och nästa version
+.github/                         ci.yml (bygg, test, länkkontroll, CD), PR-mall
 board/                           kolumner, fält, etiketter, backlog.csv, skript
 prototype/index.html             den klickbara prototypen, fristående HTML
 
@@ -85,7 +91,7 @@ InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
 InlammningUseCase.Application/   use cases, radfilter, nyckeltal
 InlammningUseCase.Infrastructure/ EF Core, seeddata, lösenord, JWT
 InlammningUseCase.Domain.Tests/  enhetstester (62)
-InlammningUseCase.Api.Tests/     integrationstester (50)
+InlammningUseCase.Api.Tests/     integrationstester (55)
 ```
 
 Beroendena pekar inåt: `Domain` känner inte till databasen och inte till HTTP.
@@ -118,7 +124,7 @@ till vilket krav, och boardet kan inte flytta ett kort i taget.
 | 2 | `git switch -c story/US-08-registrera-utfall` – branchnamnet börjar med story-ID:t, så att branch, kort, issue och PR har samma namn |
 | 3 | Commit-meddelandena refererar acceptanskriteriet: `US-08: utfallet kräver tre uppgifter (AK-08.4)` |
 | 4 | `gh pr create` – titeln är `US-08 – Registrera utfall`, och brödtexten `Stänger #8`, så att issuet stängs av mergen |
-| 5 | **CI måste vara grön** innan merge: bygg, 112 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
+| 5 | **CI måste vara grön** innan merge: bygg, 117 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
 | 6 | Squash-merge till `main`. Automatiseringen på boardet flyttar kortet till `Done`, och branchen raderas |
 
 Varje PR går igenom [Definition of Done](docs/04-user-stories.md#definition-of-done)
@@ -148,7 +154,7 @@ filnamnen, och ingen såg det förrän någon klickade. Nu faller bygget i stäl
 
 ```bash
 dotnet run --project InlammningUseCase    # API:t på http://localhost:5199
-dotnet test                               # 112 tester
+dotnet test                               # 117 tester
 ```
 
 Klienten i ett eget skal, med API:t igång:
@@ -207,6 +213,63 @@ curl -X POST http://localhost:5199/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"sam@volvopenta.example","password":"Demo!1234"}'
 ```
+
+### De två måtten, uppmätta
+
+Kundens två nyckeltal ur svar 10, mätta på en körande installation med
+[`docs/matvarden/mat.sh`](docs/matvarden/mat.sh). Talen räknas av API:t;
+skriptet loggar bara in och läser `/api/analytics/accuracy`.
+
+**Mått 1 – andel råd som får ett utfall.** Baslinje ca **33 %** (svar 1).
+
+| Urval | Publicerade | Med utfall | Andel |
+|---|---|---|---|
+| Regionkontor Norden | 7 | 3 | **43 %** |
+| Analytiker Sam | 5 | 1 | **20 %** |
+| Analytiker Maja | 3 | 2 | **67 %** |
+
+För att visa att talet räknas och inte är inskrivet togs ett inbokat råd hela
+vägen: Tina registrerade utfallet `Inget fel hittat` på `VP-DEMO-GBG`.
+
+| Urval | Före | Efter |
+|---|---|---|
+| Analytiker Sam | 20 % (1 av 5) | **40 %** (2 av 5) |
+| Regionkontor Norden | 43 % (3 av 7) | **57 %** (4 av 7) |
+
+Nämnaren står still, täljaren ökar, i båda urvalen samtidigt.
+
+**Mått 2 – träffsäkerhet per typ av råd**, regionkontor Norden efter mätningen:
+
+| Rådtyp | Fel bekräftat | Inget fel hittat | Kunde inte utföra | Träffsäkerhet |
+|---|---|---|---|---|
+| `Byte` | 1 | 0 | 0 | **100 %** |
+| `Kontroll` | 0 | 2 | 0 | **0 %** |
+| `Justering` | 0 | 0 | 1 | **–** |
+
+`Justering` visar `–` och inte 0 %: den enda raden är `Kunde inte utföra`, som
+ligger utanför nämnaren. Och **inget** av talen är statistiskt hållbart – med
+en till tre mätpunkter per grupp markerar vyn dem som osäkra (AK-11.5). Få
+mätpunkter ska se osäkra ut, inte precisa.
+
+Hela mätningen, med avgränsningarna och vad den **inte** svarar på, står i
+[docs/matvarden](docs/matvarden/README.md).
+
+### Säkerhetsgenomgång
+
+50 curl-kontroller mot den driftsatta appen,
+[`docs/sakerhet/granskning.sh`](docs/sakerhet/granskning.sh). Tre fynd, alla
+lagade – och inget av dem i behörighetsmodellen, som har integrationstester
+från början:
+
+1. **Inga säkerhetshuvuden alls.** Serviceråden har råd-ID i adressen, och utan
+   `Referrer-Policy` följde de med som `Referer` till varje extern länk.
+2. **`Server: Kestrel`** i varje svar – en upplysning vi inte behöver lämna.
+3. **HSTS satt i koden men borta ur svaret.** Render avslutar TLS och skickar
+   vidare över http, så `UseHsts()` hoppade tyst över sitt huvud. Skyddet fanns
+   i koden men inte i svaret. Det var curl som visade det, inte kodläsningen.
+
+Hela genomgången, inklusive vad som **höll** och ett falskt fynd i skriptet
+självt, står i [docs/sakerhet](docs/sakerhet/README.md).
 
 ### Tak för inloggningsförsök
 
