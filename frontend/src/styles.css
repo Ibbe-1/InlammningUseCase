@@ -877,3 +877,84 @@ span.chip {
     grid-column: 1;
   }
 }
+
+/* ---------- Teknikerns vy (vy 5, mobil först) ---------- */
+
+.sida.smal {
+  max-width: 44rem;
+}
+
+.underrubrik-liten {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-svag);
+  margin: 1rem 0 0.3rem;
+}
+
+/*
+  Stora träffytor: knappen ska gå att trycka med en arbetshandske på, stående
+  vid motorn (NFR-3). Därför full bredd och hög knapp på mobil.
+*/
+.knapp.stor {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+}
+
+.utfall {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ram);
+}
+
+.utfallsknappar {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+@media (min-width: 40rem) {
+  .utfallsknappar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.utfallsknapp {
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radie-liten);
+  border: 1px solid var(--ram-stark);
+  background: var(--yta);
+  color: var(--text);
+  cursor: pointer;
+  min-height: 3.4rem;
+}
+
+.utfallsknapp span {
+  font-size: 0.8rem;
+  color: var(--text-dampad);
+}
+
+.utfallsknapp:hover {
+  background: var(--yta-dampad);
+}
+
+/*
+  Alla tre valen ser likadana ut i valt läge. Ett "Inget fel hittat" som ritas
+  rödare än ett "Fel bekräftat" lär teknikern att det är ett sämre svar, och
+  då rapporteras det inte – och då faller kundens första nyckeltal.
+*/
+.utfallsknapp.vald {
+  border-color: var(--markesfarg);
+  background: var(--bekraftat-yta);
+  box-shadow: inset 0 0 0 1px var(--markesfarg);
+}
+
+.utfallsknapp.vald span {
+  color: var(--bekraftat);
+}

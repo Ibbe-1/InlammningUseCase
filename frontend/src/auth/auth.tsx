@@ -94,7 +94,7 @@ export function useAuth() {
 export const startsidaFörRoll: Record<Roll, string> = {
   Analytiker: '/konto',
   Verkstadschef: '/inkorg',
-  Tekniker: '/konto',
+  Tekniker: '/mina-uppdrag',
   Regionkontor: '/konto',
   Admin: '/konto',
 }

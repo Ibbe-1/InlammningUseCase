@@ -18,6 +18,7 @@ interface NavPost {
  */
 const navigation: NavPost[] = [
   { till: '/inkorg', text: 'Inkorg', roller: ['Verkstadschef'] },
+  { till: '/mina-uppdrag', text: 'Mina uppdrag', roller: ['Tekniker'] },
   { till: '/konto', text: 'Mitt konto', roller: ['Analytiker', 'Verkstadschef', 'Tekniker', 'Regionkontor', 'Admin'] },
 ]
 
