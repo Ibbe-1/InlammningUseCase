@@ -4,7 +4,12 @@
 
 ## Story
 
-Stänger #
+<!--
+  Nyckelordet måste vara engelskt. GitHub känner igen Closes, Fixes och
+  Resolves – inte "Stänger", som ser rätt ut och inte gör någonting.
+  Del B skrevs med den svenska varianten, och inget issue stängdes av sin merge.
+-->
+Closes #
 
 Use case:
 Acceptanskriterier som PR:en uppfyller:
