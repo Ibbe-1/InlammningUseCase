@@ -95,6 +95,6 @@ export const startsidaFörRoll: Record<Roll, string> = {
   Analytiker: '/mina-raad',
   Verkstadschef: '/inkorg',
   Tekniker: '/mina-uppdrag',
-  Regionkontor: '/konto',
+  Regionkontor: '/uppfoljning',
   Admin: '/konto',
 }

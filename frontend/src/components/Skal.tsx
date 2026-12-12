@@ -21,6 +21,7 @@ const navigation: NavPost[] = [
   { till: '/nytt-raad', text: 'Nytt serviceråd', roller: ['Analytiker'] },
   { till: '/traffsakerhet', text: 'Träffsäkerhet', roller: ['Analytiker', 'Regionkontor'] },
   { till: '/inkorg', text: 'Inkorg', roller: ['Verkstadschef'] },
+  { till: '/uppfoljning', text: 'Uppföljning', roller: ['Regionkontor'] },
   { till: '/mina-uppdrag', text: 'Mina uppdrag', roller: ['Tekniker'] },
   { till: '/konto', text: 'Mitt konto', roller: ['Analytiker', 'Verkstadschef', 'Tekniker', 'Regionkontor', 'Admin'] },
 ]
