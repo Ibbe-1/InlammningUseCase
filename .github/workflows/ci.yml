@@ -23,8 +23,27 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      # `dotnet tool restore` hämtar dotnet-ef ur .config/dotnet-tools.json.
+      # Verktyget behövs inte för att bygga, men manifestet ska vara giltigt –
+      # annars upptäcks det först när någon ska skapa en migrering.
       - name: Återställ beroenden
-        run: dotnet restore InlammningUseCase.slnx
+        run: |
+          dotnet tool restore
+          dotnet restore InlammningUseCase.slnx
+
+      # Ett beroende med en känd sårbarhet är ett fel som går att hitta
+      # automatiskt, och därför ett som inte ska behöva hittas av en människa
+      # som råkar läsa byggloggen. `dotnet list` sätter inte felkod på fynd, så
+      # steget läser utdatan: hittas rubriken faller bygget. Fyndet som gav
+      # upphov till steget står i docs/sakerhet.
+      - name: Sårbara beroenden
+        shell: bash
+        run: |
+          dotnet list InlammningUseCase.slnx package --vulnerable --include-transitive | tee sarbara.txt
+          if grep -q "has the following vulnerable packages" sarbara.txt; then
+            echo "::error::Sårbara beroenden hittade, se listan ovan"
+            exit 1
+          fi
 
       - name: Bygg
         run: dotnet build InlammningUseCase.slnx --configuration Release --no-restore

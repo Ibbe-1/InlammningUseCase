@@ -77,7 +77,7 @@ InlammningUseCase.Domain/        entiteter, statusmaskin, affärsregler
 InlammningUseCase.Application/   use cases, radfilter, nyckeltal
 InlammningUseCase.Infrastructure/ EF Core, seeddata, lösenord, JWT
 InlammningUseCase.Domain.Tests/  enhetstester (54)
-InlammningUseCase.Api.Tests/     integrationstester (21)
+InlammningUseCase.Api.Tests/     integrationstester (24)
 ```
 
 Beroendena pekar inåt: `Domain` känner inte till databasen och inte till HTTP.
@@ -110,7 +110,7 @@ till vilket krav, och boardet kan inte flytta ett kort i taget.
 | 2 | `git switch -c story/US-08-registrera-utfall` – branchnamnet börjar med story-ID:t, så att branch, kort, issue och PR har samma namn |
 | 3 | Commit-meddelandena refererar acceptanskriteriet: `US-08: utfallet kräver tre uppgifter (AK-08.4)` |
 | 4 | `gh pr create` – titeln är `US-08 – Registrera utfall`, och brödtexten `Stänger #8`, så att issuet stängs av mergen |
-| 5 | **CI måste vara grön** innan merge: bygg, 75 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
+| 5 | **CI måste vara grön** innan merge: bygg, 78 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
 | 6 | Squash-merge till `main`. Automatiseringen på boardet flyttar kortet till `Done`, och branchen raderas |
 
 Varje PR går igenom [Definition of Done](docs/04-user-stories.md#definition-of-done)
@@ -138,13 +138,29 @@ filnamnen, och ingen såg det förrän någon klickade. Nu faller bygget i stäl
 
 ```bash
 dotnet run --project InlammningUseCase    # API:t, skapar och seedar databasen
-dotnet test                               # 75 tester
+dotnet test                               # 78 tester
 ```
 
-Databasen är **SQLite** i sprint 1, så att `dotnet run` och `dotnet test`
-fungerar utan databasserver – provider-bytet till SQL Server eller PostgreSQL
-är en rad i `InfrastructureServices.cs`. Schemat skapas med `EnsureCreated` och
-migrations läggs till i sprint 2, när modellen slutat röra sig.
+Databasen är **SQLite**, så att `dotnet run` och `dotnet test` fungerar utan
+databasserver – provider-bytet till SQL Server eller PostgreSQL är en rad i
+`InfrastructureServices.cs`. Schemat kommer ur **EF Core-migreringar**, inte ur
+`EnsureCreated`: samma väg gäller lokalt, i CI och i drift, och en
+modelländring blir en fil som går att granska i en PR.
+
+```bash
+dotnet tool restore                        # hämtar dotnet-ef ur manifestet
+dotnet ef database update --project InlammningUseCase.Infrastructure \
+  --startup-project InlammningUseCase.Infrastructure
+```
+
+Nya migreringar läggs till med `dotnet ef migrations add <Namn>` och samma två
+flaggor, plus `--output-dir Persistence/Migrations`. API:t kör `Migrate()` vid
+uppstart, så `dotnet run` räcker för att få ett schema och seeddata.
+
+Tre tester i [`MigrationTests`](InlammningUseCase.Api.Tests/MigrationTests.cs)
+håller det ärligt: att migreringarna är tillämpade, att inga ligger och väntar,
+och att modellen inte glidit ifrån sin senaste migrering. Det sista är felet som
+annars upptäcks först i drift.
 
 Demokonton, alla med lösenordet `Demo!1234`:
 
