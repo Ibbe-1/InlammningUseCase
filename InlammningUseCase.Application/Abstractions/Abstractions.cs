@@ -53,6 +53,15 @@ public interface IAdvisoryRepository
 public interface IEngineRepository
 {
     Task<Engine?> GetAsync(string serialNumber, CancellationToken ct = default);
+
+    /// <summary>
+    /// Motorerna bakom en lista råd, i ett anrop. Listvyerna visar motortyp,
+    /// segment och slutkund (svar 4, punkt 4) och ska inte hämta dem en rad i
+    /// taget – med 1 203 motorer i seeddatan blir det synligt direkt.
+    /// </summary>
+    Task<IReadOnlyDictionary<string, Engine>> ForSerialsAsync(
+        IEnumerable<string> serialNumbers,
+        CancellationToken ct = default);
 }
 
 public interface IDealerRepository

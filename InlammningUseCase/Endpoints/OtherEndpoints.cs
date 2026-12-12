@@ -78,10 +78,10 @@ public static class ReferenceEndpoints
             .RequireAuthorization(policy => policy.RequireRole("Verkstadschef"));
 
         // UC-4: teknikerns egna uppdrag (AK-15.5).
-        app.MapGet("/api/technicians/me/jobs", async (AdvisoryQueries queries, IClock clock, CancellationToken ct) =>
+        app.MapGet("/api/technicians/me/jobs", async (AdvisoryQueries queries, IEngineRepository engines, IClock clock, CancellationToken ct) =>
             {
                 var rows = await queries.TechnicianJobsAsync(ct);
-                return Results.Ok(rows.Select(a => a.ToResponse(clock.Now)));
+                return Results.Ok(await rows.ToResponsesAsync(engines, clock.Now, ct));
             })
             .RequireAuthorization(policy => policy.RequireRole("Tekniker"));
     }

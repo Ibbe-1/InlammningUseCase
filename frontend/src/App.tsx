@@ -6,6 +6,9 @@ import { Laddar } from './components/tillstand'
 import { LoggaIn } from './pages/LoggaIn'
 import { MittKonto } from './pages/MittKonto'
 import { IngenVy } from './pages/IngenVy'
+import { Inkorg } from './pages/Inkorg'
+import { BokaInOchFordela } from './pages/BokaInOchFordela'
+import type { Roll } from './api/typer'
 
 /** Oinloggad användare ska till inloggningen, inte till en tom vy. */
 function KräverInloggning({ children }: { children: ReactNode }) {
@@ -13,6 +16,21 @@ function KräverInloggning({ children }: { children: ReactNode }) {
 
   if (laddar) return <Laddar text="Kontrollerar sessionen…" />
   if (!session) return <Navigate to="/logga-in" replace />
+
+  return <>{children}</>
+}
+
+/**
+ * Rollkrav i routern. Det här är bekvämlighet, inte säkerhet: den som går runt
+ * den får 403 av API:t ändå (AK-13.5), och det är den kontrollen som räknas.
+ * Skillnaden mot att gömma knappen är att användaren slipper klicka sig fram
+ * till ett nekande.
+ */
+function KräverRoll({ roller, children }: { roller: Roll[]; children: ReactNode }) {
+  const { session } = useAuth()
+
+  if (session && !roller.includes(session.konto.role))
+    return <Navigate to={startsidaFörRoll[session.konto.role]} replace />
 
   return <>{children}</>
 }
@@ -40,6 +58,24 @@ export default function App() {
         >
           <Route path="/" element={<Start />} />
           <Route path="/konto" element={<MittKonto />} />
+
+          <Route
+            path="/inkorg"
+            element={
+              <KräverRoll roller={['Verkstadschef']}>
+                <Inkorg />
+              </KräverRoll>
+            }
+          />
+          <Route
+            path="/inkorg/:id"
+            element={
+              <KräverRoll roller={['Verkstadschef']}>
+                <BokaInOchFordela />
+              </KräverRoll>
+            }
+          />
+
           <Route path="*" element={<IngenVy />} />
         </Route>
       </Routes>

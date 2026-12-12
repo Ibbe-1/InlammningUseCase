@@ -73,7 +73,15 @@ internal sealed record AdvisoryDto(
     Guid? AssignedTechnicianId,
     string? ReturnComment,
     int ReturnCount,
-    OutcomeDto? Outcome);
+    OutcomeDto? Outcome,
+    EngineDto? Engine);
+
+internal sealed record EngineDto(
+    string SerialNumber,
+    string Model,
+    string Segment,
+    int OperatingHours,
+    string CustomerId);
 
 internal sealed record OutcomeDto(string Result, string WorkPerformed, double Hours);
 
