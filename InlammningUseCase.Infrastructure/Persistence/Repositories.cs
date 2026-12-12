@@ -48,6 +48,20 @@ public sealed class EngineRepository(AppDbContext db) : IEngineRepository
 {
     public async Task<Engine?> GetAsync(string serialNumber, CancellationToken ct = default)
         => await db.Engines.FirstOrDefaultAsync(e => e.SerialNumber == serialNumber, ct);
+
+    public async Task<IReadOnlyDictionary<string, Engine>> ForSerialsAsync(
+        IEnumerable<string> serialNumbers,
+        CancellationToken ct = default)
+    {
+        var unika = serialNumbers.Distinct().ToArray();
+
+        if (unika.Length == 0)
+            return new Dictionary<string, Engine>();
+
+        return await db.Engines
+            .Where(e => unika.Contains(e.SerialNumber))
+            .ToDictionaryAsync(e => e.SerialNumber, ct);
+    }
 }
 
 public sealed class DealerRepository(AppDbContext db) : IDealerRepository

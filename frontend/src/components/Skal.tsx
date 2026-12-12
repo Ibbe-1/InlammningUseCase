@@ -17,6 +17,7 @@ interface NavPost {
  * visa en användare en vy hen ändå nekas av.
  */
 const navigation: NavPost[] = [
+  { till: '/inkorg', text: 'Inkorg', roller: ['Verkstadschef'] },
   { till: '/konto', text: 'Mitt konto', roller: ['Analytiker', 'Verkstadschef', 'Tekniker', 'Regionkontor', 'Admin'] },
 ]
 
