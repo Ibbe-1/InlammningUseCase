@@ -8,6 +8,7 @@ import { MittKonto } from './pages/MittKonto'
 import { IngenVy } from './pages/IngenVy'
 import { Inkorg } from './pages/Inkorg'
 import { BokaInOchFordela } from './pages/BokaInOchFordela'
+import { MinaUppdrag } from './pages/MinaUppdrag'
 import type { Roll } from './api/typer'
 
 /** Oinloggad användare ska till inloggningen, inte till en tom vy. */
@@ -72,6 +73,15 @@ export default function App() {
             element={
               <KräverRoll roller={['Verkstadschef']}>
                 <BokaInOchFordela />
+              </KräverRoll>
+            }
+          />
+
+          <Route
+            path="/mina-uppdrag"
+            element={
+              <KräverRoll roller={['Tekniker']}>
+                <MinaUppdrag />
               </KräverRoll>
             }
           />
