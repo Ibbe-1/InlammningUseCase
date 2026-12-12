@@ -958,3 +958,271 @@ span.chip {
 .utfallsknapp.vald span {
   color: var(--bekraftat);
 }
+
+/* ---------- Analytikerns vyer ---------- */
+
+.sidtopp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sidtopp a.knapp {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.grupp {
+  margin-bottom: 1.75rem;
+}
+
+.grupp h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.antal {
+  font-size: 0.8rem;
+  font-weight: 650;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--neutral-yta);
+  border: 1px solid var(--ram);
+  color: var(--text-dampad);
+}
+
+/*
+  Återsända råd får en egen panel ovanför båda grupperna. Ett returnerat råd är
+  inte stängt – det ligger och väntar på att analytikern routar om det.
+*/
+.grupp.kraver-atgard {
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--medel) 40%, transparent);
+  border-radius: var(--radie);
+  background: color-mix(in srgb, var(--medel-yta) 55%, var(--grund));
+}
+
+.knappliknande {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.radinnehall {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ram);
+}
+
+.utfallskort h3,
+.radinnehall h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-svag);
+  margin: 0 0 0.5rem;
+}
+
+/* ---------- Formuläret för nytt råd ---------- */
+
+.fakta.hamtad {
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radie-liten);
+  background: var(--yta-dampad);
+  border: 1px solid var(--ram);
+  margin-bottom: 0.8rem;
+}
+
+.faltfel {
+  margin: -0.5rem 0 0.9rem;
+  color: var(--hog);
+  font-size: 0.85rem;
+  font-weight: 560;
+}
+
+.valgrupp {
+  border: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.valgrupp legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dampad);
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+.knapprad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Prioritet som knappar, inte rullgardin: tre val ska inte gömmas bakom ett klick. */
+.valknapp {
+  font: inherit;
+  font-weight: 560;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radie-liten);
+  border: 1px solid var(--ram-stark);
+  background: var(--yta);
+  color: var(--text);
+  cursor: pointer;
+  min-width: 6.5rem;
+}
+
+.valknapp:hover {
+  background: var(--yta-dampad);
+}
+
+.valknapp.vald {
+  border-color: var(--markesfarg);
+  background: var(--bekraftat-yta);
+  color: var(--bekraftat);
+  box-shadow: inset 0 0 0 1px var(--markesfarg);
+}
+
+.dygn {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-svag);
+}
+
+.valknapp.vald .dygn {
+  color: var(--bekraftat);
+}
+
+.notis.neutral {
+  background: var(--bekraftat-yta);
+  border-color: color-mix(in srgb, var(--bekraftat) 30%, transparent);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.valfritt {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-svag);
+  font-size: 0.78rem;
+}
+
+.varnande {
+  color: var(--medel);
+}
+
+.asidosatt {
+  margin: 0.5rem 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px dashed var(--ram-stark);
+  border-radius: var(--radie-liten);
+}
+
+.asidosatt summary {
+  cursor: pointer;
+  font-weight: 560;
+  color: var(--text-dampad);
+}
+
+.asidosatt[open] summary {
+  margin-bottom: 0.7rem;
+  color: var(--text);
+}
+
+/* ---------- Tabeller ---------- */
+
+.tabellsvep {
+  overflow-x: auto;
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  background: var(--yta);
+  box-shadow: var(--skugga);
+  margin-bottom: 1.25rem;
+}
+
+.tabell {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabell th,
+.tabell td {
+  padding: 0.6rem 0.9rem;
+  text-align: right;
+  border-bottom: 1px solid var(--ram);
+  white-space: nowrap;
+}
+
+.tabell thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-svag);
+  background: var(--yta-dampad);
+}
+
+.tabell th[scope='row'],
+.tabell thead th:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabell tbody tr:last-child th,
+.tabell tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lag-traffsakerhet {
+  color: var(--hog);
+  font-weight: 650;
+}
+
+/* Få mätpunkter ska se osäkra ut, inte precisa. */
+.osaker {
+  color: var(--text-svag);
+  font-style: italic;
+}
+
+.mot-baslinje {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.mot-baslinje.battre {
+  color: var(--accent);
+}
+
+.mot-baslinje.samre {
+  color: var(--hog);
+}
+
+.anteckning ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.anteckning li {
+  color: var(--text-dampad);
+}
+
+.anteckning li strong,
+.anteckning li code {
+  color: var(--text);
+}

@@ -112,6 +112,10 @@ export interface NyttRådFormulär {
   priority: string
   observation: string
   recommendedAction?: string | null
+
+  /** AK-04.3: åsidosatt mottagare kräver en orsak, och båda hamnar i loggen. */
+  overrideDealerId?: string
+  overrideReason?: string
 }
 
 export const api = {
