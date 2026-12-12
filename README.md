@@ -124,7 +124,7 @@ till vilket krav, och boardet kan inte flytta ett kort i taget.
 | 1 | Plocka ett kort ur `Ready` på [boardet](https://github.com/users/Ibbe-1/projects/3) och flytta det till `In progress`. Max 3 samtidigt (WIP-gräns) |
 | 2 | `git switch -c story/US-08-registrera-utfall` – branchnamnet börjar med story-ID:t, så att branch, kort, issue och PR har samma namn |
 | 3 | Commit-meddelandena refererar acceptanskriteriet: `US-08: utfallet kräver tre uppgifter (AK-08.4)` |
-| 4 | `gh pr create` – titeln är `US-08 – Registrera utfall`, och brödtexten `Stänger #8`, så att issuet stängs av mergen |
+| 4 | `gh pr create` – titeln är `US-08 – Registrera utfall`, och brödtexten `Closes #8`, så att issuet stängs av mergen. **Nyckelordet måste vara engelskt** – `Stänger #8` ser rätt ut och gör ingenting, se nedan |
 | 5 | **CI måste vara grön** innan merge: bygg, 117 tester och länkkontrollen i [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Kortet står i `In review` så länge |
 | 6 | Squash-merge till `main`. Automatiseringen på boardet flyttar kortet till `Done`, och branchen raderas |
 
@@ -137,6 +137,21 @@ Jag arbetar ensamt, så granskningen är min egen genomgång av PR-diffen mot
 acceptanskriterierna. Det är därför CI gör den delen som inte går att
 självgranska bort: att det bygger, att testerna passerar och att länkarna
 pekar på filer som finns.
+
+> ⚠️ **Två fel i det här arbetssättet, värda att skriva ned eftersom båda såg
+> rätt ut.**
+>
+> **`Stänger #8` stänger ingenting.** GitHub känner bara igen engelska
+> nyckelord – `Closes`, `Fixes`, `Resolves` och deras böjningar. Resten av Del B
+> skrevs med den svenska varianten, och inte ett enda issue stängdes av sina
+> mergar. De stängdes i efterhand för hand, var och en med en kommentar som
+> pekar på den PR som levererade storyn.
+>
+> **Staplade PR:er ska mergas nedifrån och upp.** PR #35–#43 låg i en kedja där
+> varje PR hade föregående branch som bas. Mergade i nummerordning gick bara den
+> första in i `main` – resten mergades in i varandras brancher, som sedan
+> raderades. Felet syntes först när Render inte hittade någon `Dockerfile`.
+> Innehållet togs till `main` i #44.
 
 ### GitHub Actions
 
