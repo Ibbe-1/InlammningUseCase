@@ -66,12 +66,14 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
 
 var app = builder.Build();
 
-// Sprint 1: schemat skapas och seedas vid uppstart. Migrations läggs till i
-// sprint 2 när modellen slutat röra sig – se docs/ai-logg.md.
+// Schemat kommer ur migreringarna, inte ur EnsureCreated. Skillnaden är att
+// samma väg gäller lokalt, i CI och i drift, och att en modelländring blir en
+// fil som går att granska i en PR i stället för ett schema som bara uppstår.
+// Seedningen är idempotent och avbryter om det redan finns data.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await db.Database.EnsureCreatedAsync();
+    await db.Database.MigrateAsync();
 
     await SeedData.EnsureSeededAsync(
         db,
